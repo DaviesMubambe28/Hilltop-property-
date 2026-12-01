@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hilltop-properties-staging",
+  "main": "cloudflare/staging.mjs",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./work/cloudflare-local-dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  "vars": {
+    "HILLTOP_SITEMAP_ENABLED": "false"
+  },
+  "account_id": "6d5bbcd84cd173a3838b4ba24a517454",
+  "observability": {
+    "enabled": false
+  }
+}
