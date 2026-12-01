@@ -15,7 +15,7 @@
   <div class="hilltop-footer-main">
     <div class="container hilltop-footer-grid">
       <div class="hilltop-footer-brand-column">
-        <a class="hilltop-footer-logo" href="/" aria-label="Hilltop Properties Zambia home"><img src="/assets/brand/hilltop-logo.png" alt="Hilltop Properties Zambia" loading="lazy" decoding="async" /></a>
+        <a class="hilltop-footer-logo" href="/" aria-label="Hilltop Properties Zambia home"><img src="/assets/brand/hilltop-logo.png" srcset="/assets/brand/hilltop-logo-384w.png 384w, /assets/brand/hilltop-logo.png 768w" sizes="180px" alt="Hilltop Properties Zambia" width="768" height="768" loading="lazy" decoding="async" /></a>
         <p class="hilltop-footer-slogan">Your Comfort Is Our Priority.</p>
         <p class="hilltop-footer-description">Connecting buyers, tenants, property owners and investors with property opportunities across Zambia.</p>
         <div class="hilltop-footer-social"><p>Connect with us</p>{{SOCIAL_LINKS}}</div>
@@ -56,9 +56,10 @@
         </div>
       </div>
     </div>
+    {{MOTION_CONTROL}}
     <div class="container hilltop-footer-bottom">
       <p>© {{YEAR}} Hilltop Properties Zambia. All rights reserved.</p>
-      <nav aria-label="Legal information"><a href="/resources.html#privacy">Privacy Policy</a><a href="/resources.html#terms">Terms of Use</a></nav>
+      <nav aria-label="Legal information"><a href="/resources.html#privacy">Privacy Policy</a><a href="/resources.html#terms">Terms of Use</a><button type="button" class="link-button" data-analytics-preferences hidden>Analytics preferences</button></nav>
     </div>
   </div>
 </footer>

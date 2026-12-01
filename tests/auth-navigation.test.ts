@@ -9,6 +9,16 @@ import {
 } from '../src/auth-navigation';
 
 describe('authentication return paths', () => {
+  it.each([
+    '/.//example.invalid', '/a/..//example.invalid', '/%2e//example.invalid',
+    '/%2e%2e//example.invalid', '/%73ign-in.html', '/%72eset-password.html',
+    '/%2561ccept-invite.html', '/accept-invite.html',
+  ])('rejects unsafe normalized path %s', path => {
+    expect(safeReturnPath(path)).toBe('/account.html');
+  });
+  it('rejects an unsafe fallback', () => {
+    expect(safeReturnPath(null, '//example.invalid')).toBe('/account.html');
+  });
   it('accepts internal paths', () => expect(safeReturnPath('/property/example?from=saved')).toBe('/property/example?from=saved'));
   it('rejects external and protocol-relative redirects', () => {
     expect(safeReturnPath('https://evil.example')).toBe('/account.html');

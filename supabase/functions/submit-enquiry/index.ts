@@ -50,6 +50,18 @@ Deno.serve(async (request) => {
         existing.data.message === input.message &&
         (existing.data.preferred_date ?? null) === (input.preferredDate ?? null);
       if (!samePayload) return response({ error: { code: 'CONFLICT', message: 'This submission key belongs to different enquiry details.' } }, 409);
+      const repaired = await client.rpc('submit_enquiry_with_notification', {
+        p_type: input.type,
+        p_property_id: input.propertyId ?? null,
+        p_customer_id: null,
+        p_name: input.name,
+        p_email: input.email,
+        p_phone: input.phone ?? null,
+        p_message: input.message,
+        p_preferred_date: input.preferredDate ?? null,
+        p_idempotency_key: input.idempotencyKey,
+      });
+      if (repaired.error) throw repaired.error;
       return response({ id: existing.data.id, duplicate: true });
     }
 
@@ -75,21 +87,25 @@ Deno.serve(async (request) => {
       const token = authHeader.replace(/^Bearer\s+/i, '');
       customerId = (await client.auth.getUser(token)).data.user?.id ?? null;
     }
-    const inserted = await client.from('enquiries').insert({ type: input.type, property_id: input.propertyId ?? null, customer_id: customerId, name: input.name, email: input.email.toLowerCase(), phone: input.phone || null, message: input.message, preferred_date: input.preferredDate ?? null, consent: true, idempotency_key: input.idempotencyKey }).select('id').single();
-    if (inserted.error) {
-      if (inserted.error.code === '23505') {
+    const submitted = await client.rpc('submit_enquiry_with_notification', {
+      p_type: input.type,
+      p_property_id: input.propertyId ?? null,
+      p_customer_id: customerId,
+      p_name: input.name,
+      p_email: input.email,
+      p_phone: input.phone ?? null,
+      p_message: input.message,
+      p_preferred_date: input.preferredDate ?? null,
+      p_idempotency_key: input.idempotencyKey,
+    }).single();
+    if (submitted.error || !submitted.data?.id) {
+      if (submitted.error?.code === '23505') {
         const duplicate = await client.from('enquiries').select('id').eq('idempotency_key', input.idempotencyKey).single();
         return response({ id: duplicate.data?.id, duplicate: true });
       }
-      throw inserted.error;
+      throw submitted.error ?? new Error('enquiry transaction failed');
     }
-    const resendKey = Deno.env.get('RESEND_API_KEY');
-    const staffEmail = Deno.env.get('STAFF_NOTIFICATION_EMAIL');
-    if (resendKey && staffEmail) {
-      const emailResponse = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: Deno.env.get('EMAIL_FROM'), to: [staffEmail], subject: `New ${input.type} enquiry`, text: `Reference: ${inserted.data.id}\nName: ${input.name}\nEmail: ${input.email}\nPhone: ${input.phone || 'Not supplied'}\n\n${input.message}` }) });
-      if (!emailResponse.ok) console.error('enquiry_email_failed', { enquiryId: inserted.data.id, status: emailResponse.status });
-    }
-    return response({ id: inserted.data.id }, 201);
+    return response({ id: submitted.data.id, duplicate: submitted.data.created === false }, submitted.data.created === false ? 200 : 201);
   } catch (error) {
     console.error('submit_enquiry_failed', { message: error instanceof Error ? error.message : 'unknown' });
     return response({ error: { code: 'INTERNAL_ERROR', message: 'The enquiry could not be submitted.' } }, 500);

@@ -8,16 +8,43 @@ export function whatsappUrl(number: string, message: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-function searchUrl(message: string): string {
+export interface AssistantSearchFilters {
+  listing: 'sale' | 'rent' | 'investment';
+  query?: string;
+  bedrooms?: number;
+  maxPrice?: number;
+  currency?: 'ZMW' | 'USD';
+}
+
+export function parseAssistantSearch(message: string): AssistantSearchFilters {
   const text = message.toLowerCase();
-  const params = new URLSearchParams();
-  params.set('listing', text.includes('rent') ? 'rent' : text.includes('invest') ? 'investment' : 'sale');
-  const location = ['lusaka', 'livingstone', 'chongwe'].find((place) => text.includes(place));
-  if (location) params.set('q', location);
-  const bedrooms = text.match(/(\d{1,2})\s*(?:bed|bedroom)/)?.[1];
-  if (bedrooms) params.set('bedrooms', bedrooms);
-  const budget = text.match(/(?:k|zmw)\s*([\d,.]+)/i)?.[1]?.replace(/[,]/g, '');
-  if (budget && Number.isFinite(Number(budget))) params.set('maxPrice', budget);
+  const listing: AssistantSearchFilters['listing'] = text.includes('rent') || text.includes('rental')
+    ? 'rent'
+    : text.includes('invest') ? 'investment' : 'sale';
+  const knownLocations=['lusaka','livingstone','chongwe','ndola','kitwe','kabwe','kasama','chipata','kabwe'];
+  const query=knownLocations.find(place=>text.includes(place));
+  const bedroomsMatch=text.match(/(\d{1,2})\s*(?:bed|bedroom)/);
+  const bedrooms=bedroomsMatch?Number(bedroomsMatch[1]):undefined;
+  const usd=/\b(?:usd|\$)\b/i.test(text);
+  const priceMatch=text.match(/(?:under|below|max(?:imum)?|budget(?: of)?|k|zmw|usd|\$)\s*([0-9][0-9,.]*(?:[kKmM])?)/i);
+  let maxPrice: number|undefined;
+  if(priceMatch){
+    const raw=priceMatch[1].trim().replace(/,/g,'').toLowerCase();
+    const multiplier=raw.endsWith('m')?1_000_000:raw.endsWith('k')?1_000:1;
+    const base=Number(raw.replace(/[km]$/,''));
+    if(Number.isFinite(base)&&base>=0)maxPrice=base*multiplier;
+  }
+  if(/not in lusaka|without lusaka|exclude lusaka/.test(text)) return {listing,currency:usd?'USD':'ZMW'};
+  return {listing,query,bedrooms,maxPrice,currency:usd?'USD':'ZMW'};
+}
+
+export function searchUrl(message: string): string {
+  const filters=parseAssistantSearch(message);
+  const params=new URLSearchParams();
+  params.set('listing',filters.listing);
+  if(filters.query)params.set('q',filters.query);
+  if(filters.bedrooms!==undefined)params.set('bedrooms',String(filters.bedrooms));
+  if(filters.maxPrice!==undefined){params.set('maxPrice',String(filters.maxPrice));params.set('currency',filters.currency??'ZMW');}
   return `/properties.html?${params}`;
 }
 
@@ -37,17 +64,25 @@ export function installPublicWidgets(): void {
   launcher.className = 'assistant-launcher';
   launcher.setAttribute('aria-label', 'Chat: open Hilltop Property Assistant');
   launcher.setAttribute('aria-expanded', 'false');
-  launcher.textContent = 'Chat';
+  launcher.title = 'Hilltop Property Assistant';
+  launcher.innerHTML = '<svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 20.5l1.3-4.2a8.5 8.5 0 1 1 15.2-4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1" fill="#F7C928"/><circle cx="12" cy="11.5" r="1" fill="#F7C928"/><circle cx="15.5" cy="11.5" r="1" fill="#F7C928"/></svg>';
 
   launcher.addEventListener('click', () => {
     assistant.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
     assistant.querySelector<HTMLInputElement>('input')?.focus();
   });
-  assistant.querySelector('[data-chat-close]')?.addEventListener('click', () => {
+  const closeAssistant = () => {
     assistant.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
     launcher.focus();
+  };
+  assistant.querySelector('[data-chat-close]')?.addEventListener('click', closeAssistant);
+  assistant.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeAssistant();
+    }
   });
   assistant.querySelector<HTMLFormElement>('form')?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -88,6 +123,7 @@ async function updateAccountLinks() {
     }
   }
   document.querySelectorAll<HTMLAnchorElement>('a[href="/account.html"]').forEach((link)=>{
+    if(link.classList.contains('hilltop-saved-link')) return;
     if(profile || accountUnavailable){
       if(/account|saved/i.test(link.textContent??''))link.textContent='My account';
       link.href='/account.html';

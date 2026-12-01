@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="referrer" content="no-referrer"/>
+  <title>Accept agent invitation | Hilltop Properties Zambia</title>
+  <link rel="stylesheet" href="/styles.css"/>
+  <link rel="stylesheet" href="/auth.css"/>
+  <script type="module" src="/src/accept-invite.ts"></script>
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <img class="auth-logo" src="/assets/brand/hilltop-logo.png" alt="Hilltop Properties Zambia"/>
+      <p class="eyebrow">Agent account</p>
+      <h1>Accept invitation</h1>
+      <p role="status" aria-live="polite">Verifying invitation.</p>
+      <form data-invite-form method="post" hidden>
+        <label>Password
+          <input type="password" name="password" minlength="8" autocomplete="new-password" required/>
+        </label>
+        <label>Confirm password
+          <input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required/>
+        </label>
+        <button type="submit" class="button button-yellow">Create password</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

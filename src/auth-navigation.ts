@@ -1,30 +1,27 @@
 const AUTH_ROUTES = new Set([
-  '/sign-in.html',
-  '/sign-up.html',
-  '/forgot-password.html',
-  '/reset-password.html',
-  '/sign-out.html',
+  '/sign-in.html', '/sign-up.html', '/forgot-password.html',
+  '/reset-password.html', '/sign-out.html', '/accept-invite.html',
 ]);
+const VALIDATION_ORIGIN = 'https://hilltop-return.invalid';
+
+function validateReturnPath(value: string | null | undefined): string | null {
+  if (!value || value !== value.trim() || !value.startsWith('/') || value.startsWith('//')) return null;
+  if (Array.from(value).some(c => c.charCodeAt(0) <= 32 || c.charCodeAt(0) === 127 || c === '\\')) return null;
+  try {
+    const url = new URL(value, VALIDATION_ORIGIN);
+    if (url.origin !== VALIDATION_ORIGIN || url.username || url.password) return null;
+    if (!url.pathname.startsWith('/') || url.pathname.startsWith('//') || /%(?:2f|5c|00|0a|0d|25)/i.test(url.pathname)) return null;
+    const decoded = decodeURIComponent(url.pathname).toLowerCase();
+    if (decoded.startsWith('//') || AUTH_ROUTES.has(decoded) ||
+        /^\/+((auth|login|logout)(\.html)?)(\/|$)/i.test(decoded)) return null;
+    const destination = `${url.pathname}${url.search}${url.hash}`;
+    if (new URL(destination, VALIDATION_ORIGIN).origin !== VALIDATION_ORIGIN) return null;
+    return destination;
+  } catch { return null; }
+}
 
 export function safeReturnPath(value: string | null | undefined, fallback = '/account.html'): string {
-  if (!value || value !== value.trim()) return fallback;
-  if (!value.startsWith('/') || value.startsWith('//')) return fallback;
-  if (Array.from(value).some((character) => {
-    const code = character.charCodeAt(0);
-    return code <= 32 || code === 127 || character === '\\';
-  })) return fallback;
-
-  try {
-    const origin = 'https://hilltop-return.invalid';
-    const url = new URL(value, origin);
-    if (url.origin !== origin || url.username || url.password) return fallback;
-    if (!url.pathname.startsWith('/') || /%(?:2f|5c|00|0a|0d)/i.test(url.pathname)) return fallback;
-    if (AUTH_ROUTES.has(url.pathname.toLowerCase())) return fallback;
-    if (/^(?:\/+)(?:auth|login|logout)(?:\.html)?(?:\/|$)/i.test(url.pathname)) return fallback;
-    return `${url.pathname}${url.search}${url.hash}`;
-  } catch {
-    return fallback;
-  }
+  return validateReturnPath(value) ?? validateReturnPath(fallback) ?? '/account.html';
 }
 
 export function buildSignInUrl(destination?: string | null): string {

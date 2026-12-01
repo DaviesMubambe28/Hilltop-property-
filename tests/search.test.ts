@@ -18,6 +18,7 @@ describe('search parameter validation', () => {
       locationId,
       propertyTypeId: typeId,
       listingType: 'sale',
+      currency: 'ZMW',
       minPrice: 1_000_000,
       maxPrice: 5_000_000,
       page: 3,
@@ -71,5 +72,36 @@ describe('search parameter validation', () => {
     expect(filters.bedrooms).toBeUndefined();
     expect(filters.bathrooms).toBeUndefined();
     expect(filters.minLandSize).toBeUndefined();
+  });
+  it('retains only supported explicit currencies',()=>{
+    expect(parseSearchFilters(new URLSearchParams({currency:'USD',minPrice:'100'}),'sale').currency).toBe('USD');
+    expect(parseSearchFilters(new URLSearchParams({currency:'GBP',minPrice:'100'}),'sale').currency).toBeUndefined();
+    expect(parseSearchFilters(new URLSearchParams({currency:'GBP',minPrice:'100'}),'sale').invalidCurrency).toBe(true);
+  });
+  it('leaves mixed-currency browse unrestricted without price operations',()=>{
+    expect(parseSearchFilters(new URLSearchParams(),'sale').currency).toBeUndefined();
+  });
+  it('defaults legacy numerical bounds and price sorts to ZMW',()=>{
+    expect(parseSearchFilters(new URLSearchParams('maxPrice=500000'),'sale').currency).toBe('ZMW');
+    expect(parseSearchFilters(new URLSearchParams('sort=priceAsc'),'sale').currency).toBe('ZMW');
+  });
+  it('preserves an explicit USD budget and flags invalid ranges',()=>{
+    expect(parseSearchFilters(new URLSearchParams('currency=USD&maxPrice=200000'),'sale').currency).toBe('USD');
+    expect(parseSearchFilters(new URLSearchParams('minPrice=5000&maxPrice=1000'),'sale').invalidPriceRange).toBe(true);
+  });
+});
+
+describe('Zambian rental budget presets', () => {
+  it.each([['0-3000', 0, 3000], ['3000-6500', 3000, 6500], ['6500-10000', 6500, 10000], ['0-10000', 0, 10000], ['10000-30000', 10000, 30000]])('applies %s to rent listings', (price, minPrice, maxPrice) => {
+    expect(parseSearchFilters(new URLSearchParams({ listing: 'rent', price: String(price) }), 'sale')).toMatchObject({ listingType: 'rent', currency: 'ZMW', minPrice, maxPrice });
+  });
+  it('preserves the open-ended rental budget', () => {
+    expect(parseSearchFilters(new URLSearchParams('listing=rent&price=30000-'), 'sale')).toMatchObject({ minPrice: 30000, currency: 'ZMW' });
+  });
+  it('does not treat a ZMW preset as a USD budget', () => {
+    const result = parseSearchFilters(new URLSearchParams('currency=USD&price=0-1000000&maxPrice=250000'), 'sale');
+    expect(result.maxPrice).toBe(250000);
+    expect(result.minPrice).toBeUndefined();
+    expect(result.currency).toBe('USD');
   });
 });

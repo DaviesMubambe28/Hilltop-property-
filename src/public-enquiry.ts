@@ -1,3 +1,4 @@
+import { trackConfirmedLead } from './integrations/analytics';
 import { submitEnquiry } from './services/enquiries';
 import type { EnquiryInput } from './types';
 import { createSubmissionController } from './lead-submission';
@@ -30,6 +31,7 @@ document.querySelectorAll<HTMLFormElement>('[data-public-enquiry]').forEach((for
       });
       form.reset();
       controller.finish('confirmed');
+      trackConfirmedLead(result.id, type);
       if (status) status.textContent = `Thank you. Your enquiry has been received. A Hilltop Properties representative will contact you. Reference: ${result.id.slice(0, 8)}.`;
       if (button) { button.disabled = false; button.textContent = form.dataset.submitLabel ?? 'Send another enquiry'; }
     } catch (error) {

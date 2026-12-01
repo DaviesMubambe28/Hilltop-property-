@@ -59,6 +59,52 @@
 .auth-body .auth-footer { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; padding:22px; color:var(--auth-muted); background:var(--auth-paper); border-top:1px solid var(--auth-border); font-size:13px; }
 .auth-body :where(a,button,input):focus-visible { outline:3px solid var(--auth-navy); outline-offset:3px; }
 .auth-body [data-registration-cleanup],.auth-body [data-password-cleanup] { width:100%; min-height:52px; margin-top:12px; }
+.auth-shell {
+  min-height:100svh;
+  width:min(100%,32rem);
+  margin-inline:auto;
+  display:grid;
+  place-items:center;
+  padding:var(--hp-space-12) var(--hp-space-4);
+}
+.auth-shell .auth-card {
+  width:min(100%,28rem);
+  padding:var(--hp-space-8);
+  border:1px solid var(--hp-border);
+  border-top:4px solid var(--hp-yellow);
+  background:#fff;
+}
+.auth-shell .auth-logo {
+  display:block;
+  width:min(11rem,70%);
+  height:auto;
+  max-height:4rem;
+  margin:0 auto var(--hp-space-6);
+  object-fit:contain;
+}
+.auth-shell form {
+  display:grid;
+  gap:var(--hp-space-4);
+  margin-top:var(--hp-space-6);
+}
+.auth-shell form label {
+  display:grid;
+  gap:var(--hp-space-2);
+  font-size:.9rem;
+  font-weight:700;
+}
+.auth-shell form input {
+  min-height:44px;
+  width:100%;
+  border:1px solid #81929a;
+  border-radius:var(--radius);
+  padding:.7rem .85rem;
+  background:#fff;
+  font:inherit;
+}
+.auth-shell form button {
+  min-height:44px;
+}
 @media (max-width:800px) {
   .auth-body .auth-main { padding:28px 20px; }
   .auth-body .auth-layout { width:min(520px,100%); grid-template-columns:minmax(0,1fr); }
@@ -77,3 +123,13 @@
   .auth-body .auth-photo-slide { transition:none; }
 }
 .auth-body .auth-form .auth-stay-signed-in{display:grid;place-items:center;min-height:52px;margin-top:.35rem;color:#fff;text-decoration:none}.auth-body .auth-security-note{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--auth-border);color:var(--auth-muted);font-size:.82rem;line-height:1.6}.auth-body .auth-signout-layout .auth-editorial{min-height:520px}.auth-body .auth-signout-layout .auth-photo-stage:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(8,44,67,.7),transparent 65%);pointer-events:none}
+
+/* Reserve the sign-in form footprint until the existing auth gate opens.
+   The hidden form remains invisible and non-interactive. */
+.auth-body[data-auth-page="sign-in"] .auth-form[hidden] {
+  display: grid !important;
+  visibility: hidden !important;
+}
+.auth-body[data-auth-page="sign-in"] .auth-form[hidden] * {
+  visibility: hidden !important;
+}

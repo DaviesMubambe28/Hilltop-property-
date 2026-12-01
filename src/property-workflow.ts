@@ -9,18 +9,13 @@ export type ListingReviewStatus =
   | 'published';
 
 const transitions: Record<StaffRole, Partial<Record<ListingReviewStatus, ListingReviewStatus[]>>> = {
-  agent: {
-    draft: ['submitted'],
-    changes_requested: ['submitted'],
-  },
-  editor: {
-    submitted: ['under_review'],
-    changes_requested: ['under_review'],
-  },
+  agent: { draft: ['submitted'], changes_requested: ['submitted'] },
+  editor: { submitted: ['under_review', 'changes_requested'], under_review: ['changes_requested'] },
   admin: {
+    draft: ['submitted'],
     submitted: ['under_review', 'approved', 'changes_requested', 'rejected'],
     under_review: ['approved', 'changes_requested', 'rejected'],
-    changes_requested: ['under_review', 'rejected'],
+    changes_requested: ['submitted', 'under_review', 'rejected'],
     approved: ['published', 'changes_requested'],
     published: ['changes_requested'],
   },

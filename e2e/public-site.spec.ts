@@ -1,9 +1,14 @@
 import { expect, test } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
 
 test('dedicated public journeys load and expose working forms', async ({ page }) => {
   await page.goto('/properties.html?listing=rent');
   await expect(page.getByRole('heading', { name: 'Available properties.' })).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Rent' })).toHaveAttribute('aria-selected', 'true');
+  const banner = page.locator('.catalogue-hero');
+  await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(banner.locator('p:not(.eyebrow)')).toBeVisible();
+  await expect(banner).toHaveCSS('background-image', /hero-villa(?:-mobile)?\.webp/);
 
   await page.goto('/sell.html');
   await expect(page.getByRole('heading', { name: 'Tell us about your property.' })).toBeVisible();
@@ -12,6 +17,71 @@ test('dedicated public journeys load and expose working forms', async ({ page })
   await page.goto('/contact.html');
   await expect(page.getByRole('heading', { name: 'How can we help?' })).toBeVisible();
   await expect(page.locator('form[data-public-enquiry="general"]')).toBeVisible();
+});
+
+test('homepage category cards and hero preserve responsive layout', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find your place in Zambia.');
+  const cards = page.locator('#property-types .property-type-card');
+  await expect(cards).toHaveCount(6);
+  for (let index = 0; index < 6; index++) {
+    await cards.nth(index).scrollIntoViewIfNeeded();
+    await expect(cards.nth(index).locator('img')).toHaveJSProperty('complete', true);
+    const loaded = await cards.nth(index).locator('img').evaluate((image: HTMLImageElement) => ({
+      naturalWidth: image.naturalWidth,
+      naturalHeight: image.naturalHeight,
+    }));
+    expect(loaded.naturalWidth, `category card ${index + 1} image`).toBeGreaterThan(0);
+    expect(loaded.naturalHeight, `category card ${index + 1} image`).toBeGreaterThan(0);
+  }
+  if (testInfo.project.name === 'desktop') {
+    const positions = await cards.evaluateAll((elements) => elements.map((element) => {
+      const box = element.getBoundingClientRect();
+      return { x: Math.round(box.x), y: Math.round(box.y) };
+    }));
+    expect(new Set(positions.map((position) => position?.x)).size).toBeGreaterThan(1);
+  } else {
+    const boxes = await cards.evaluateAll((elements) => elements.map((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+    // The approved mobile layout is a two-column, row-major photo grid.
+    for (let index = 0; index < boxes.length; index += 2) {
+      const left = boxes[index], right = boxes[index + 1];
+      expect(left.width).toBeGreaterThanOrEqual(120);
+      expect(right.width).toBeGreaterThanOrEqual(120);
+      expect(Math.abs(left.y - right.y)).toBeLessThanOrEqual(1);
+      expect(left.x + left.width).toBeLessThanOrEqual(right.x + 1);
+      if (index > 0) {
+        const previousLeft = boxes[index - 2], previousRight = boxes[index - 1];
+        expect(left.y).toBeGreaterThanOrEqual(Math.max(previousLeft.y + previousLeft.height, previousRight.y + previousRight.height) - 1);
+      }
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+});
+
+test('capture final correction screenshots', async ({ page }, testInfo) => {
+  const output = `docs/screenshots/final-corrections/${testInfo.project.name}`;
+  mkdirSync(output, { recursive: true });
+
+  await page.goto('/');
+  await page.screenshot({
+    path: `${output}/${testInfo.project.name === 'mobile' ? 'header-mobile' : 'header-desktop'}.png`,
+    fullPage: false,
+  });
+  if (testInfo.project.name === 'mobile') {
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await page.screenshot({ path: `${output}/header-mobile-open.png`, fullPage: false });
+  }
+  await page.goto('/');
+  await page.locator('#homepage-hero').screenshot({ path: `${output}/hero.png` });
+  await page.locator('#property-types').screenshot({ path: `${output}/property-categories.png` });
+
+  await page.goto('/contact.html');
+  await page.locator('form[data-public-enquiry="general"]').screenshot({ path: `${output}/contact-form.png` });
+  await page.goto('/sell.html');
+  await page.locator('form[data-public-enquiry="valuation"]').screenshot({ path: `${output}/valuation-form.png` });
 });
 
 test('about and comparison journeys provide clear recovery paths', async ({ page }) => {
@@ -71,6 +141,7 @@ test('dedicated authentication pages fail safely without credentials', async ({ 
 test('public support widgets are accessible and configuration-aware', async ({ page }) => {
   await page.goto('/');
   const launcher=page.getByRole('button',{name:'Chat: open Hilltop Property Assistant'});
+  await expect(launcher.locator('svg[aria-hidden="true"]')).toBeVisible();
   await launcher.click();
   await expect(page.getByRole('region',{name:'Hilltop Property Assistant'})).toBeVisible();
   await expect(page.getByRole('link',{name:'Find a rental'})).toHaveAttribute('href','/properties.html?listing=rent');
@@ -120,10 +191,14 @@ test('property alerts only report success after persistence', async ({ page }) =
   await page.goto('/');
   const saveSearch=page.getByRole('button',{name:'Save search & enable alerts'});
   await expect(saveSearch).toBeVisible();
-  page.once('dialog',(dialog)=>dialog.accept('Lusaka homes'));
   await saveSearch.click();
-  await expect(page.locator('.toast')).toContainText('Search alerts are unavailable');
-  await expect(page.locator('.toast')).not.toContainText('Search saved');
+  const alertDialog=page.locator('#search-alert-dialog');
+  await expect(alertDialog).toBeVisible();
+  await page.locator('#search-alert-name').fill('Lusaka homes');
+  await alertDialog.getByRole('button',{name:'Save alert'}).click();
+  await expect(alertDialog.locator('[data-alert-status]')).toContainText('Supabase is not configured');
+  await expect(alertDialog).toBeVisible();
+  await expect(alertDialog).not.toContainText('Alert saved');
 });
 
 test('advanced search state is shareable and restored by browser navigation', async ({ page }) => {
@@ -131,19 +206,26 @@ test('advanced search state is shareable and restored by browser navigation', as
   await page.getByRole('tab', { name: 'Rent' }).click();
   await page.getByRole('button', { name: /Advanced search/ }).click();
   await page.getByLabel('Keywords').fill('family home');
-  await page.getByLabel('Minimum price (K)').fill('2500');
+  await page.getByLabel('Minimum price (ZMW)', { exact: true }).fill('2500');
   await page.getByLabel('Minimum bedrooms').fill('3');
   await page.getByLabel('Solar').check();
   await page.getByRole('button', { name: /Find properties/ }).click();
   await expect(page).toHaveURL(/listing=rent/);
   await expect(page).toHaveURL(/q=family\+home/);
   await expect(page).toHaveURL(/amenities=solar/);
+  await expect(page).toHaveURL(/minPrice=2500/);
+  await expect(page).toHaveURL(/currency=ZMW/);
 
+  const advanced = page.getByRole('button', { name: /Advanced search/ });
+  if (await advanced.isVisible() && await page.locator('#advanced-search').isHidden()) await advanced.click();
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page).not.toHaveURL(/q=family/);
+  await expect(page.getByLabel('Solar')).not.toBeChecked();
+  await expect(page.getByLabel('Minimum price (selected currency)', { exact: true })).toHaveValue('');
   await page.goBack();
   await expect(page.getByLabel('Keywords')).toHaveValue('family home');
   await expect(page.getByLabel('Minimum bedrooms')).toHaveValue('3');
+  await expect(page.getByLabel('Minimum price (selected currency)', { exact: true })).toHaveValue('2500');
   await expect(page.getByLabel('Solar')).toBeChecked();
 });
 
@@ -173,7 +255,7 @@ test('development property preview provides an accessible gallery and conversion
 
   if (testInfo.project.name === 'mobile') {
     await expect(page.getByRole('button', { name: 'Request viewing' }).last()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Call' })).toHaveAttribute('href', /^tel:/);
+    await expect(page.getByRole('link', { name: 'Call', exact: true })).toHaveAttribute('href', /^tel:/);
   }
 });
 

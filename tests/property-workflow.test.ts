@@ -6,6 +6,16 @@ import {
 } from '../src/property-workflow';
 
 describe('property workflow', () => {
+  it('allows editor corrections but never final approval or publication', () => {
+    expect(canTransitionListing('editor', 'submitted', 'changes_requested')).toBe(true);
+    expect(canTransitionListing('editor', 'under_review', 'approved')).toBe(false);
+    expect(canTransitionListing('editor', 'approved', 'published')).toBe(false);
+  });
+  it('supports a full administrator-owned listing', () => {
+    expect(canTransitionListing('admin', 'draft', 'submitted')).toBe(true);
+    expect(canTransitionListing('admin', 'submitted', 'approved')).toBe(true);
+    expect(canTransitionListing('admin', 'approved', 'published')).toBe(true);
+  });
   it('keeps approval and publishing under administrator control', () => {
     expect(canTransitionListing('agent', 'draft', 'submitted')).toBe(true);
     expect(canTransitionListing('agent', 'submitted', 'approved')).toBe(false);
@@ -17,6 +27,7 @@ describe('property workflow', () => {
   it('allows agents to resubmit requested changes', () => {
     expect(canTransitionListing('agent', 'changes_requested', 'submitted')).toBe(true);
     expect(canTransitionListing('agent', 'rejected', 'submitted')).toBe(false);
+    expect(canTransitionListing('admin', 'changes_requested', 'submitted')).toBe(true);
   });
 
   it('validates required property fields and financial boundaries', () => {

@@ -11,6 +11,18 @@ test.describe('Public authentication navigation', () => {
     '/compare.html',
   ];
 
+  test('desktop and mobile show only one customer sign-in control', async ({ page }, testInfo) => {
+    await page.goto('/');
+    if (testInfo.project.name === 'mobile') {
+      await page.getByRole('button', { name: 'Open menu' }).click();
+      await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Sign in' })).toBeVisible();
+    } else {
+      const visibleSignIns = page.locator('.hilltop-header [data-account-entry]:visible');
+      await expect(visibleSignIns).toHaveCount(1);
+      await expect(visibleSignIns).toHaveText(/Sign in/);
+    }
+  });
+
   for (const path of publicPages) {
     test(`provides account entry on ${path}`, async ({ page }) => {
       await page.goto(path);

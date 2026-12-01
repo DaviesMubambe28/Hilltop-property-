@@ -26,3 +26,11 @@ export function propertyStructuredData(property: Property, url: string, imageUrl
     ...(property.latitude !== null && property.longitude !== null ? { geo: { '@type': 'GeoCoordinates', latitude: Number(property.latitude.toFixed(3)), longitude: Number(property.longitude.toFixed(3)) } } : {}),
   };
 }
+
+/** Prefer a usable agent number; otherwise use the published company contact. */
+export function propertyContactHref(agentPhone: string | null | undefined, companyHref: string | null | undefined): string {
+  const phone = agentPhone?.trim().replace(/[\s().-]/g, '') ?? '';
+  if (/^\+?[0-9]{7,15}$/.test(phone)) return `tel:${phone}`;
+  if (companyHref && /^tel:\+?[0-9]{7,15}$/.test(companyHref)) return companyHref;
+  return '/contact.html';
+}

@@ -16,31 +16,15 @@
   </div>
   <div class="container nav-wrap hilltop-main-nav">
     <a class="brand hilltop-official-brand" href="/" aria-label="Hilltop Properties Zambia home">
-      <img src="/assets/brand/hilltop-logo.png" alt="Hilltop Properties Zambia — Your Comfort Is Our Priority" width="768" height="768" fetchpriority="high" />
+      <img src="/assets/brand/hilltop-logo.png" srcset="/assets/brand/hilltop-logo-384w.png 384w, /assets/brand/hilltop-logo.png 768w" sizes="180px" alt="Hilltop Properties Zambia — Your Comfort Is Our Priority" width="768" height="768" fetchpriority="high" />
     </a>
     <nav class="desktop-nav hilltop-desktop-nav" aria-label="Main navigation">
       <a class="hilltop-nav-link" href="/">Home</a>
       <a class="hilltop-nav-link" href="/about.html">About Us</a>
-      <details class="hilltop-nav-dropdown">
-        <summary>Property</summary>
-        <div class="hilltop-dropdown-panel">
-          <a href="/properties.html">All properties</a>
-          <a href="/properties.html?listing=sale">Buy property</a>
-          <a href="/properties.html?listing=rent">Rent property</a>
-          <a href="/properties.html?q=land">Land &amp; plots</a>
-          <a href="/properties.html?listing=investment">Investment properties</a>
-          <a href="/#property-types">Explore property types</a>
-        </div>
-      </details>
-      <details class="hilltop-nav-dropdown">
-        <summary>Services</summary>
-        <div class="hilltop-dropdown-panel">
-          <a href="/sell.html">Sell your property</a>
-          <a href="/contact.html">Property enquiries</a>
-          <a href="/resources.html">Property guides</a>
-          <a href="/#tools">Calculators</a>
-        </div>
-      </details>
+      <a class="hilltop-nav-link" href="/properties.html?listing=sale">Buy</a>
+      <a class="hilltop-nav-link" href="/properties.html?listing=rent">Rent</a>
+      <a class="hilltop-nav-link" href="/properties.html?listing=investment">Invest</a>
+      <a class="hilltop-nav-link" href="/sell.html">Sell</a>
       <a class="hilltop-nav-link" href="/contact.html">Contact</a>
     </nav>
     <div class="nav-actions hilltop-nav-actions">
@@ -49,6 +33,7 @@
         <span>Saved properties</span>
       </a>
       {{ACCOUNT_CONTROL}}
+      {{PROPERTY_MANAGEMENT_CONTROL}}
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -66,7 +51,8 @@
     <a href="/sell.html">Sell your property</a>
     <a href="/resources.html">Property guides</a>
     <a href="/#tools">Calculators</a>
-    <a href="/account.html">My account</a>
+    {{ACCOUNT_CONTROL}}
+    {{PROPERTY_MANAGEMENT_CONTROL}}
     <a href="/contact.html">Contact</a>
     <div class="hilltop-mobile-contact">
       <a href="tel:{{PHONE_URI}}">{{PHONE_LABEL}}</a>

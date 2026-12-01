@@ -15,18 +15,33 @@ export interface MortgageResult {
   monthlyRepayment: number;
 }
 
+export function monthlyRepayment(principal: number, annualRatePct: number, months: number): number {
+  if (!Number.isFinite(principal) || principal < 0 || !Number.isFinite(annualRatePct) || annualRatePct < 0 ||
+      !Number.isSafeInteger(months) || months < 1) {
+    throw new RangeError('Enter a valid loan amount, rate and term.');
+  }
+  const r = annualRatePct / 1200;
+  const payment = r === 0 ? principal / months : principal * r / (-Math.expm1(-months * Math.log1p(r)));
+  if (!Number.isFinite(payment)) throw new RangeError('The estimate is outside supported limits.');
+  return payment;
+}
+
+export function grossRentalYieldPct(monthlyRent: number, purchasePrice: number): number {
+  if (!Number.isFinite(monthlyRent) || monthlyRent < 0 || !Number.isFinite(purchasePrice) || purchasePrice <= 0) {
+    throw new RangeError('Enter valid rent and price.');
+  }
+  return 1200 * monthlyRent / purchasePrice;
+}
+
 export function calculateMortgage(input: z.input<typeof mortgageInput>): MortgageResult {
   const parsed = mortgageInput.safeParse(input);
   if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Check the mortgage values.');
   const values = parsed.data;
   const principal = values.propertyPrice - values.deposit;
-  const payments = values.termYears * 12;
-  const monthlyRate = values.annualInterestRate / 100 / 12;
-  const monthlyRepayment = monthlyRate === 0
-    ? principal / payments
-    : principal * monthlyRate * (1 + monthlyRate) ** payments / ((1 + monthlyRate) ** payments - 1);
-
-  return { principal, monthlyRepayment };
+  return {
+    principal,
+    monthlyRepayment: monthlyRepayment(principal, values.annualInterestRate, values.termYears * 12),
+  };
 }
 
 const affordabilityInput = z.object({
@@ -66,11 +81,15 @@ export function calculateRentalYield(input: z.input<typeof rentalYieldInput>) {
   const parsed = rentalYieldInput.safeParse(input);
   if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Check the rental yield values.');
   const annualIncome = parsed.data.monthlyRent * 12;
-  if (parsed.data.annualExpenses > annualIncome) throw new Error('Annual expenses cannot exceed annual rental income.');
+  const grossYield = annualIncome / parsed.data.purchasePrice * 100;
+  const netYield = (annualIncome - parsed.data.annualExpenses) / parsed.data.purchasePrice * 100;
+  if (![annualIncome, grossYield, netYield].every(Number.isFinite)) {
+    throw new RangeError('Values are outside supported limits.');
+  }
   return {
     annualIncome,
-    grossYield: annualIncome / parsed.data.purchasePrice * 100,
-    netYield: (annualIncome - parsed.data.annualExpenses) / parsed.data.purchasePrice * 100,
+    grossYield,
+    netYield,
   };
 }
 

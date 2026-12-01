@@ -27,7 +27,28 @@ test.describe('Mocked authentication journeys', () => {
         return;
       }
       if (url.includes('/auth/v1/user')) {
-        await route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ message: 'no session' }) });
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            id: '10000000-0000-4000-8000-000000000001',
+            email: 'customer@example.invalid',
+          }),
+        });
+        return;
+      }
+      if (url.includes('/rest/v1/profiles')) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            id: '10000000-0000-4000-8000-000000000001',
+            full_name: 'Test Customer',
+            phone: null,
+            role: 'customer',
+            is_active: true,
+          }),
+        });
         return;
       }
       await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });

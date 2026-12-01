@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateAffordability, calculateBuyingCosts, calculateMortgage, calculateRentalYield } from '../src/calculators';
+import { calculateAffordability, calculateBuyingCosts, calculateMortgage, calculateRentalYield, monthlyRepayment, grossRentalYieldPct } from '../src/calculators';
 
 describe('mortgage calculator', () => {
   it('calculates an amortised monthly repayment', () => {
@@ -48,13 +48,29 @@ describe('affordability calculator', () => {
   });
 });
 
+describe('reference financial helpers',()=>{
+  it('calculates monthly repayment with zero and positive rates',()=>{
+    expect(monthlyRepayment(12000,0,12)).toBe(1000);
+    expect(monthlyRepayment(2000000,15,240)).toBeGreaterThan(0);
+  });
+  it('rejects invalid monthly repayment inputs',()=>{
+    expect(()=>monthlyRepayment(-1,15,12)).toThrow();
+    expect(()=>monthlyRepayment(100,0,0)).toThrow();
+  });
+  it('calculates gross annualized rental yield',()=>{
+    expect(grossRentalYieldPct(12000,1200000)).toBe(12);
+  });
+});
+
 describe('rental yield calculator', () => {
   it('calculates annual income, gross yield and net yield', () => {
     expect(calculateRentalYield({ purchasePrice: 1_200_000, monthlyRent: 12_000, annualExpenses: 24_000 })).toEqual({ annualIncome: 144_000, grossYield: 12, netYield: 10 });
   });
 
-  it('rejects expenses greater than annual rental income', () => {
-    expect(() => calculateRentalYield({ purchasePrice: 1_000_000, monthlyRent: 5_000, annualExpenses: 60_001 })).toThrow('expenses');
+  it('reports a negative net yield when expenses exceed annual rental income', () => {
+    const result = calculateRentalYield({ purchasePrice: 1_000_000, monthlyRent: 5_000, annualExpenses: 60_001 });
+    expect(result.annualIncome).toBe(60_000);
+    expect(result.netYield).toBeCloseTo(-0.0001);
   });
 
   it('returns zero yields when no rent is expected', () => {

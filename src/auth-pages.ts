@@ -21,6 +21,7 @@ import {
   authErrorDiagnostic,
   type AuthOperation,
 } from './auth-errors';
+import { isAccountRole, roleDestination } from './role-navigation';
 
 const form = document.querySelector<HTMLFormElement>('[data-auth-form]');
 const feedback = document.querySelector<HTMLElement>('[role="status"]');
@@ -34,6 +35,7 @@ let recoveryUserId: string | null = null;
 let submissionInProgress = false;
 let navigationPending = false;
 let registrationCleanupPending = false;
+let confirmationCleanupRunning = false;
 
 function message(text: string, error = false) {
   if (!feedback) return;
@@ -82,7 +84,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-toggle-password]').forEach((
     input.type = visible ? 'password' : 'text';
     button.textContent = visible ? 'Show' : 'Hide';
     button.setAttribute('aria-pressed', String(!visible));
-    button.setAttribute('aria-label', visible ? 'Reveal characters' : 'Hide characters');
+    button.setAttribute('aria-label', visible ? 'Show characters' : 'Hide characters');
   });
 });
 
@@ -229,10 +231,28 @@ if (page === 'sign-in' && config) {
     const supabase = requireSupabase();
     const { data: authSubscription } = supabase.auth.onAuthStateChange((event, session) => {
       if (isSignupConfirmation && event === 'SIGNED_IN' && session?.user) {
-        void signOutCurrentSession().catch((error) => {
-          if (import.meta.env.DEV) console.warn('[Hilltop Auth] confirmation cleanup', authErrorDiagnostic(error));
-        });
-        message('Email confirmation received. Please sign in to continue.');
+        if (confirmationCleanupRunning) return;
+        confirmationCleanupRunning = true;
+        const expectedId = session.user.id;
+        setBusy(true);
+        window.setTimeout(() => {
+          void (async () => {
+            try {
+              const current = await supabase.auth.getUser();
+              if (current.error || current.data.user?.id !== expectedId) throw new Error('Session changed');
+              await signOutCurrentSession();
+              message('Email confirmation received. Please sign in to continue.');
+            } catch (error) {
+              registrationCleanupPending = true;
+              message('Confirmation received, but session cleanup could not be completed. Please retry.', true);
+              showRegistrationCleanupRetry();
+              if (import.meta.env.DEV) console.warn('[Hilltop Auth] confirmation cleanup', authErrorDiagnostic(error));
+            } finally {
+              confirmationCleanupRunning = false;
+              setBusy(false);
+            }
+          })();
+        }, 0);
       }
     });
     window.addEventListener('beforeunload', () => authSubscription.subscription.unsubscribe(), { once: true });
@@ -267,10 +287,17 @@ form?.addEventListener('submit', async (event) => {
       if (!result.data.session || !result.data.user || result.data.session.user.id !== result.data.user.id) {
         throw new AuthFormError('We could not establish your session. Please try again.');
       }
+      const verified = await currentProfile();
+      if (!verified || verified.user.id !== result.data.user.id || !isAccountRole(verified.profile.role)) {
+        throw new AuthFormError('Your account could not be verified. Please try again.');
+      }
+      if (!verified.profile.is_active) {
+        await signOutCurrentSession();
+        throw new AuthFormError('Your account is unavailable. Contact Hilltop for assistance.');
+      }
       navigationPending = true;
       form.reset();
-      message('Signed in successfully.');
-      location.replace(returnTo);
+      location.replace(roleDestination(verified.profile.role, returnTo));
     } else if (page === 'sign-up') {
       const fullName = String(data.get('full_name') ?? '').trim();
       const email = String(data.get('email') ?? '').trim();

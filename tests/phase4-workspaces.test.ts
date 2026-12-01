@@ -19,7 +19,7 @@ describe('Phase 4 operational workspaces', () => {
     const admin = read('admin.html');
     expect(admin).toContain('Property approval queue');
     expect(admin).toContain('Secure agent invitation');
-    expect(admin).toContain('Publish approved property');
+    expect(admin).toContain('Submit for review');
     expect(admin).toContain('id="dashboard-stats"');
   });
 
@@ -31,9 +31,12 @@ describe('Phase 4 operational workspaces', () => {
     expect(migration).toContain('properties_agent_update');
   });
 
-  it('uses confirmation-based sign-out and the six-second hero interval', () => {
+  it('uses confirmation-based sign-out and a fifteen-second automatic hero interval', () => {
     expect(read('sign-out.html')).toContain('Opening this page has not signed you out');
     expect(read('src/auth-pages.ts')).toContain("location.replace('/')");
-    expect(read('script.js')).toContain('const delay = 6000');
+    expect(read('hero-slideshow.js')).toContain('const intervalMs = 15_000');
+    expect(read('index.html')).not.toContain('hero-previous');
+    expect(read('index.html')).not.toContain('hero-next');
+    expect(read('index.html')).not.toContain('hero-slide-indicators');
   });
 });

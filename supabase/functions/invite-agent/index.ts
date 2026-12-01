@@ -1,6 +1,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.47.10';
 import { z } from 'npm:zod@4.1.12';
-import { originAllowed } from '../_shared/security.ts';
+import { originAllowed,hmac,consumeRateLimit } from '../_shared/security.ts';
+
+// Change only after the server-side invitation lifecycle passes acceptance.
+function invitationLifecycleReady(): boolean { return false; }
 
 const schema = z.object({
   email: z.string().trim().email().max(254),
@@ -29,7 +32,23 @@ Deno.serve(async request => {
   try {
     const authorization = request.headers.get('authorization');
     if (!authorization) return response({ error: { message: 'Administrator authentication is required.' } }, 401);
-    const input = schema.safeParse(await request.json());
+    const bytes=await (async()=>{
+      const reader=request.body?.getReader();
+      if(!reader)return new Uint8Array();
+      const chunks:Uint8Array[]=[];let total=0;
+      while(true){
+        const part=await reader.read();
+        if(part.done)break;
+        total+=part.value.byteLength;
+        if(total>10_000){await reader.cancel();throw new Error('request_too_large');}
+        chunks.push(part.value);
+      }
+      const result=new Uint8Array(total);let offset=0;
+      for(const chunk of chunks){result.set(chunk,offset);offset+=chunk.byteLength;}
+      return result;
+    })();
+    let input;
+    try{input=schema.safeParse(JSON.parse(new TextDecoder().decode(bytes)));}catch{return response({error:{message:'Check the agent details.'}},422);}
     if (!input.success) return response({ error: { message: 'Check the agent details.' } }, 422);
 
     const client = createClient(
@@ -44,8 +63,23 @@ Deno.serve(async request => {
     if (profile.error || profile.data?.role !== 'admin' || !profile.data.is_active) {
       return response({ error: { message: 'Administrator access is required.' } }, 403);
     }
+    // Release hold: onboarding lifecycle is not ready. Never send email or create a user while paused.
+    if (!invitationLifecycleReady()) {
+      return response({error:{message:'New agent invitations are paused.'}},503);
+    }
+    const secret=Deno.env.get('RATE_LIMIT_SECRET');
+    if(!secret)return response({error:{message:'Invitation service unavailable.'}},503);
+    const rateKey=await hmac(`invite-agent:${caller.data.user.id}`,secret);
+    if(!await consumeRateLimit(client,'invite-agent',rateKey,10,3600)){
+      return response({error:{message:'Too many invitations. Try again later.'}},429);
+    }
+    if(input.data.branchId){
+      const branch=await client.from('branches').select('id').eq('id',input.data.branchId).eq('is_active',true).maybeSingle();
+      if(branch.error)return response({error:{message:'Branch verification unavailable.'}},503);
+      if(!branch.data)return response({error:{message:'Choose an active branch.'}},422);
+    }
 
-    const redirectTo = new URL('/reset-password.html', allowedOrigin).toString();
+    const redirectTo = new URL('/accept-invite.html', allowedOrigin).toString();
     const invited = await client.auth.admin.inviteUserByEmail(input.data.email.toLowerCase(), {
       redirectTo,
       data: { full_name: input.data.fullName },
@@ -63,8 +97,8 @@ Deno.serve(async request => {
       role: 'agent',
       branch_id: input.data.branchId,
       is_active: true,
-    }).eq('id', userId);
-    if (profileUpdate.error) throw profileUpdate.error;
+    }).eq('id', userId).select('id,role,is_active').single();
+    if(profileUpdate.error||profileUpdate.data?.role!== 'agent'||!profileUpdate.data.is_active)throw new Error('agent_enrollment_failed');
     const agent = await client.from('agents').insert({
       profile_id: userId,
       branch_id: input.data.branchId,
@@ -85,7 +119,8 @@ Deno.serve(async request => {
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
         { auth: { persistSession: false } },
       );
-      await cleanup.auth.admin.deleteUser(invitedUserId);
+      const deleted=await cleanup.auth.admin.deleteUser(invitedUserId);
+      if(deleted.error)console.error('invite_cleanup_failed',{code:'reconciliation_required'});
     }
     console.error('invite_agent_failed', { message: error instanceof Error ? error.message : 'unknown' });
     return response({ error: { message: 'The agent invitation could not be completed.' } }, 500);

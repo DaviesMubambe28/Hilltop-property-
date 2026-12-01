@@ -10,3 +10,11 @@ coverage/
 .DS_Store
 
 work/
+/.wrangler/
+/.dev.vars
+/.dev.vars.*
+!/.dev.vars.example
+/.env.*
+!/.env.example
+/hilltop-phase3e.bundle
+/docs/screenshots/

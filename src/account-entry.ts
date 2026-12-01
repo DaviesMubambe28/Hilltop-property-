@@ -6,6 +6,8 @@ import {
   reportAccountFailure,
   type AccountAccessStage,
 } from './account-access';
+import { requireSupabase } from './supabase';
+import { createAccountSessionScope } from './account-session';
 
 const main = document.querySelector<HTMLElement>('.account-main');
 const state = document.querySelector<HTMLElement>('#account-entry-state');
@@ -16,6 +18,40 @@ if (signOutButton) {
   signOutButton.hidden = true;
   signOutButton.addEventListener('click', () => {
     location.href = '/sign-out.html';
+  });
+}
+const scope = createAccountSessionScope();
+
+function clearPrivateAccount(): void {
+  if (main) {
+    main.hidden = true;
+    delete main.dataset.verifiedUserId;
+    main.replaceChildren();
+  }
+}
+
+function sessionChanged(): void {
+  scope.invalidate();
+  clearPrivateAccount();
+  if (signOutButton) signOutButton.hidden = true;
+  showState('Session changed.', 'Sign in again to access your account.', false);
+  window.setTimeout(() => location.replace(buildSignInUrl('/account.html')), 0);
+}
+
+if (config) {
+  const subscription = requireSupabase().auth.onAuthStateChange((event, session) => {
+    if (scope.signal.aborted) return;
+    if (event === 'SIGNED_OUT' || !scope.observe(session?.user.id ?? null)) {
+      sessionChanged();
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    scope.invalidate();
+    clearPrivateAccount();
+    subscription.data.subscription.unsubscribe();
+  }, { once: true });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) location.reload();
   });
 }
 
@@ -50,18 +86,23 @@ function showState(heading: string, description: string, allowRetry = true): voi
   state.append(label, title, copy, actions);
 }
 
-function withAccountTimeout<T>(operation: Promise<T>): Promise<T> {
-  return Promise.race([
-    operation,
-    new Promise<T>((_, reject) => {
-      window.setTimeout(() => {
-        reject(new AccountAccessError('account-initialize', { code: 'account_timeout', status: 408 }));
-      }, 12000);
-    }),
-  ]);
+async function withAccountTimeout<T>(
+  operation: Promise<T>,
+  stage: AccountAccessStage,
+  timeoutMs=12000,
+): Promise<T> {
+  let timer: number | undefined;
+  try {
+    return await Promise.race([operation,new Promise<T>((_,reject)=>{
+      timer=window.setTimeout(()=>reject(new AccountAccessError(stage,{code:'account_timeout',status:408})),timeoutMs);
+    })]);
+  } finally {
+    if(timer!==undefined) window.clearTimeout(timer);
+  }
 }
 
 async function initializeAccount() {
+  if (scope.signal.aborted) return;
   if (!config) {
     showState(
       'Account services are not connected.',
@@ -72,9 +113,14 @@ async function initializeAccount() {
   }
   let stage: AccountAccessStage = 'auth-user';
   try {
-    const session = await withAccountTimeout(currentProfile());
+    const session = await withAccountTimeout(currentProfile(), 'auth-user');
+    if (scope.signal.aborted) return;
     if (!session) {
       location.replace(buildSignInUrl('/account.html'));
+      return;
+    }
+    if (!scope.bind(session.user.id)) {
+      sessionChanged();
       return;
     }
     if (signOutButton) signOutButton.hidden = false;
@@ -83,12 +129,18 @@ async function initializeAccount() {
       return;
     }
     stage = 'account-import';
-    const accountModule = await withAccountTimeout(import('./account'));
+    const accountModule = await withAccountTimeout(import('./account'), 'account-import');
+    if (scope.signal.aborted) return;
     stage = 'account-initialize';
-    await withAccountTimeout(accountModule.mountAccount(session));
+    await withAccountTimeout(accountModule.mountAccount(session, scope.signal), 'account-initialize');
+    if (scope.signal.aborted) return;
+    if(main)main.dataset.verifiedUserId=session.user.id;
     if (state) state.hidden = true;
     if (main) main.hidden = false;
   } catch (error) {
+    if (scope.signal.aborted) return;
+    scope.invalidate();
+    clearPrivateAccount();
     reportAccountFailure(stage, error);
     const failedStage = error instanceof AccountAccessError ? error.stage : stage;
     if (failedStage === 'profile-read') {

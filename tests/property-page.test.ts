@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { galleryIndex, galleryPositionLabel, propertySlugFromLocation, propertyStructuredData } from '../src/property-page';
+import { galleryIndex, galleryPositionLabel, propertySlugFromLocation, propertyStructuredData, propertyContactHref } from '../src/property-page';
 
 describe('property page routing', () => {
   it('extracts a stable slug from a friendly URL', () => expect(propertySlugFromLocation('/property/foxdale-family-home', '')).toBe('foxdale-family-home'));
@@ -23,5 +23,19 @@ describe('property gallery navigation', () => {
 
   it('announces the current image position', () => {
     expect(galleryPositionLabel(1, 4)).toBe('Image 2 of 4');
+  });
+});
+
+describe('property contact destination', () => {
+  it('uses a valid agent number before the company number', () => {
+    expect(propertyContactHref('+260 971 123 456', 'tel:+260979972019')).toBe('tel:+260971123456');
+  });
+  it('uses the shared company contact when an agent number is missing or invalid', () => {
+    expect(propertyContactHref(null, 'tel:+260979972019')).toBe('tel:+260979972019');
+    expect(propertyContactHref('not a number', 'tel:+260979972019')).toBe('tel:+260979972019');
+  });
+  it('provides a contact page instead of an invalid call link', () => {
+    expect(propertyContactHref('', null)).toBe('/contact.html');
+    expect(propertyContactHref('abc', 'https://example.invalid')).toBe('/contact.html');
   });
 });

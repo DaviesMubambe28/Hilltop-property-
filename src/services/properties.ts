@@ -1,30 +1,43 @@
 import { requireSupabase } from '../supabase';
 import type { Property, SearchFilters } from '../types';
-import { persistedSearchFilters, savedSearchName } from '../saved-searches';
+import { persistedSearchFilters, samePersistedSearch, savedSearchName, SearchAlertAccessError } from '../saved-searches';
+import { currentProfile } from './auth';
+import { dataFailureMessage, reportDataFailure } from '../data-errors';
 
-const select = `id,reference,slug,title,summary,description,listing_type,price,price_period,currency,bedrooms,bathrooms,land_size,land_unit,floor_size,furnished_status,condition,verification_status,is_available,latitude,longitude,address,is_featured,
+const select = `id,reference,slug,title,summary,description,listing_type,price,price_period,currency,bedrooms,bathrooms,land_size,land_unit,floor_size,furnished_status,condition,verification_status,is_available,latitude,longitude,address,is_featured,show_on_homepage,
   location:locations(name,slug),property_type:property_types(name,slug),agent:agents(name,phone,email),images:property_images(storage_path,alt_text,is_primary,position),amenities:property_amenities(amenity:amenities(name,slug))`;
 
 export async function listProperties(filters: SearchFilters): Promise<{ data: Property[]; total: number }> {
+  if (filters.invalidCurrency) throw new Error('Choose a supported currency: ZMW or USD.');
+  if (filters.invalidPriceRange) throw new Error('Minimum price cannot exceed maximum price.');
   const client = requireSupabase();
   const offset = (filters.page - 1) * filters.pageSize;
-  const matched = await client.rpc('search_property_ids', {
+  const hasPriceOperation = filters.minPrice !== undefined || filters.maxPrice !== undefined
+    || filters.sort === 'priceAsc' || filters.sort === 'priceDesc';
+  const matched = await client.rpc('search_property_ids_v2', {
     p_query: filters.query ?? null, p_location_id: filters.locationId ?? null, p_province: filters.province ?? null,
     p_city_id: filters.cityId ?? null, p_neighborhood_id: filters.neighborhoodId ?? null,
     p_property_type_id: filters.propertyTypeId ?? null, p_listing_type: filters.listingType ?? null,
-    p_min_price: filters.minPrice ?? null, p_max_price: filters.maxPrice ?? null,
+    p_currency: filters.currency ?? (hasPriceOperation ? 'ZMW' : null), p_min_price: filters.minPrice ?? null, p_max_price: filters.maxPrice ?? null,
     p_bedrooms: filters.bedrooms ?? null, p_bathrooms: filters.bathrooms ?? null,
-    p_min_land_size: filters.minLandSize ?? null, p_min_floor_size: filters.minFloorSize ?? null,
+    p_min_land_size_sqm: filters.minLandSize ?? null, p_min_floor_size: filters.minFloorSize ?? null,
     p_furnished_status: filters.furnishedStatus ?? null, p_condition: filters.condition ?? null,
     p_verification_status: filters.verificationStatus ?? null, p_amenities: filters.amenities ?? [],
     p_sort: filters.sort ?? 'newest', p_limit: filters.pageSize, p_offset: offset,
   });
-  if (matched.error) throw new Error(matched.error.message);
+  if (matched.error) {
+    reportDataFailure('property search', matched);
+    throw new Error(dataFailureMessage('property search', matched));
+  }
   const rows = (matched.data ?? []) as Array<{ property_id: string; total_count: number }>;
   if (!rows.length) return { data: [], total: 0 };
   const ids = rows.map((row) => row.property_id);
-  const result = await client.from('properties').select(select).in('id', ids);
-  if (result.error) throw new Error(result.error.message);
+  const result = await client.from('properties').select(select).in('id', ids)
+    .eq('status', 'published').eq('is_available', true);
+  if (result.error) {
+    reportDataFailure('catalogue properties', result);
+    throw new Error(dataFailureMessage('catalogue properties', result));
+  }
   const propertyRows = (result.data ?? []) as unknown as Property[];
   const byId = new Map(propertyRows.map((property) => [property.id, property]));
   return { data: ids.map((id) => byId.get(id)).filter((property): property is Property => Boolean(property)), total: Number(rows[0].total_count) };
@@ -40,38 +53,59 @@ export async function listFeaturedProperties(): Promise<Property[]> {
     .eq('is_featured', true)
     .order('slug', { ascending: true })
     .limit(8);
-  if (result.error) throw new Error(result.error.message);
+  if (result.error) {
+    reportDataFailure('featured properties', result);
+    throw new Error(dataFailureMessage('featured properties', result));
+  }
   return (result.data ?? []) as unknown as Property[];
 }
 
-export async function listOptions() {
+export async function listMainHomepageProperties(limit = 6): Promise<Property[]> {
   const client = requireSupabase();
-  const [locations, types] = await Promise.all([
-    client.from('locations').select('id,name,province,parent_id').eq('is_published', true).order('name'),
-    client.from('property_types').select('id,name,slug').order('name'),
-  ]);
-  if (locations.error) throw new Error(locations.error.message);
-  if (types.error) throw new Error(types.error.message);
-  return { locations: locations.data, types: types.data };
+  const result = await client
+    .from('properties')
+    .select(select)
+    .eq('status', 'published')
+    .eq('review_status', 'published')
+    .eq('is_available', true)
+    .eq('show_on_homepage', true)
+    .order('published_at', { ascending: false })
+    .limit(limit);
+  if (result.error) {
+    reportDataFailure('main homepage properties', result);
+    throw new Error(dataFailureMessage('main homepage properties', result));
+  }
+  return (result.data ?? []) as unknown as Property[];
 }
 
-export function imageUrl(path: string): string {
-  if (path.startsWith('/')) return path;
-  return requireSupabase().storage.from('property-media').getPublicUrl(path).data.publicUrl;
+export function listLocations() {
+  return requireSupabase().from('locations').select('id,name,province,parent_id')
+    .eq('is_published', true).order('name');
 }
+
+export function listPropertyTypes() {
+  return requireSupabase().from('property_types').select('id,name,slug').order('name');
+}
+
+export { resolvePropertyImage as imageUrl } from './property-media';
 
 export async function toggleSaved(propertyId: string): Promise<boolean> {
   const client = requireSupabase();
-  const { data: { user } } = await client.auth.getUser();
-  if (!user) throw new Error('Sign in to save properties.');
-  const existing = await client.from('saved_properties').select('property_id').eq('user_id', user.id).eq('property_id', propertyId).maybeSingle();
+  const { data: userData, error: userError } = await client.auth.getUser();
+  if (userError || !userData.user) throw new Error('Sign in to save properties.');
+  const user = userData.user;
+  const existing = await client.from('saved_properties').select('property_id')
+    .eq('user_id', user.id).eq('property_id', propertyId).maybeSingle();
+  if (existing.error) throw new Error('Saved state could not be verified.');
   if (existing.data) {
-    const { error } = await client.from('saved_properties').delete().eq('user_id', user.id).eq('property_id', propertyId);
-    if (error) throw new Error(error.message);
+    const removed = await client.from('saved_properties').delete()
+      .eq('user_id', user.id).eq('property_id', propertyId).select('property_id').maybeSingle();
+    if (removed.error || !removed.data) throw new Error('Property could not be removed.');
     return false;
   }
-  const { error } = await client.from('saved_properties').insert({ user_id: user.id, property_id: propertyId });
-  if (error) throw new Error(error.message);
+  const inserted = await client.from('saved_properties').insert({ user_id: user.id, property_id: propertyId })
+    .select('property_id').single();
+  if (inserted.error || !inserted.data) throw new Error('Property could not be saved.');
   return true;
 }
 
@@ -105,6 +139,32 @@ export async function getPropertiesBySlugs(slugs: string[]): Promise<Property[]>
 }
 
 export async function savePropertySearch(name:string,filters:SearchFilters):Promise<void>{
-  const client=requireSupabase();const{data:{user}}=await client.auth.getUser();if(!user)throw new Error('Sign in to save this search.');
-  const{error}=await client.from('saved_searches').insert({user_id:user.id,name:savedSearchName(name),filters:persistedSearchFilters(filters),alert_enabled:true,last_checked_at:new Date().toISOString()});if(error)throw new Error(error.message);
+  if(filters.invalidCurrency)throw new Error('Choose a supported currency: ZMW or USD.');
+  if(filters.invalidPriceRange)throw new Error('Minimum price cannot exceed maximum price.');
+  const client=requireSupabase();
+  const verified=await currentProfile();
+  if(!verified)throw new SearchAlertAccessError('unauthenticated');
+  if(!verified.profile.is_active)throw new SearchAlertAccessError('inactive');
+  const normalized=persistedSearchFilters(filters);
+  const normalizedName=savedSearchName(name);
+  const existing=await client.from('saved_searches').select('id,user_id,name,filters,alert_enabled')
+    .eq('user_id',verified.user.id).eq('name',normalizedName).limit(50);
+  if(existing.error)throw new Error('Existing alerts could not be checked. Please retry.');
+  const matching=(existing.data??[]).find(row=>samePersistedSearch(row.filters,normalized));
+  if(matching){
+    if(matching.user_id!==verified.user.id)throw new Error('Alert ownership could not be confirmed.');
+    if(matching.alert_enabled)return;
+    const resumed=await client.from('saved_searches').update({alert_enabled:true,last_checked_at:new Date().toISOString()})
+      .eq('id',matching.id).eq('user_id',verified.user.id).select('id,user_id,alert_enabled').single();
+    if(resumed.error||!resumed.data||resumed.data.user_id!==verified.user.id||!resumed.data.alert_enabled){
+      throw new Error('Alert activation could not be confirmed. Please retry.');
+    }
+    return;
+  }
+  const inserted=await client.from('saved_searches').insert({
+    user_id:verified.user.id,name:normalizedName,filters:normalized,alert_enabled:true,last_checked_at:new Date().toISOString(),
+  }).select('id,user_id,alert_enabled').single();
+  if(inserted.error||!inserted.data||inserted.data.user_id!==verified.user.id||inserted.data.alert_enabled!==true){
+    throw new Error('Alert creation could not be confirmed. Please retry.');
+  }
 }

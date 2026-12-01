@@ -34,6 +34,9 @@ verify_jwt = false
 [functions.process-property-alerts]
 verify_jwt = false
 
+[functions.process-enquiry-notifications]
+verify_jwt = false
+
 [functions.ai-property-search]
 verify_jwt = false
 

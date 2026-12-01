@@ -7,8 +7,61 @@ test('homepage is honest and search is discoverable in the first mobile viewport
   await expect(page.locator('.location-grid')).not.toContainText(/\d+ properties/);
   await expect(page.locator('#property-map-panel')).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
-  const bounds = await page.locator('#search-query').boundingBox();
+  const bounds = await page.locator('.hp-search-primary .search-button').boundingBox();
   expect(bounds!.y + bounds!.height).toBeLessThan(844);
+  const submit = page.locator('#property-search button[type="submit"]');
+  await expect(submit).toBeVisible();
+  const submitBounds = await submit.boundingBox();
+  expect(submitBounds).not.toBeNull();
+  expect(submitBounds!.y + submitBounds!.height).toBeLessThan(844);
+});
+
+test('desktop header has one Sign in and a safe management action', async ({ page }) => {
+  await page.setViewportSize({ width:1440,height:900 });
+  await page.goto('/');
+  await expect(page.locator('.hilltop-desktop-nav').getByText('Sign in',{exact:true})).toHaveCount(0);
+  await expect(page.locator('.hilltop-nav-actions [data-account-entry]').getByText('Sign in',{exact:true})).toBeVisible();
+  await expect(page.locator('.hilltop-nav-actions .hilltop-management-button')).toBeVisible();
+  await expect(page.locator('.hilltop-nav-actions .hilltop-management-button')).toBeDisabled();
+});
+
+test('all property category photographs stay inside their media containers', async ({ page }) => {
+  await page.goto('/');
+  const cards=page.locator('#property-types .property-type-card');
+  await expect(cards).toHaveCount(6);
+  for(const card of await cards.all()){
+    const media=await card.locator('.property-type-media').boundingBox();
+    const copy=await card.locator('.property-type-copy').boundingBox();
+    const image=await card.locator('.property-type-media img').boundingBox();
+    const outer=await card.boundingBox();
+    expect(media).not.toBeNull();
+    expect(copy).not.toBeNull();
+    expect(image).not.toBeNull();
+    expect(outer).not.toBeNull();
+    // Photo-led cards stack the picture above the copy, rather than beside it.
+    expect(image!.x).toBeGreaterThanOrEqual(media!.x-1);
+    expect(image!.y).toBeGreaterThanOrEqual(media!.y-1);
+    expect(image!.x+image!.width).toBeLessThanOrEqual(media!.x+media!.width+1);
+    expect(image!.y+image!.height).toBeLessThanOrEqual(media!.y+media!.height+1);
+    expect(media!.y+media!.height).toBeLessThanOrEqual(copy!.y+1);
+    expect(copy!.x).toBeGreaterThanOrEqual(outer!.x-1);
+    expect(copy!.x+copy!.width).toBeLessThanOrEqual(outer!.x+outer!.width+1);
+    expect(copy!.y+copy!.height).toBeLessThanOrEqual(outer!.y+outer!.height+1);
+  }
+});
+
+test('password recovery pages use the official logo and 480px card', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ['/forgot-password.html', '/reset-password.html']) {
+    await page.goto(path);
+    const logo = page.locator('.auth-header img[src="/assets/brand/hilltop-logo.png"]');
+    await expect(logo).toBeVisible();
+    await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('.auth-header .brand-mark')).toHaveCount(0);
+    const card = await page.locator('.auth-card').boundingBox();
+    expect(card).not.toBeNull();
+    expect(card!.width).toBeLessThanOrEqual(500);
+  }
 });
 
 test('catalogue starts as vertical cards without automatically opening a map', async ({ page }) => {
@@ -19,6 +72,10 @@ test('catalogue starts as vertical cards without automatically opening a map', a
   const cards = await page.locator('.property-card').evaluateAll(items => items.map(item => ({ x: item.getBoundingClientRect().x, y: item.getBoundingClientRect().y })));
   expect(cards[1].x).toBe(cards[0].x);
   expect(cards[1].y).toBeGreaterThan(cards[0].y);
+  const firstCard = await page.locator('.property-card').first().boundingBox();
+  expect(firstCard).not.toBeNull();
+  expect(firstCard!.y).toBeLessThanOrEqual(620);
+  expect(firstCard!.width).toBeGreaterThan(280);
 });
 
 test('mobile catalogue filters are a keyboard dismissible dialog and restore focus', async ({ page }) => {
@@ -27,7 +84,7 @@ test('mobile catalogue filters are a keyboard dismissible dialog and restore foc
   const trigger = page.getByRole('button', { name: /Advanced search/ });
   await trigger.click();
   await expect(page.getByRole('dialog', { name: 'Filter properties' })).toBeVisible();
-  await page.getByLabel('Minimum price (K)', { exact: true }).fill('2000000');
+  await page.getByLabel('Minimum price (selected currency)', { exact: true }).fill('2000000');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.locator('.property-card')).toHaveCount(1);
   await expect(page).toHaveURL(/minPrice=2000000/);
@@ -91,6 +148,33 @@ test('gallery recovers when a photograph cannot be retrieved', async ({ page }, 
   await page.screenshot({path:`docs/screenshots/reconstruction/dialogs/gallery-error-${testInfo.project.name}.png`});
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button',{name:/Open image 2 of 2/})).toBeFocused();
+});
+
+test('desktop homepage search controls align and lookup feedback stays outside the primary row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const location=await page.locator('#search-city').boundingBox();
+  const type=await page.locator('#search-type').boundingBox();
+  const price=await page.locator('#search-price').boundingBox();
+  const search=await page.locator('.hp-search-primary .search-button').boundingBox();
+  expect(location).not.toBeNull();
+  expect(type).not.toBeNull();
+  expect(price).not.toBeNull();
+  expect(search).not.toBeNull();
+  expect(Math.abs(location!.y-type!.y)).toBeLessThanOrEqual(3);
+  expect(Math.abs(type!.y-price!.y)).toBeLessThanOrEqual(3);
+  expect(Math.abs(price!.y-search!.y)).toBeLessThanOrEqual(3);
+  const feedbackInsidePrimary=await page.locator('.hp-search-primary #homepage-search-lookup-feedback').count();
+  expect(feedbackInsidePrimary).toBe(0);
+});
+
+test('rent search shows local rent ranges and explains the advertised payment period', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Rent', exact: true }).click();
+  await expect(page.locator('#search-price')).toContainText('K3,000 – K6,500');
+  await expect(page.locator('#search-budget-note')).toContainText('advertised amount');
+  await expect(page).toHaveURL(/listing=rent/);
 });
 
 test('land filtering removes inapplicable residential criteria', async ({ page }) => {

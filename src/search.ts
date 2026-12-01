@@ -19,6 +19,14 @@ const priceRanges = new Map<string, Pick<SearchFilters, 'minPrice' | 'maxPrice'>
   ['1000000-5000000', { minPrice: 1_000_000, maxPrice: 5_000_000 }],
   ['5000000-', { minPrice: 5_000_000 }],
 ]);
+const rentalPriceRanges = new Map<string, Pick<SearchFilters, 'minPrice' | 'maxPrice'>>([
+  ['0-10000', { minPrice: 0, maxPrice: 10_000 }],
+  ['10000-30000', { minPrice: 10_000, maxPrice: 30_000 }],
+  ['30000-', { minPrice: 30_000 }],
+  ['0-3000', { minPrice: 0, maxPrice: 3_000 }],
+  ['3000-6500', { minPrice: 3_000, maxPrice: 6_500 }],
+  ['6500-10000', { minPrice: 6_500, maxPrice: 10_000 }],
+]);
 
 export function parseSearchFilters(params: URLSearchParams, listingType: ListingType): SearchFilters {
   const optional = <T>(schema: z.ZodType<T>, key: string) => {
@@ -29,8 +37,9 @@ export function parseSearchFilters(params: URLSearchParams, listingType: Listing
   const locationResult = uuid.safeParse(params.get('location'));
   const typeResult = uuid.safeParse(params.get('type'));
   const pageResult = page.safeParse(params.get('page') ?? '1');
-  const price = priceRanges.get(params.get('price') ?? '');
   const parsedListing = listing.safeParse(params.get('listing'));
+  const selectedListing = parsedListing.success ? parsedListing.data : listingType;
+  const price = params.get('currency') === 'USD' ? undefined : (selectedListing === 'rent' ? rentalPriceRanges : priceRanges).get(params.get('price') ?? '');
   const parsedProvince = province.safeParse(params.get('province'));
   const city = uuid.safeParse(params.get('city'));
   const neighborhood = uuid.safeParse(params.get('neighbourhood'));
@@ -44,9 +53,20 @@ export function parseSearchFilters(params: URLSearchParams, listingType: Listing
   const parsedCondition = condition.safeParse(params.get('condition'));
   const parsedVerification = verification.safeParse(params.get('verification'));
   const parsedSort = sort.safeParse(params.get('sort'));
+  const allListingTypes = params.get('listing') === 'all';
   const amenities = (params.get('amenities') ?? '').split(',').filter((value) => allowedAmenities.has(value));
   const explicitRange = minPrice.success || maxPrice.success;
   const validRange = !minPrice.success || !maxPrice.success || minPrice.data <= maxPrice.data;
+  const explicitCurrency = params.get('currency');
+  const hasPriceOperation = Boolean(price && !explicitRange)
+    || (validRange && (minPrice.success || maxPrice.success))
+    || (parsedSort.success && ['priceAsc', 'priceDesc'].includes(parsedSort.data));
+  const supportedCurrency = explicitCurrency === 'USD' || explicitCurrency === 'ZMW';
+  const currency: SearchFilters['currency'] = supportedCurrency
+    ? explicitCurrency
+    : hasPriceOperation && !explicitCurrency ? 'ZMW' : undefined;
+  const invalidCurrency = Boolean(explicitCurrency && !supportedCurrency);
+  const invalidPriceRange = minPrice.success && maxPrice.success && !validRange;
 
   return {
     ...(queryResult.success ? { query: queryResult.data } : {}),
@@ -55,10 +75,14 @@ export function parseSearchFilters(params: URLSearchParams, listingType: Listing
     ...(parsedProvince.success ? { province: parsedProvince.data } : {}),
     ...(city.success ? { cityId: city.data } : {}),
     ...(neighborhood.success ? { neighborhoodId: neighborhood.data } : {}),
-    listingType: parsedListing.success ? parsedListing.data : listingType,
+    ...(allListingTypes ? { allListingTypes: true } : {}),
+    ...(!allListingTypes ? { listingType: parsedListing.success ? parsedListing.data : listingType } : {}),
     ...(!explicitRange ? price : {}),
     ...(validRange && minPrice.success ? { minPrice: minPrice.data } : {}),
     ...(validRange && maxPrice.success ? { maxPrice: maxPrice.data } : {}),
+    ...(currency ? { currency } : {}),
+    ...(invalidCurrency ? { invalidCurrency: true } : {}),
+    ...(invalidPriceRange ? { invalidPriceRange: true } : {}),
     ...(bedrooms.success ? { bedrooms: bedrooms.data } : {}),
     ...(bathrooms.success ? { bathrooms: bathrooms.data } : {}),
     ...(minLandSize.success ? { minLandSize: minLandSize.data } : {}),
@@ -82,8 +106,10 @@ export function searchParamsFromFilters(filters: SearchFilters): URLSearchParams
     ['bedrooms', filters.bedrooms], ['bathrooms', filters.bathrooms], ['minLandSize', filters.minLandSize],
     ['minFloorSize', filters.minFloorSize], ['furnished', filters.furnishedStatus], ['condition', filters.condition],
     ['verification', filters.verificationStatus], ['sort', filters.sort],
+    ['currency', filters.currency],
   ];
   values.forEach(([key, value]) => { if (value !== undefined && value !== '') params.set(key, String(value)); });
+  if(filters.allListingTypes)params.set('listing','all');
   if (filters.amenities?.length) params.set('amenities', filters.amenities.join(','));
   if (filters.page > 1) params.set('page', String(filters.page));
   return params;

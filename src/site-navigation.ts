@@ -1,3 +1,5 @@
+import { initializeAnalytics } from './integrations/analytics';
+
 const header = document.querySelector<HTMLElement>('.hilltop-header');
 
 if (header) {
@@ -129,3 +131,5 @@ if (header) {
   window.addEventListener('popstate', updateActiveNavigation);
   window.addEventListener('hilltop:navigation-change', updateActiveNavigation);
 }
+
+initializeAnalytics();

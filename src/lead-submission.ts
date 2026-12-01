@@ -109,6 +109,22 @@ export function lusakaLocalToIso(localDateTime: string): string {
   return result.toISOString();
 }
 
+export function lusakaDatetimeLocal(iso: string): string {
+  const date = new Date(iso);
+  if (!Number.isFinite(date.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Lusaka',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}`;
+}
+
 export function lusakaMinimumLocal(minutesAhead = 60): string {
   const date = new Date(Date.now() + minutesAhead * 60_000);
   const parts = new Intl.DateTimeFormat('en-CA', {

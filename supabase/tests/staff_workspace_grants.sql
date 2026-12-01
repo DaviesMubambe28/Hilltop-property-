@@ -1,0 +1,25 @@
+-- Isolated test database only. Requires pgTAP and migration 030.
+begin;
+select plan(20);
+select is(has_column_privilege('authenticated','public.agents','branch_id','UPDATE'),false,'direct branch update denied');
+select is(has_column_privilege('authenticated','public.agents','name','UPDATE'),true,'agent contact editing preserved');
+select is(has_column_privilege('authenticated','public.profiles','branch_id','UPDATE'),false,'profile branch protected');
+select is(has_column_privilege('authenticated','public.branches','id','SELECT'),true,'branch id lookup');
+select is(has_column_privilege('authenticated','public.branches','name','SELECT'),true,'branch name lookup');
+select is(has_column_privilege('authenticated','public.branches','is_active','SELECT'),true,'branch active filter');
+select is(has_column_privilege('anon','public.branches','id','SELECT'),false,'anonymous branch grant unchanged');
+select is(has_table_privilege('authenticated','public.pages','SELECT'),true,'CMS page read');
+select is(has_table_privilege('authenticated','public.articles','SELECT'),true,'CMS article read');
+select is(has_column_privilege('authenticated','public.pages','is_published','UPDATE'),false,'direct page publishing denied');
+select is(has_column_privilege('authenticated','public.articles','is_published','UPDATE'),false,'direct article publishing denied');
+select is(has_column_privilege('authenticated','public.audit_logs','actor_id','SELECT'),true,'audit actor relation');
+select is(has_column_privilege('authenticated','public.audit_logs','action','SELECT'),true,'audit metadata');
+select is(has_column_privilege('authenticated','public.audit_logs','old_data','SELECT'),false,'old audit payload denied');
+select is(has_column_privilege('authenticated','public.audit_logs','new_data','SELECT'),false,'new audit payload denied');
+select is(has_function_privilege('anon','public.admin_reassign_agent_branch(uuid,uuid,uuid,uuid)','EXECUTE'),false,'anonymous branch RPC denied');
+select is(has_function_privilege('authenticated','public.admin_reassign_agent_branch(uuid,uuid,uuid,uuid)','EXECUTE'),true,'authenticated RPC entry available');
+select ok(exists(select 1 from pg_policies where schemaname='public' and tablename='branches' and policyname='branches_staff_lookup_scope' and permissive='RESTRICTIVE' and cmd='SELECT'),'branch restrictive policy');
+select ok(exists(select 1 from pg_policies where schemaname='public' and tablename='pages' and policyname='pages_staff_read_scope' and permissive='RESTRICTIVE' and cmd='SELECT'),'page restrictive policy');
+select ok(exists(select 1 from pg_policies where schemaname='public' and tablename='articles' and policyname='articles_staff_read_scope' and permissive='RESTRICTIVE' and cmd='SELECT'),'article restrictive policy');
+select * from finish();
+rollback;

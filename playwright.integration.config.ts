@@ -45,6 +45,7 @@ export default defineConfig({
       VITE_SITE_URL: 'http://127.0.0.1:4176',
       VITE_WHATSAPP_NUMBER: '260000000002',
       VITE_GA_MEASUREMENT_ID: '',
+      VITE_STAFF_PREVIEW: 'true',
     },
   },
 

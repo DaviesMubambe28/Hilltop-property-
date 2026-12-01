@@ -3,7 +3,13 @@ import { config } from './config';
 
 export const supabase = config
   ? createClient(config.VITE_SUPABASE_URL, config.VITE_SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: typeof location === 'undefined'
+          ? true
+          : !location.pathname.toLowerCase().endsWith('/accept-invite.html'),
+      },
     })
   : null;
 

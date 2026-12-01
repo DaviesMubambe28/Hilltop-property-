@@ -37,3 +37,13 @@ https://creativecommons.org/licenses/by/2.0/
 
 Presentation:
 Cropped for display using CSS object-fit.
+
+## Optional replacement Lusaka aerial photograph
+
+File: lusaka-aerial.jpg (installed with scripts/update-lusaka-photo.ps1)
+Title: Lusaka Aero View 01
+Author: Icem4k
+Source: https://commons.wikimedia.org/wiki/File:Lusaka_Aero_View_01.png
+Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Modifications: resized to 1280 × 720, converted to JPEG, cropped for display.
+The modified photograph remains available under CC BY-SA 4.0.

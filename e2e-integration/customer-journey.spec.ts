@@ -27,10 +27,10 @@ for (const failure of [false, true]) {
     });
     await page.route('https://www.openstreetmap.org/**', route => route.fulfill({ contentType: 'text/html', body: '<p>Mock map</p>' }));
     await page.goto('/');
+    await page.getByRole('button', { name: /Advanced search/ }).click();
     await page.getByLabel('Keywords', { exact: true }).fill('Kabulonga');
     await page.getByRole('button', { name: /Find properties/ }).click();
     await expect(page).toHaveURL(/q=Kabulonga/);
-    await page.getByRole('link', { name: 'View all properties' }).click();
     await expect(page).toHaveURL(/properties.html.*q=Kabulonga/);
     await expect(page.getByRole('heading', { name: '[DEMO] Kabulonga family house', exact: true })).toBeVisible();
     const optionsBeforeDetail = optionRequests;
@@ -97,6 +97,56 @@ test('missing photos, empty, loading and backend errors have honest recovery sta
   state='populated';
   await page.getByRole('button',{name:'Retry',exact:true}).click();
   await expect(page.locator('.property-card')).toHaveCount(1);
+});
+
+test('location and property-type option failures are independent and preserve URL filters', async ({ page }) => {
+  const typeId = '40000000-0000-4000-8000-000000000001';
+  let denyLocations = true;
+  await page.route('https://hilltop-test.invalid/**', async route => {
+    const url = route.request().url();
+    if (url.includes('/locations?')) {
+      await route.fulfill({
+        status: denyLocations ? 403 : 200,
+        contentType: 'application/json',
+        body: JSON.stringify(denyLocations ? { code: '42501', message: 'denied' } : [
+          { id: '50000000-0000-4000-8000-000000000001', name: 'Lusaka', province: 'Lusaka', parent_id: null },
+        ]),
+      });
+    } else if (url.includes('/property_types?')) {
+      await route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify([{ id: typeId, name: 'House', slug: 'house' }]),
+      });
+    } else if (url.includes('search_property_ids')) {
+      await route.fulfill({ contentType: 'application/json', body: '[]' });
+    } else {
+      await route.fulfill({ contentType: 'application/json', body: '[]' });
+    }
+  });
+
+  await page.goto(`/properties.html?province=Lusaka&type=${typeId}`);
+  await expect(page.locator('#search-province-lookup-status')).toContainText('Could not load locations');
+  await expect(page.locator('#search-type-lookup-status')).toContainText('Property types ready');
+  await expect(page.locator('#search-province')).toHaveValue('Lusaka');
+  await expect(page.locator('#search-type')).toHaveValue(typeId);
+
+  denyLocations = false;
+  if (test.info().project.name === 'mobile') {
+    await page.getByRole('button', {
+      name: /Advanced search/i
+    }).click();
+
+    await expect(page.locator('#filter-dialog')).toBeVisible();
+  }
+
+  await page.getByRole('button', {
+    name: 'Retry locations',
+    exact: true
+  }).click();
+  await expect(page.locator('#search-province-lookup-status')).toContainText('Locations ready');
+  await expect(page.locator('#search-province')).toHaveValue('Lusaka');
+  await expect(page.locator('#search-type')).toHaveValue(typeId);
+  await expect(page).toHaveURL(new RegExp(`province=Lusaka.*type=${typeId}`));
 });
 
 test('tile failures preserve catalogue browsing and explain recovery', async ({ page }) => {

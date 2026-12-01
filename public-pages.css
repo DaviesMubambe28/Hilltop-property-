@@ -82,3 +82,88 @@
   .public-site .resource-layout > nav { top:calc(var(--public-header-offset) + 16px); }
   .public-site .resource-layout section { scroll-margin-top:calc(var(--public-header-offset) + 16px); }
 }
+
+/* Catalogue: compact photographic introduction, aligned with the search below. */
+.catalogue-page[data-ui="competitive"] .catalogue-hero {
+  display:flex; align-items:center; min-height:252px; padding-block:40px !important;
+  color:#fff; background-color:#082C43;
+  background-image:linear-gradient(90deg,rgba(5,28,43,.93) 0%,rgba(5,28,43,.78) 44%,rgba(5,28,43,.22) 100%),url('/assets/hero-villa.webp');
+  background-size:cover; background-position:center 52%; background-repeat:no-repeat;
+  border-bottom:0;
+}
+.catalogue-page[data-ui="competitive"] .catalogue-hero .container { min-width:0; }
+.catalogue-page[data-ui="competitive"] .catalogue-hero .eyebrow { color:#F7C928; }
+.catalogue-page[data-ui="competitive"] .catalogue-hero h1 {
+  max-width:21ch; color:#fff; font-size:clamp(32px,4vw,56px); font-weight:400; line-height:1.12;
+}
+.catalogue-page[data-ui="competitive"] .catalogue-hero p:not(.eyebrow) {
+  display:block; color:#fff; max-width:38rem; margin-top:12px; font-size:clamp(16px,1.2vw,18px); line-height:1.55;
+}
+@media(max-width:720px) {
+  .catalogue-page[data-ui="competitive"] .catalogue-hero {
+    min-height:220px; padding-block:30px !important; background-position:65% center;
+    background-image:linear-gradient(90deg,rgba(5,28,43,.91),rgba(5,28,43,.72)),url('/assets/hero-villa-mobile.webp');
+  }
+  .catalogue-page[data-ui="competitive"] .catalogue-hero h1 { font-size:clamp(30px,8vw,40px); }
+}
+
+/* Hilltop catalogue photo banner and support icon — v1 */
+body.catalogue-page[data-ui="competitive"] .page-hero.catalogue-hero {
+  display:flex; align-items:center; min-height:252px; padding-block:40px !important;
+  color:#fff; background-color:#082C43;
+  background-image:linear-gradient(90deg,rgba(5,28,43,.93),rgba(5,28,43,.78) 44%,rgba(5,28,43,.22)),url('/assets/hero-villa.webp');
+  background-size:cover; background-position:center 52%; background-repeat:no-repeat;
+  border-bottom:0;
+}
+body.catalogue-page[data-ui="competitive"] .catalogue-hero .container { min-width:0; width:100%; }
+body.catalogue-page[data-ui="competitive"] .catalogue-hero .eyebrow { color:#F7C928; }
+body.catalogue-page[data-ui="competitive"] .catalogue-hero h1 { max-width:21ch; color:#fff; font-size:clamp(32px,4vw,56px); font-weight:400; line-height:1.12; }
+body.catalogue-page[data-ui="competitive"] .catalogue-hero p:not(.eyebrow) { display:block; color:#fff; max-width:38rem; margin-top:12px; font-size:clamp(16px,1.2vw,18px); line-height:1.55; }
+@media(max-width:720px) {
+  body.catalogue-page[data-ui="competitive"] .page-hero.catalogue-hero { min-height:220px; padding-block:30px !important; background-position:65% center; background-image:linear-gradient(90deg,rgba(5,28,43,.91),rgba(5,28,43,.72)),url('/assets/hero-villa-mobile.webp'); }
+  body.catalogue-page[data-ui="competitive"] .catalogue-hero h1 { font-size:clamp(30px,8vw,40px); }
+}
+.assistant-launcher > svg { display:block; width:26px; height:26px; flex-shrink:0; color:#fff; pointer-events:none; }
+/* End Hilltop catalogue photo banner and support icon */
+
+/* Hilltop catalogue first-result layout v1 */
+body.catalogue-page[data-ui="competitive"] .page-hero.catalogue-hero {min-height:160px;padding-block:20px !important;}
+body.catalogue-page[data-ui="competitive"] .catalogue-hero h1 {max-width:none;font-size:clamp(30px,3.5vw,48px);line-height:1.12;margin:0;}
+body.catalogue-page[data-ui="competitive"] .catalogue-hero .eyebrow {margin:0 0 6px;}
+body.catalogue-page[data-ui="competitive"] .catalogue-hero p:not(.eyebrow) {margin:6px 0 0;font-size:1rem;line-height:1.4;}
+body.catalogue-page[data-ui="competitive"] #properties .section-heading {gap:8px;margin-bottom:8px;}
+body.catalogue-page[data-ui="competitive"] #properties .section-heading .eyebrow {margin:0 0 4px;}
+body.catalogue-page[data-ui="competitive"] #properties .section-heading > p {font-size:.875rem;line-height:1.4;}
+body.catalogue-page[data-ui="competitive"] .catalogue-summary {gap:4px;padding:6px 10px;margin:0 0 10px;line-height:1.4;}
+body.catalogue-page[data-ui="competitive"] .catalogue-summary span {line-height:1.35;}
+body.catalogue-page[data-ui="competitive"] .result-toolbar {margin:4px 0 8px;align-items:end;}
+body.catalogue-page[data-ui="competitive"] .result-toolbar button {min-height:44px;}
+body.catalogue-page[data-ui="competitive"] .result-toolbar select {min-height:44px;}
+@media(max-width:720px) {
+  body.catalogue-page[data-ui="competitive"] .page-hero.catalogue-hero {min-height:0;padding-block:12px !important;}
+  body.catalogue-page[data-ui="competitive"] .catalogue-hero h1 {font-size:clamp(25px,7vw,32px);}
+  body.catalogue-page[data-ui="competitive"] .catalogue-hero p:not(.eyebrow) {font-size:.875rem;line-height:1.35;}
+  body.catalogue-page[data-ui="competitive"] .search-shell {padding-top:4px;}
+  body.catalogue-page[data-ui="competitive"] .search-card {padding-block:4px 6px;}
+  body.catalogue-page[data-ui="competitive"] .search-form {padding-top:4px;gap:4px;}
+  body.catalogue-page[data-ui="competitive"] .search-form > label:first-child {grid-column:1/-1;}
+  body.catalogue-page[data-ui="competitive"] .search-form > label:first-child input {margin-top:2px;min-height:44px;}
+  body.catalogue-page[data-ui="competitive"] .search-form > .search-button {min-height:44px;}
+  body.catalogue-page[data-ui="competitive"] #properties .section-heading h2 {font-size:26px;line-height:1.15;}
+  body.catalogue-page[data-ui="competitive"] #properties .section-heading {gap:4px;}
+  body.catalogue-page[data-ui="competitive"] .catalogue-summary {padding:4px 8px;gap:2px;margin-bottom:6px;}
+}
+@media(max-width:720px) {
+  body.catalogue-page[data-ui="competitive"] .search-form {grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:8px;}
+  body.catalogue-page[data-ui="competitive"] .search-form > label:first-child,
+  body.catalogue-page[data-ui="competitive"] .search-form > .search-button {grid-column:auto;min-width:0;}
+  body.catalogue-page[data-ui="competitive"] .search-form > .search-button {padding-inline:10px;font-size:.875rem;white-space:nowrap;}
+}
+/* End Hilltop catalogue first-result layout v1 */
+
+/* Stage 3: match the existing mobile quick-search layout before app.ts moves
+   the advanced controls into the drawer. Once moved, these selectors no
+   longer match; desktop and the drawer keep their existing layout. */
+@media (max-width:720px) {
+  body.catalogue-page[data-ui="competitive"] #property-search > label:not(:first-child) { display:none; }
+}

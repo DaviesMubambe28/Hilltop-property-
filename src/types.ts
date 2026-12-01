@@ -24,6 +24,7 @@ export interface Property {
   longitude: number | null;
   address: string | null;
   is_featured: boolean;
+  show_on_homepage: boolean;
   location: { name: string; slug: string } | null;
   property_type: { name: string; slug: string } | null;
   agent: { name: string; phone: string | null; email: string | null } | null;
@@ -39,8 +40,12 @@ export interface SearchFilters {
   neighborhoodId?: string;
   propertyTypeId?: string;
   listingType?: ListingType;
+  allListingTypes?: boolean;
   minPrice?: number;
   maxPrice?: number;
+  currency?: 'ZMW'|'USD';
+  invalidCurrency?: boolean;
+  invalidPriceRange?: boolean;
   bedrooms?: number;
   bathrooms?: number;
   minLandSize?: number;

@@ -4,25 +4,30 @@ import { config } from './config';
 import { supabase } from './supabase';
 import { currentProfile } from './services/auth';
 import { submitEnquiry, submitViewingRequest } from './services/enquiries';
-import { imageUrl, listOptions, listProperties, listFeaturedProperties, recordPropertyView, savePropertySearch, toggleSaved } from './services/properties';
+import { listLocations, listPropertyTypes, listProperties, listFeaturedProperties, listMainHomepageProperties, recordPropertyView, savePropertySearch, toggleSaved } from './services/properties';
+import { createLookupTask } from './form-lookups';
+import { resolvePropertyImage } from './services/property-media';
 import type { ListingType, Property, SearchFilters } from './types';
 import { safeText } from './validation';
-import { initializeAnalytics, track } from './integrations/analytics';
+import { track, trackConfirmedLead, trackConfirmedViewing } from './integrations/analytics';
 import { parseSearchFilters, searchParamsFromFilters } from './search';
 import { parseComparisonSlugs, toggleComparisonSlug } from './comparison';
 import { renderPropertyMap } from './property-map';
-import { renderPropertyCard, renderFeaturedPropertyTile } from './property-presentation';
+import { renderPropertyCard, hydratePropertyImages } from './property-presentation';
 import './public-widgets';
 import { lusakaLocalToIso, lusakaMinimumLocal } from './lead-submission';
-import { buildAccountSignInUrl } from './auth-navigation';
+import { buildAccountSignInUrl, buildSignInUrl, buildSignUpUrl } from './auth-navigation';
 import { AccountAccessError } from './account-access';
+import { SearchAlertAccessError } from './saved-searches';
+import { propertyCategoryHref } from './category-links';
 
-const grid = document.querySelector<HTMLElement>('.property-grid');
+const grid = document.querySelector<HTMLElement>('#properties .property-grid');
 const pagination = document.querySelector<HTMLElement>('.catalogue-pagination');
 const propertyDialog = document.querySelector<HTMLDialogElement>('#property-dialog');
 const propertyDetail = document.querySelector<HTMLElement>('#property-detail');
 const properties = new Map<string, Property>();
 const demoPreview = import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'demo';
+let catalogueGeneration=0;
 
 function notify(message: string) {
   const toast = document.querySelector<HTMLElement>('.toast');
@@ -30,6 +35,66 @@ function notify(message: string) {
   toast.textContent = message;
   toast.classList.add('visible');
   window.setTimeout(() => toast.classList.remove('visible'), 3000);
+}
+
+function openAlertDialog(): void {
+  if (demoPreview) {
+    notify('Development preview only — property alerts are not persisted.');
+    return;
+  }
+  const existing = document.querySelector<HTMLDialogElement>('#search-alert-dialog');
+  if (existing) {
+    existing.showModal();
+    existing.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+    return;
+  }
+  const params = new URLSearchParams(location.search);
+  params.set('alert', 'configure');
+  const returnTo = `${location.pathname}?${params.toString()}${location.hash}`;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'search-alert-dialog';
+  dialog.className = 'search-alert-dialog';
+  dialog.innerHTML = `<form method="dialog" class="admin-form" data-alert-form>
+    <button type="button" class="dialog-close" data-alert-close aria-label="Close alert dialog">×</button>
+    <p class="eyebrow">Saved search</p><h2>Create a property alert</h2>
+    <p>Save the filters currently applied to this catalogue. Alerts are personal and can be paused or removed from My account.</p>
+    <label for="search-alert-name">Alert name</label>
+    <input id="search-alert-name" name="name" required minlength="2" maxlength="120" autocomplete="off"/>
+    <p role="status" aria-live="polite" data-alert-status></p>
+    <div class="form-actions"><button type="button" class="button" data-alert-close>Cancel</button><button type="submit" class="button button-yellow">Save alert</button></div>
+    <p><a href="${safeText(buildSignUpUrl(returnTo))}">Create an account to save this alert</a></p>
+  </form>`;
+  const form = dialog.querySelector<HTMLFormElement>('[data-alert-form]')!;
+  const status = dialog.querySelector<HTMLElement>('[data-alert-status]')!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    returnFocus?.focus();
+  }, { once: true });
+  dialog.querySelectorAll('[data-alert-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = 'Checking your account…';
+    try {
+      await savePropertySearch(String(new FormData(form).get('name') ?? ''), filtersFromPage());
+      status.textContent = 'Alert saved. Manage its status from My account.';
+      submit.textContent = 'Alert saved';
+    } catch (error) {
+      if (error instanceof SearchAlertAccessError && error.reason === 'unauthenticated') {
+        window.location.assign(buildSignInUrl(returnTo));
+        return;
+      }
+      status.textContent = error instanceof Error ? error.message : 'Alert creation could not be confirmed. Retry.';
+      submit.disabled = false;
+    }
+  });
+  dialog.addEventListener('cancel', () => returnFocus?.focus(), { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
+  dialog.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
 }
 
 function dispatchNavigationChange() {
@@ -55,7 +120,45 @@ function formatPrice(property: Property): string {
   return property.price_period && property.price_period !== 'once' ? `${value} / ${property.price_period}` : value;
 }
 
-function renderActiveFilters(){document.querySelector('#active-filters')?.remove();const params=new URLSearchParams(location.search);const labels:Record<string,string>={q:'Keywords',province:'Province',type:'Property type',price:'Price',minPrice:'Minimum price',maxPrice:'Maximum price',bedrooms:'Bedrooms',bathrooms:'Bathrooms',minLandSize:'Land size',minFloorSize:'Floor size',furnished:'Furnishing',condition:'Condition',verification:'Verification',amenities:'Features',sort:'Sort'};const entries=[...params.entries()].filter(([key,value])=>labels[key]&&value);if(!entries.length)return;const container=document.createElement('div');container.id='active-filters';container.className='active-filters';container.setAttribute('aria-label','Active property filters');container.innerHTML=`<span>Active filters</span>${entries.map(([key,value])=>`<button type="button" data-remove-filter="${safeText(key)}" aria-label="Remove ${safeText(labels[key])}: ${safeText(value)}">${safeText(labels[key])}: ${safeText(value)} <b aria-hidden="true">×</b></button>`).join('')}`;document.querySelector('#catalogue-summary')?.after(container);}
+function renderActiveFilters() {
+  document.querySelector('#active-filters')?.remove();
+  const params = new URLSearchParams(location.search);
+  const labels: Record<string, string> = {
+    q:'Keywords', province:'Province', city:'City', neighbourhood:'Neighbourhood',
+    type:'Property type', currency:'Currency', price:'Price', minPrice:'Minimum price',
+    maxPrice:'Maximum price', bedrooms:'Bedrooms', bathrooms:'Bathrooms',
+    minLandSize:'Land size', minFloorSize:'Floor size', furnished:'Furnishing',
+    condition:'Condition', verification:'Verification', amenities:'Features', sort:'Sort'
+  };
+  const entries: Array<[string, string]> = [];
+  params.forEach((value, key) => {
+    if (!labels[key] || !value) return;
+    if (key === 'amenities') value.split(',').filter(Boolean).forEach(item => entries.push([key, item]));
+    else entries.push([key, value]);
+  });
+  if (!entries.length) return;
+  const displayValue = (key: string, value: string) => {
+    const form = document.querySelector<HTMLFormElement>('#property-search');
+    if (!form) return value;
+    const fieldName = key === 'type' ? 'propertyType' : key;
+    const field = form.elements.namedItem(fieldName) as HTMLInputElement | HTMLSelectElement | null;
+    if (field instanceof HTMLSelectElement) {
+      const option = Array.from(field.options).find(item => item.value === value);
+      if (option) return option.textContent?.trim() || value;
+    }
+    return value;
+  };
+  const container = document.createElement('div');
+  container.id = 'active-filters';
+  container.className = 'active-filters';
+  container.setAttribute('aria-label', 'Active property filters');
+  container.innerHTML = `<span>Active filters</span>${entries.map(([key, value]) => {
+    const label = labels[key];
+    const shown = safeText(displayValue(key, value));
+    return `<button type="button" data-remove-filter="${safeText(key)}" ${key === 'amenities' ? `data-remove-value="${shown}"` : ''} aria-label="Remove ${safeText(label)}: ${shown}">${safeText(label)}: ${shown} <b aria-hidden="true">×</b></button>`;
+  }).join('')}`;
+  document.querySelector('#catalogue-summary')?.after(container);
+}
 
 function updateComparisonButtons() {
   const selected = parseComparisonSlugs(new URLSearchParams(location.search).get('compare'));
@@ -76,6 +179,7 @@ async function updateMapView() {
 
 async function loadCatalogue() {
   if (!grid || !pagination) return;
+  const generation=++catalogueGeneration;
   properties.clear();
   document.querySelector('#catalogue-summary')?.remove();
   pagination.replaceChildren();
@@ -90,7 +194,34 @@ async function loadCatalogue() {
   try {
     const homepage = document.body.classList.contains('homepage');
     const filters = { ...filtersFromPage(), ...(homepage ? { pageSize: 9 } : {}) };
-    const result = demoPreview ? (await import('./demo-catalogue')).filterDemoProperties((await import('./demo-catalogue')).demoProperties,filters) : await listProperties(filters);
+    if(filters.invalidCurrency||filters.invalidPriceRange){
+      const message=filters.invalidCurrency?'Choose a supported currency: ZMW or USD.':'Minimum price cannot exceed maximum price.';
+      grid.innerHTML=`<div class="catalogue-state"><h3>Check your search filters</h3><p>${message}</p><button class="button button-dark" data-clear-search>Clear search</button></div>`;
+      return;
+    }
+    let result: {data: Property[]; total:number};
+    if (homepage && !filters.listingType && !filters.allListingTypes && searchParamsFromFilters(filters).size === 0) {
+      if (demoPreview) {
+        const { demoProperties } = await import('./demo-catalogue');
+        const rows = demoProperties
+          .filter(property => property.is_available && property.show_on_homepage)
+          .slice(0, 6);
+        result = { data: rows, total: rows.length };
+      } else {
+        const rows = await listMainHomepageProperties(6);
+        result = { data: rows, total: rows.length };
+      }
+    } else {
+      result = demoPreview ? (await import('./demo-catalogue')).filterDemoProperties((await import('./demo-catalogue')).demoProperties,filters) : await listProperties(filters);
+    }
+    if(generation!==catalogueGeneration)return;
+    if(!demoPreview&&result.data.length===0&&filters.page>1){
+      const firstPage={...filters,page:1};
+      const params=searchParamsFromFilters(firstPage);
+      history.replaceState(null,'',`${location.pathname}?${params}${location.hash}`);
+      await loadCatalogue();
+      return;
+    }
     properties.clear();
     result.data.forEach((property) => properties.set(property.id, property));
     const visibleProperties = homepage ? result.data.slice(0, 9) : result.data;
@@ -107,14 +238,16 @@ async function loadCatalogue() {
     let summary=document.querySelector<HTMLElement>('#catalogue-summary');if(!summary){summary=document.createElement('p');summary.id='catalogue-summary';summary.className='catalogue-summary';const layout=grid.closest('.catalogue-layout');(layout??grid).before(summary);}summary.innerHTML=demoPreview?`<b>${result.total} demonstration properties</b><span>Development preview — synthetic inventory, not public listings.</span>`:`<b>${result.total} available propert${result.total===1?'y':'ies'}</b>`;
     renderActiveFilters();
     grid.innerHTML = result.data.length ? visibleProperties.map(property => renderPropertyCard(property, demoPreview, homepage)).join('') : '<div class="catalogue-state"><h3>No matching properties</h3><p>Try removing one or more filters to see available properties.</p><button class="button button-dark" data-clear-search>Clear search</button></div>';
+    void hydratePropertyImages(grid);
     const pages = Math.ceil(result.total / filters.pageSize);
     pagination.innerHTML = !homepage && pages > 1 ? Array.from({ length: pages }, (_, index) => `<button data-page="${index + 1}" ${index + 1 === filters.page ? 'aria-current="page"' : ''}>${index + 1}</button>`).join('') : '';
     updateComparisonButtons();
     await updateMapView();
   } catch {
+    if(generation!==catalogueGeneration)return;
     grid.innerHTML = '<div class="catalogue-state"><h3>Properties are temporarily unavailable</h3><p>We could not load the listings. Please try again or contact Hilltop for help.</p><button class="button button-dark" data-retry>Retry</button></div>';
   } finally {
-    grid.removeAttribute('aria-busy');
+    if(generation===catalogueGeneration)grid.removeAttribute('aria-busy');
   }
 }
 
@@ -139,8 +272,10 @@ async function loadFeaturedGallery() {
       return;
     }
     featuredGrid.innerHTML = featured
-      .map(property => renderFeaturedPropertyTile(property, demoPreview))
+      .map(property => renderPropertyCard(property, demoPreview, true))
       .join('');
+    updateComparisonButtons();
+    void hydratePropertyImages(featuredGrid);
   } catch {
     featuredGrid.innerHTML = '<div class="featured-gallery-state"><p>Featured properties are temporarily unavailable.</p><button class="button button-dark" type="button" data-retry-featured>Retry featured properties</button></div>';
   } finally {
@@ -148,10 +283,13 @@ async function loadFeaturedGallery() {
   }
 }
 
-function openProperty(property: Property) {
+async function openProperty(property: Property) {
   if (!propertyDialog || !propertyDetail) return;
   const images = property.images.sort((a, b) => a.position - b.position);
-  const gallery = images.length ? images.map((image) => `<img src="${safeText(imageUrl(image.storage_path))}" alt="${safeText(image.alt_text)}" loading="lazy" />`).join('') : '<div class="property-placeholder">Image coming soon</div>';
+  const resolved=await Promise.all(images.map(async image=>{
+    try{return await resolvePropertyImage(image.storage_path);}catch{return '';}
+  }));
+  const gallery = images.length ? images.map((image,index)=>`<img ${resolved[index]?`src="${safeText(resolved[index])}"`:''} alt="${safeText(image.alt_text)}" loading="lazy" />`).join('') : '<div class="property-placeholder">Image coming soon</div>';
   const whatsapp = config?.VITE_WHATSAPP_NUMBER ? `https://wa.me/${config.VITE_WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Hilltop, I am interested in ${property.title} (${property.reference}).`)}` : '';
   propertyDetail.innerHTML = `<div class="property-gallery">${gallery}</div><p class="eyebrow">${safeText(property.reference)} · ${safeText(property.listing_type)}</p><h2>${safeText(property.title)}</h2><p class="detail-price">${safeText(formatPrice(property))}</p><p>${safeText(property.description || property.summary)}</p><dl class="detail-meta"><div><dt>Bedrooms</dt><dd>${property.bedrooms ?? '—'}</dd></div><div><dt>Bathrooms</dt><dd>${property.bathrooms ?? '—'}</dd></div><div><dt>Location</dt><dd>${safeText(property.location?.name ?? 'Zambia')}</dd></div></dl><div class="detail-actions"><button class="button button-yellow" data-enquire="${property.id}">Enquire now</button><button class="button button-dark" data-viewing="${property.id}">Request viewing</button>${whatsapp ? `<a class="button button-dark" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div><div id="enquiry-slot"></div>`;
   propertyDialog.showModal();
@@ -177,60 +315,128 @@ function updateHomepageCategoryLinks(): void {
   section.querySelectorAll<HTMLAnchorElement>('.property-type-card').forEach(card => {
     const slugs = (card.dataset.typeSlugs ?? '').split(/\s+/).filter(Boolean);
     const listing = card.dataset.typeListing;
-    if (listing !== 'sale' && listing !== 'rent' && listing !== 'investment') return;
+    if (listing !== 'sale' && listing !== 'rent' && listing !== 'investment' && listing !== 'all') return;
     const action = card.querySelector<HTMLElement>('.property-type-action');
-    card.href = '/contact.html';
-    if (action) action.innerHTML = 'Ask about listings <span aria-hidden="true">→</span>';
+    card.href = '/properties.html#properties';
+    if (action) action.innerHTML = 'Browse properties <span aria-hidden="true">→</span>';
     let matchedOption: HTMLOptionElement | undefined;
     for (const slug of slugs) {
       matchedOption = options.find(option => option.dataset.category === slug && Boolean(option.value));
       if (matchedOption) break;
     }
     if (!matchedOption) return;
-    const candidate = new URLSearchParams({ type: matchedOption.value, listing });
-    const filters = parseSearchFilters(candidate, listing);
-    if (!filters.propertyTypeId || filters.propertyTypeId !== matchedOption.value) return;
-    const params = searchParamsFromFilters({ ...filters, page: 1 });
-    if (demoPreview) params.set('preview', 'demo');
-    card.href = `/properties.html?${params.toString()}#properties`;
+    const categoryUrl = new URL(propertyCategoryHref(matchedOption.value, listing), location.origin);
+    if (demoPreview) categoryUrl.searchParams.set('preview', 'demo');
+    card.href = `${categoryUrl.pathname}${categoryUrl.search}${categoryUrl.hash}`;
     if (action) action.innerHTML = 'View listings <span aria-hidden="true">→</span>';
   });
 }
 
 function installCategoryImageFallbacks(): void {
-  const images = document.querySelectorAll<HTMLImageElement>('#property-types .property-type-media img');
-  images.forEach(image => {
-    const showFallback = () => { image.remove(); };
-    image.addEventListener('error', showFallback, { once: true });
-    if (image.complete && image.naturalWidth === 0) showFallback();
+  const mediaItems = document.querySelectorAll<HTMLElement>('#property-types [data-category-image]');
+  mediaItems.forEach(media => {
+    const image = media.querySelector<HTMLImageElement>('img');
+    if (!image) { media.classList.add('is-fallback'); return; }
+    const update = () => {
+      const failed = image.complete && image.naturalWidth === 0;
+      media.classList.toggle('is-fallback', failed);
+      image.hidden = failed;
+    };
+    image.addEventListener('load', update);
+    image.addEventListener('error', update);
+    update();
   });
+}
+
+function addSearchLookupControls(select: HTMLSelectElement | null, label: string) {
+  if (!select) return null;
+  const status = document.createElement('span');
+  status.id = `${select.id}-lookup-status`;
+  status.className = 'search-lookup-status';
+  status.setAttribute('role', 'status');
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'link-button';
+  retry.textContent = `Retry ${label.toLowerCase()}`;
+  retry.hidden = true;
+  const controls = document.createElement('div');
+  controls.className = 'search-lookup-controls';
+  controls.append(status, retry);
+  const homepageFeedback=document.querySelector<HTMLElement>('#homepage-search-lookup-feedback');
+  if(homepageFeedback){
+    homepageFeedback.append(controls);
+  }else{
+    const fieldLabel=select.closest('label');
+    if(fieldLabel)fieldLabel.after(controls);else select.after(controls);
+  }
+  select.setAttribute('aria-describedby', status.id);
+  return { status, retry };
 }
 
 async function setupOptions() {
   if (!document.querySelector('#property-search')) return;
   if(demoPreview){const{demoProperties,demoTypeIds}=await import('./demo-catalogue');const province=document.querySelector<HTMLSelectElement>('#search-province');const type=document.querySelector<HTMLSelectElement>('#search-type');['Lusaka','Southern'].forEach((name)=>province?.insertAdjacentHTML('beforeend',`<option value="${name}">${name}</option>`));[...new Map(demoProperties.map((property)=>[property.property_type?.slug,property.property_type])).values()].filter(Boolean).forEach((item)=>type?.insertAdjacentHTML('beforeend',`<option value="${demoTypeIds[item!.slug]}" data-category="${safeText(item!.slug)}">${safeText(item!.name)}</option>`));syncSearchForm();updateHomepageCategoryLinks();return;}
   if (!supabase) return;
-  try {
-    const { locations, types } = await listOptions();
-    const province = document.querySelector<HTMLSelectElement>('#search-province');
-    const city = document.querySelector<HTMLSelectElement>('#search-city');
-    const neighbourhood = document.querySelector<HTMLSelectElement>('#search-neighbourhood');
-    const type = document.querySelector<HTMLSelectElement>('#search-type');
-    [...new Set((locations ?? []).map((item) => item.province).filter(Boolean))].sort().forEach((name) => province?.insertAdjacentHTML('beforeend', `<option value="${safeText(name)}">${safeText(name)}</option>`));
-    (locations ?? []).filter((item) => !item.parent_id).forEach((item) => city?.insertAdjacentHTML('beforeend', `<option value="${item.id}">${safeText(item.name)}</option>`));
-    const renderNeighbourhoods = () => {
-      if (!neighbourhood) return;
-      const selected = new URLSearchParams(location.search).get('neighbourhood') ?? '';
-      neighbourhood.innerHTML = '<option value="">All neighbourhoods</option>';
-      (locations ?? []).filter((item) => item.parent_id && (!city?.value || item.parent_id === city.value)).forEach((item) => neighbourhood.insertAdjacentHTML('beforeend', `<option value="${item.id}">${safeText(item.name)}</option>`));
-      neighbourhood.value = selected;
-    };
-    city?.addEventListener('change', renderNeighbourhoods);
-    types?.forEach((item) => type?.insertAdjacentHTML('beforeend', `<option value="${item.id}" data-category="${safeText(item.slug)}">${safeText(item.name)}</option>`));
-    syncSearchForm();
-    renderNeighbourhoods();
-    updateHomepageCategoryLinks();
-  } catch { notify('Search options could not be loaded.'); }
+  const province = document.querySelector<HTMLSelectElement>('#search-province');
+  const city = document.querySelector<HTMLSelectElement>('#search-city');
+  const neighbourhood = document.querySelector<HTMLSelectElement>('#search-neighbourhood');
+  const type = document.querySelector<HTMLSelectElement>('#search-type');
+  const locationControls = addSearchLookupControls(province, 'locations');
+  const typeControls = addSearchLookupControls(type, 'property types');
+  if (!province || !type || !locationControls || !typeControls) return;
+
+  let locations: Array<{ id: string; name: string; province: string | null; parent_id: string | null }> = [];
+  const renderNeighbourhoods = () => {
+    if (!neighbourhood) return;
+    const selected = neighbourhood.value || new URLSearchParams(location.search).get('neighbourhood') || '';
+    neighbourhood.replaceChildren(new Option('All neighbourhoods', ''));
+    locations.filter(item => item.parent_id && (!city?.value || item.parent_id === city.value))
+      .forEach(item => neighbourhood.add(new Option(item.name, item.id)));
+    if (selected && !Array.from(neighbourhood.options).some(option => option.value === selected)) {
+      neighbourhood.add(new Option('Selected neighbourhood unavailable; retry locations', selected));
+    }
+    neighbourhood.value = selected;
+  };
+  city?.addEventListener('change', renderNeighbourhoods);
+
+  const locationTask = createLookupTask({
+    operation: 'catalogue locations',
+    label: 'Locations',
+    status: locationControls.status,
+    retry: locationControls.retry,
+    load: listLocations,
+    render: rows => {
+      locations = rows;
+      province.replaceChildren(new Option('All provinces', ''));
+      [...new Set(rows.map(item => item.province).filter((name): name is string => Boolean(name)))]
+        .sort().forEach(name => province.add(new Option(name, name)));
+      city?.replaceChildren(new Option('All cities', ''));
+      rows.filter(item => !item.parent_id).forEach(item => city?.add(new Option(item.name, item.id)));
+      renderNeighbourhoods();
+    },
+  });
+  const typeTask = createLookupTask({
+    operation: 'catalogue property types',
+    label: 'Property types',
+    status: typeControls.status,
+    retry: typeControls.retry,
+    load: listPropertyTypes,
+    render: rows => {
+      type.replaceChildren(new Option(document.body.classList.contains('homepage') ? 'Any type' : 'All property types', ''));
+      rows.forEach(item => {
+        const option = new Option(item.name, item.id);
+        option.dataset.category = item.slug;
+        type.add(option);
+      });
+      updateHomepageCategoryLinks();
+    },
+  });
+  const restoreLocations = () => { syncSearchForm(); renderNeighbourhoods(); };
+  const restoreTypes = () => { syncSearchForm(); updateHomepageCategoryLinks(); };
+  locationControls.retry.addEventListener('click', () => { void locationTask.run().then(restoreLocations); });
+  typeControls.retry.addEventListener('click', () => { void typeTask.run().then(restoreTypes); });
+  void locationTask.run().then(restoreLocations);
+  void typeTask.run().then(restoreTypes);
 }
 
 function syncSearchForm() {
@@ -240,17 +446,33 @@ function syncSearchForm() {
   const values: Record<string, string> = {
     q: params.get('q') ?? '', price: params.get('price') ?? '', province: params.get('province') ?? '', city: params.get('city') ?? '',
     neighbourhood: params.get('neighbourhood') ?? '', propertyType: params.get('type') ?? '',
-    minPrice: params.get('minPrice') ?? '', maxPrice: params.get('maxPrice') ?? '', bedrooms: params.get('bedrooms') ?? '',
+    minPrice: params.get('minPrice') ?? '', maxPrice: params.get('maxPrice') ?? '', currency: params.get('currency') ?? '', bedrooms: params.get('bedrooms') ?? '',
     bathrooms: params.get('bathrooms') ?? '', minLandSize: params.get('minLandSize') ?? '', minFloorSize: params.get('minFloorSize') ?? '',
     furnished: params.get('furnished') ?? '', condition: params.get('condition') ?? '', verification: params.get('verification') ?? '', sort: params.get('sort') ?? 'newest',
   };
-  Object.entries(values).forEach(([name, value]) => { const field = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null; if (field) field.value = value; });
+  Object.entries(values).forEach(([name, value]) => {
+    const field = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+    if (!field) return;
+    if (field instanceof HTMLSelectElement && value &&
+        ['province', 'city', 'neighbourhood', 'propertyType'].includes(name) &&
+        !Array.from(field.options).some(option => option.value === value)) {
+      const label = name === 'propertyType' ? 'Property type' : name;
+      field.add(new Option(`${label} unavailable; retry lookup`, value));
+    }
+    field.value = value;
+  });
   const amenities = new Set((params.get('amenities') ?? '').split(','));
-  form.querySelectorAll<HTMLInputElement>('input[name="amenity"]').forEach((input) => { input.checked = amenities.has(input.value); });
+  Array.from(form.elements).forEach((field) => {
+    if (field instanceof HTMLInputElement && field.name === 'amenity' && field.type === 'checkbox') {
+      field.checked = amenities.has(field.value);
+    }
+  });
   const listing = params.get('listing') ?? 'sale';
   document.querySelectorAll<HTMLButtonElement>('.search-tabs [data-listing]').forEach((button) => { const active = button.dataset.listing === listing; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); });
+  syncListingPriceRanges(listing, params.get('price') ?? '');
+  syncBudgetCurrency();
   updateCategoryFilters();
-  const advancedKeys = ['city','neighbourhood','minPrice','maxPrice','bedrooms','bathrooms','minLandSize','minFloorSize','furnished','condition','verification','amenities','sort'];
+  const advancedKeys = ['city','neighbourhood','currency','minPrice','maxPrice','bedrooms','bathrooms','minLandSize','minFloorSize','furnished','condition','verification','amenities','sort'];
   const panel = document.querySelector<HTMLElement>('#advanced-search');
   const advancedButton = document.querySelector<HTMLButtonElement>('.advanced');
   if (panel && advancedButton && !(document.querySelector('#filter-dialog') && matchMedia('(max-width:720px)').matches) && advancedKeys.some((key) => params.has(key))) { panel.hidden = false; advancedButton.setAttribute('aria-expanded', 'true'); }
@@ -306,11 +528,16 @@ async function setupAccount() {
 document.querySelector('#property-search')?.addEventListener('submit', (event) => {
   event.preventDefault();
   const filters = filtersFromForm(event.currentTarget as HTMLFormElement);
+  if (!demoPreview) track('property_searched');
   const params = searchParamsFromFilters({ ...filters, page: 1 });
   if(demoPreview)params.set('preview','demo');
   const current = new URLSearchParams(location.search);
   if (current.get('view') === 'map') params.set('view', 'map');
   if (current.get('compare')) params.set('compare', current.get('compare')!);
+  if(document.body.classList.contains('homepage')){
+    window.location.assign(`/properties.html?${params.toString()}${location.hash ? location.hash : ''}`);
+    return;
+  }
   history.pushState(null, '', `${location.pathname}?${params}#properties`);
   dispatchNavigationChange();
   filterDialog?.close();
@@ -318,7 +545,7 @@ document.querySelector('#property-search')?.addEventListener('submit', (event) =
   void loadCatalogue();
 });
 
-document.querySelector('#ai-property-search')?.addEventListener('submit',async(event)=>{event.preventDefault();const form=event.currentTarget as HTMLFormElement;const prompt=String(new FormData(form).get('prompt')??'').trim();const status=form.querySelector<HTMLElement>('[role="status"]');const button=form.querySelector<HTMLButtonElement>('button');if(button)button.disabled=true;if(status)status.textContent='Understanding your search…';try{if(!supabase)throw new Error('Natural-language search is temporarily unavailable. Please use the property filters.');const{data,error}=await supabase.functions.invoke('ai-property-search',{body:{prompt}});if(error)throw error;const filters=parseSearchFilters(new URLSearchParams(data.params),'sale');const params=searchParamsFromFilters({...filters,page:1});history.pushState(null,'',`${location.pathname}?${params}#properties`);dispatchNavigationChange();syncSearchForm();await loadCatalogue();if(status)status.textContent='Showing live listings that match your request.';}catch{if(status)status.textContent='Natural-language search is temporarily unavailable. Please use the property filters.';}finally{if(button)button.disabled=false;}});
+document.querySelector('#ai-property-search')?.addEventListener('submit',async(event)=>{event.preventDefault();const form=event.currentTarget as HTMLFormElement;const prompt=String(new FormData(form).get('prompt')??'').trim();const status=form.querySelector<HTMLElement>('[role="status"]');const button=form.querySelector<HTMLButtonElement>('button');if(button)button.disabled=true;if(status)status.textContent='Understanding your search…';try{if(!supabase)throw new Error('Natural-language search is temporarily unavailable. Please use the property filters.');const{data,error}=await supabase.functions.invoke('ai-property-search',{body:{prompt}});if(error)throw error;const filters=parseSearchFilters(new URLSearchParams(data.params),'sale');const params=searchParamsFromFilters({...filters,page:1});history.pushState(null,'',`${location.pathname}?${params}#properties`);dispatchNavigationChange();syncSearchForm();await loadCatalogue();if(status)status.textContent='Search filters applied. Review the catalogue results.';}catch{if(status)status.textContent='Natural-language search is temporarily unavailable. Please use the property filters.';}finally{if(button)button.disabled=false;}});
 
 const filterDialog = document.querySelector<HTMLDialogElement>('#filter-dialog');
 const filterTrigger = document.querySelector<HTMLButtonElement>('.advanced');
@@ -346,14 +573,75 @@ document.querySelector('.clear-search')?.addEventListener('click', () => {
   void loadCatalogue();
 });
 
+function syncListingPriceRanges(listing: string, selected = ''): void {
+  const price = document.querySelector<HTMLSelectElement>('#search-price');
+  if (!price) return;
+  const options = listing === 'rent' ? [
+    ['', 'Any rent (check payment period)'],
+    ['0-3000', 'Under K3,000'],
+    ['3000-6500', 'K3,000 – K6,500'],
+    ['6500-10000', 'K6,500 – K10,000'],
+    ['0-10000', 'Under K10,000'],
+    ['10000-30000', 'K10,000 – K30,000'],
+    ['30000-', 'K30,000+'],
+  ] : [
+    ['', 'Any price'], ['0-1000000', 'Under K1,000,000'],
+    ['1000000-5000000', 'K1m – K5m'], ['5000000-', 'K5m+'],
+  ];
+  price.replaceChildren(...options.map(([value,label]) => new Option(label,value)));
+  if (options.some(([value]) => value === selected)) price.value = selected;
+  const note = document.querySelector<HTMLElement>('#search-budget-note');
+  if (note) note.hidden = listing !== 'rent';
+  const label = document.querySelector<HTMLElement>('#search-budget-label');
+  if (label) label.textContent = listing === 'rent' ? 'Rent budget (ZMW)' : 'Budget (ZMW)';
+}
+
+function syncBudgetCurrency(): void {
+  const form = document.querySelector<HTMLFormElement>('#property-search');
+  const preset = document.querySelector<HTMLSelectElement>('#search-price');
+  const currency = form?.elements.namedItem('currency');
+  if (!preset || !(currency instanceof HTMLSelectElement)) return;
+  preset.disabled = currency.value === 'USD';
+  if (preset.disabled) preset.value = '';
+  preset.title = preset.disabled ? 'Use the minimum and maximum USD fields in advanced filters.' : '';
+  const note = document.querySelector<HTMLElement>('#search-budget-note');
+  if (note) {
+    const rent = document.querySelector('[data-listing="rent"][aria-selected="true"]') !== null;
+    note.hidden = !rent && !preset.disabled;
+    note.textContent = preset.disabled ? 'USD: use minimum and maximum price in advanced filters.' : 'Rental budgets match the advertised amount. Check each listing’s payment period.';
+  }
+}
+
+document.addEventListener('change', event => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement) || target.form?.id !== 'property-search') return;
+  if (target.name === 'currency') syncBudgetCurrency();
+  if (target.name === 'price' && target.value) {
+    for (const key of ['minPrice', 'maxPrice']) {
+      const field = target.form.elements.namedItem(key);
+      if (field instanceof HTMLInputElement) field.value = '';
+    }
+  }
+  if (['minPrice', 'maxPrice'].includes(target.name)) {
+    const preset = document.querySelector<HTMLSelectElement>('#search-price');
+    if (preset) preset.value = '';
+  }
+});
+
 document.querySelectorAll<HTMLButtonElement>('.search-tabs [data-listing]').forEach((button) => button.addEventListener('click', () => {
   const params = new URLSearchParams(location.search);
-  params.set('listing', button.dataset.listing ?? 'sale');
+  const nextListing = button.dataset.listing ?? 'sale';
+  const previousListing = params.get('listing') ?? 'sale';
+  if ((previousListing === 'rent') !== (nextListing === 'rent')) {
+    for (const key of ['price', 'minPrice', 'maxPrice']) params.delete(key);
+  }
+  params.set('listing', nextListing);
   params.delete('page');
   const current = new URLSearchParams(location.search);
   if (current.get('view') === 'map') params.set('view', 'map');
   if (current.get('compare')) params.set('compare', current.get('compare')!);
-  history.pushState(null, '', `${location.pathname}?${params}#properties`);
+  const anchor = document.body.classList.contains('homepage') ? '#property-search-section' : '#properties';
+  history.pushState(null, '', `${location.pathname}?${params}${anchor}`);
   dispatchNavigationChange();
   filterDialog?.close();
   syncSearchForm();
@@ -375,14 +663,30 @@ document.addEventListener('click', async (event) => {
   const page = target.closest<HTMLElement>('[data-page]');
   const compare = target.closest<HTMLElement>('[data-compare]');
   const removeFilter=target.closest<HTMLElement>('[data-remove-filter]');
-  if(removeFilter){const params=new URLSearchParams(location.search);params.delete(removeFilter.dataset.removeFilter??'');params.delete('page');history.pushState(null,'',`${location.pathname}?${params}#properties`);syncSearchForm();void loadCatalogue();return;}
+  if(removeFilter){
+    const params=new URLSearchParams(location.search);
+    const key=removeFilter.dataset.removeFilter??'';
+    if(key==='amenities'){
+      const value=removeFilter.dataset.removeValue;
+      if(value){
+        const remaining=(params.get('amenities')??'').split(',').filter(item=>item&&item!==value);
+        if(remaining.length)params.set('amenities',remaining.join(','));else params.delete('amenities');
+      }else params.delete('amenities');
+    }else params.delete(key);
+    params.delete('page');
+    history.pushState(null,'',`${location.pathname}?${params}#properties`);
+    dispatchNavigationChange();
+    syncSearchForm();
+    void loadCatalogue();
+    return;
+  }
   if (target.closest('[data-retry]')) void loadCatalogue();
   if (target.closest('[data-clear-search]')) { history.pushState(null, '', `${location.pathname}${demoPreview?'?preview=demo':''}#properties`); syncSearchForm(); void loadCatalogue(); }
-  if (details) { const property = properties.get(details.dataset.details ?? ''); if (property) openProperty(property); }
-  if (save) { if(demoPreview){notify('Development preview only — sign in on staging to save properties.');}else try { const saved = await toggleSaved(save.dataset.save ?? ''); save.textContent = saved ? '♥' : '♡'; save.setAttribute('aria-pressed', String(saved)); notify(saved ? 'Property saved.' : 'Property removed.'); } catch { notify('Sign in to save properties, or try again shortly.'); } }
+  if (details) { const property = properties.get(details.dataset.details ?? ''); if (property) void openProperty(property); }
+  if (save) { if(demoPreview){notify('Development preview only — sign in on staging to save properties.');}else try { const saved = await toggleSaved(save.dataset.save ?? ''); document.querySelectorAll<HTMLElement>('[data-save]').forEach(button => { if (button.dataset.save === save.dataset.save) { button.textContent = saved ? '♥' : '♡'; button.setAttribute('aria-pressed', String(saved)); } }); if (saved) track('property_saved'); notify(saved ? 'Property saved.' : 'Property removed.'); } catch { notify('Sign in to save properties, or try again shortly.'); } }
   if (page) { const params = new URLSearchParams(location.search); params.set('page', page.dataset.page ?? '1'); history.pushState(null, '', `?${params}#properties`); void loadCatalogue(); }
   if(compare){try{const params=new URLSearchParams(location.search);const selected=toggleComparisonSlug(parseComparisonSlugs(params.get('compare')),compare.dataset.compare!);if(selected.length)params.set('compare',selected.join(','));else params.delete('compare');history.replaceState(null,'',`${location.pathname}?${params}#properties`);updateComparisonLink();updateComparisonButtons();notify(selected.length?`${selected.length} propert${selected.length===1?'y':'ies'} selected for comparison.`:'Comparison cleared.');}catch(error){notify(error instanceof Error?error.message:'Unable to compare.');}}
-  if(target.closest('[data-save-search]')){if(demoPreview){notify('Development preview only — search alerts are not persisted.');}else{const name=window.prompt('Name this property search');if(name!==null){try{await savePropertySearch(name,filtersFromPage());notify('Search saved. Alerts are enabled for new matching listings.');}catch{notify('Search alerts are unavailable. Please sign in or try again later.');}}}}
+  if(target.closest('[data-save-search]'))openAlertDialog();
   const enquire = target.closest<HTMLElement>('[data-enquire]');
   if (enquire) { const property = properties.get(enquire.dataset.enquire ?? ''); if (property) showEnquiry(property); }
   const viewing = target.closest<HTMLElement>('[data-viewing]');
@@ -396,7 +700,7 @@ document.addEventListener('submit', async (event) => {
   if (form.id === 'viewing-form') {
     event.preventDefault();const data=new FormData(form);const status=form.querySelector<HTMLElement>('[role="status"]');const submit=form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if(submit?.disabled)return;if(submit){submit.disabled=true;submit.textContent='Sending…';}
-    try{const preferred=lusakaLocalToIso(String(data.get('preferredStart')));const result=await submitViewingRequest({propertyId:form.dataset.propertyId??'',name:String(data.get('name')),email:String(data.get('email')),phone:String(data.get('phone')||''),preferredStart:preferred,mode:String(data.get('mode')) as 'physical'|'virtual',consent:data.get('consent')==='on',idempotencyKey:form.dataset.idempotencyKey??crypto.randomUUID(),website:String(data.get('website')||'')});if(status)status.textContent=`Your viewing request has been received. Our team will contact you to confirm availability. Reference: ${result.id.slice(0,8)}.`;if(submit)submit.textContent='Request sent';}
+    try{const preferred=lusakaLocalToIso(String(data.get('preferredStart')));const result=await submitViewingRequest({propertyId:form.dataset.propertyId??'',name:String(data.get('name')),email:String(data.get('email')),phone:String(data.get('phone')||''),preferredStart:preferred,mode:String(data.get('mode')) as 'physical'|'virtual',consent:data.get('consent')==='on',idempotencyKey:form.dataset.idempotencyKey??crypto.randomUUID(),website:String(data.get('website')||'')});trackConfirmedViewing(result.id);if(status)status.textContent=`Your viewing request has been received. Our team will contact you to confirm availability. Reference: ${result.id.slice(0,8)}.`;if(submit)submit.textContent='Request sent';}
     catch(error){if(status)status.textContent=error instanceof Error?error.message:'Unable to request a viewing.';if(submit){submit.disabled=false;submit.textContent='Request viewing';}}
     return;
   }
@@ -410,7 +714,7 @@ document.addEventListener('submit', async (event) => {
   if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
   try {
     const result = await submitEnquiry({ type: 'property', propertyId, name: String(data.get('name')), email: String(data.get('email')), phone: String(data.get('phone') || ''), message: String(data.get('message')), consent: data.get('consent') === 'on', idempotencyKey: form.dataset.idempotencyKey ?? crypto.randomUUID(), website: String(data.get('website') || '') });
-    track('generate_lead', { property_id: propertyId ?? 'general' });
+    trackConfirmedLead(result.id, propertyId ? 'property' : 'general');
     form.reset(); if (status) status.textContent = `Thank you. Your enquiry has been received. A Hilltop Properties representative will contact you. Reference: ${result.id.slice(0, 8)}.`;
     if (submit) submit.textContent = 'Enquiry sent';
   } catch (error) {
@@ -419,7 +723,12 @@ document.addEventListener('submit', async (event) => {
   }
 });
 
-initializeAnalytics();
+if(new URLSearchParams(location.search).get('alert')==='configure'){
+  const params=new URLSearchParams(location.search);
+  params.delete('alert');
+  history.replaceState(null,'',`${location.pathname}${params.size?`?${params}`:''}${location.hash}`);
+  window.setTimeout(openAlertDialog,0);
+}
 syncSearchForm();
 updateComparisonLink();
 installCategoryImageFallbacks();
@@ -437,8 +746,27 @@ const quickFields = [...document.querySelectorAll<HTMLElement>('.catalogue-page 
 function arrangeQuickFields() {
   const panel=document.querySelector<HTMLElement>('#advanced-search');
   if(!panel)return;
-  if(mobileFilters.matches) { quickFields.forEach(field=>panel.prepend(field)); panel.hidden=true; }
-  else { const button=document.querySelector('#property-search > button'); quickFields.forEach(field=>button?.before(field)); }
+  // Lookup feedback follows its filter field into the mobile drawer, rather
+  // than introducing new rows above the catalogue after the first paint.
+  const feedbackFor = (field: HTMLElement) => {
+    const select = field.querySelector<HTMLSelectElement>('select[id]');
+    return select ? document.getElementById(`${select.id}-lookup-status`)?.closest<HTMLElement>('.search-lookup-controls') : null;
+  };
+  if (mobileFilters.matches) {
+    quickFields.forEach(field => {
+      const feedback = feedbackFor(field);
+      panel.prepend(field);
+      if (feedback) field.after(feedback);
+    });
+    panel.hidden = true;
+  } else {
+    const button = document.querySelector('#property-search > button');
+    quickFields.forEach(field => {
+      const feedback = feedbackFor(field);
+      if (feedback && panel.contains(feedback)) button?.before(feedback);
+    });
+    quickFields.forEach(field => button?.before(field));
+  }
 }
 arrangeQuickFields();
 mobileFilters.addEventListener('change', arrangeQuickFields);

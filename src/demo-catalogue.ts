@@ -8,6 +8,7 @@ function listing(overrides: DemoOverrides): Property {
     ...demoProperty,
     id: `30000000-0000-4000-8000-${String(demoPropertiesSeed.length + 1).padStart(12, '0')}`,
     is_featured: false,
+    show_on_homepage: true,
     ...overrides,
   };
 }
