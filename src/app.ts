@@ -1,3 +1,4 @@
+import { stagingCatalogue } from './services/staging-catalogue';
 import { updateCategoryFilters } from './catalogue-filters';
 import { installPropertyImageFallbacks } from './property-images';
 import { config } from './config';
@@ -181,11 +182,14 @@ async function loadCatalogue() {
   if (!grid || !pagination) return;
   const generation=++catalogueGeneration;
   properties.clear();
-  document.querySelector('#catalogue-summary')?.remove();
+  let summary=document.querySelector<HTMLElement>('#catalogue-summary');
+  if(!summary){summary=document.createElement('p');summary.id='catalogue-summary';summary.className='catalogue-summary';const layout=grid.closest('.catalogue-layout');(layout??grid).before(summary);}
+  summary.textContent='Checking available properties…';
   pagination.replaceChildren();
   const previousMap=document.querySelector<HTMLElement>('#property-map-panel');
   if(previousMap)previousMap.hidden=true;
-  if ((!config || !supabase) && !demoPreview) {
+  if ((!config || !supabase) && !demoPreview && !stagingCatalogue) {
+    summary.textContent='Property search unavailable';
     grid.innerHTML = '<div class="catalogue-state premium-state"><p class="eyebrow">Let’s find your next move</p><h3>Property search is temporarily unavailable</h3><p>We cannot show current listings here yet. Talk to Hilltop about what you are looking for.</p><a class="button button-dark" href="/contact.html">Ask about properties →</a></div>';
     return;
   }
@@ -196,6 +200,7 @@ async function loadCatalogue() {
     const filters = { ...filtersFromPage(), ...(homepage ? { pageSize: 9 } : {}) };
     if(filters.invalidCurrency||filters.invalidPriceRange){
       const message=filters.invalidCurrency?'Choose a supported currency: ZMW or USD.':'Minimum price cannot exceed maximum price.';
+      summary.textContent='Check your search filters';
       grid.innerHTML=`<div class="catalogue-state"><h3>Check your search filters</h3><p>${message}</p><button class="button button-dark" data-clear-search>Clear search</button></div>`;
       return;
     }
@@ -235,7 +240,7 @@ async function loadCatalogue() {
         browse.href = '/properties.html' + (query ? `?${query}` : '');
       }
     }
-    let summary=document.querySelector<HTMLElement>('#catalogue-summary');if(!summary){summary=document.createElement('p');summary.id='catalogue-summary';summary.className='catalogue-summary';const layout=grid.closest('.catalogue-layout');(layout??grid).before(summary);}summary.innerHTML=demoPreview?`<b>${result.total} demonstration properties</b><span>Development preview — synthetic inventory, not public listings.</span>`:`<b>${result.total} available propert${result.total===1?'y':'ies'}</b>`;
+    summary.innerHTML=demoPreview?`<b>${result.total} demonstration properties</b><span>Development preview — synthetic inventory, not public listings.</span>`:`<b>${result.total} available propert${result.total===1?'y':'ies'}</b>`;
     renderActiveFilters();
     grid.innerHTML = result.data.length ? visibleProperties.map(property => renderPropertyCard(property, demoPreview, homepage)).join('') : '<div class="catalogue-state"><h3>No matching properties</h3><p>Try removing one or more filters to see available properties.</p><button class="button button-dark" data-clear-search>Clear search</button></div>';
     void hydratePropertyImages(grid);
@@ -245,6 +250,7 @@ async function loadCatalogue() {
     await updateMapView();
   } catch {
     if(generation!==catalogueGeneration)return;
+    summary.textContent='Property search unavailable';
     grid.innerHTML = '<div class="catalogue-state"><h3>Properties are temporarily unavailable</h3><p>We could not load the listings. Please try again or contact Hilltop for help.</p><button class="button button-dark" data-retry>Retry</button></div>';
   } finally {
     if(generation===catalogueGeneration)grid.removeAttribute('aria-busy');
@@ -254,6 +260,11 @@ async function loadCatalogue() {
 async function loadFeaturedGallery() {
   const featuredGrid = document.querySelector<HTMLElement>('#homepage-featured-grid');
   if (!featuredGrid || featuredGrid.getAttribute('aria-busy') === 'true') return;
+  const heading=featuredGrid.closest('section')?.querySelector<HTMLElement>('.featured-gallery-heading');
+  const browse=featuredGrid.closest('section')?.querySelector<HTMLAnchorElement>('.hp-featured-browse');
+  if(browse) { browse.hidden=true; browse.href=demoPreview ? '/properties.html?preview=demo' : '/properties.html'; }
+  featuredGrid.hidden=false;
+  if(heading)heading.hidden=false;
   featuredGrid.setAttribute('aria-busy', 'true');
   featuredGrid.innerHTML = '<p class="featured-gallery-state">Loading featured properties…</p>';
   try {
@@ -264,18 +275,22 @@ async function loadFeaturedGallery() {
         .filter(property => property.is_available && property.is_featured)
         .slice(0, 8);
     } else {
-      if (!config || !supabase) throw new Error('Property service unavailable');
+      if ((!config || !supabase) && !stagingCatalogue) throw new Error('Property service unavailable');
       featured = await listFeaturedProperties();
     }
     if (!featured.length) {
-      featuredGrid.innerHTML = '<div class="featured-gallery-state"><p>No featured properties are currently available.</p><a class="text-link" href="/properties.html">Browse all properties →</a></div>';
+      featuredGrid.replaceChildren();
+      featuredGrid.hidden=true;
+      if(heading)heading.hidden=true;
+      // Keep the natural-language search assistance in this section.
       return;
     }
     featuredGrid.innerHTML = featured
-      .map(property => renderPropertyCard(property, demoPreview, true))
+      .map(property => renderPropertyCard(property, demoPreview, true, true))
       .join('');
     updateComparisonButtons();
     void hydratePropertyImages(featuredGrid);
+    if(browse)browse.hidden=false;
   } catch {
     featuredGrid.innerHTML = '<div class="featured-gallery-state"><p>Featured properties are temporarily unavailable.</p><button class="button button-dark" type="button" data-retry-featured>Retry featured properties</button></div>';
   } finally {
@@ -376,7 +391,7 @@ function addSearchLookupControls(select: HTMLSelectElement | null, label: string
 async function setupOptions() {
   if (!document.querySelector('#property-search')) return;
   if(demoPreview){const{demoProperties,demoTypeIds}=await import('./demo-catalogue');const province=document.querySelector<HTMLSelectElement>('#search-province');const type=document.querySelector<HTMLSelectElement>('#search-type');['Lusaka','Southern'].forEach((name)=>province?.insertAdjacentHTML('beforeend',`<option value="${name}">${name}</option>`));[...new Map(demoProperties.map((property)=>[property.property_type?.slug,property.property_type])).values()].filter(Boolean).forEach((item)=>type?.insertAdjacentHTML('beforeend',`<option value="${demoTypeIds[item!.slug]}" data-category="${safeText(item!.slug)}">${safeText(item!.name)}</option>`));syncSearchForm();updateHomepageCategoryLinks();return;}
-  if (!supabase) return;
+  if (!supabase && !stagingCatalogue) return;
   const province = document.querySelector<HTMLSelectElement>('#search-province');
   const city = document.querySelector<HTMLSelectElement>('#search-city');
   const neighbourhood = document.querySelector<HTMLSelectElement>('#search-neighbourhood');
@@ -431,8 +446,8 @@ async function setupOptions() {
       updateHomepageCategoryLinks();
     },
   });
-  const restoreLocations = () => { syncSearchForm(); renderNeighbourhoods(); };
-  const restoreTypes = () => { syncSearchForm(); updateHomepageCategoryLinks(); };
+  const restoreLocations = () => { if(locationControls.status.textContent==='Locations ready.')locationControls.status.textContent=''; syncSearchForm(); renderNeighbourhoods(); };
+  const restoreTypes = () => { if(typeControls.status.textContent==='Property types ready.')typeControls.status.textContent=''; syncSearchForm(); updateHomepageCategoryLinks(); };
   locationControls.retry.addEventListener('click', () => { void locationTask.run().then(restoreLocations); });
   typeControls.retry.addEventListener('click', () => { void typeTask.run().then(restoreTypes); });
   void locationTask.run().then(restoreLocations);
@@ -753,7 +768,7 @@ function arrangeQuickFields() {
     return select ? document.getElementById(`${select.id}-lookup-status`)?.closest<HTMLElement>('.search-lookup-controls') : null;
   };
   if (mobileFilters.matches) {
-    quickFields.forEach(field => {
+    [...quickFields].reverse().forEach(field => {
       const feedback = feedbackFor(field);
       panel.prepend(field);
       if (feedback) field.after(feedback);
@@ -769,7 +784,10 @@ function arrangeQuickFields() {
   }
 }
 arrangeQuickFields();
-mobileFilters.addEventListener('change', arrangeQuickFields);
+mobileFilters.addEventListener('change', () => {
+  if (filterDialog?.open) { filterDialog.close(); }
+  arrangeQuickFields();
+});
 
 installPropertyImageFallbacks();
 

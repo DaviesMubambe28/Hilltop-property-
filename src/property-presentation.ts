@@ -10,33 +10,32 @@ export async function hydratePropertyImages(root:ParentNode):Promise<void>{
   imageGenerations.set(root, generation);
   const elements=Array.from(root.querySelectorAll<HTMLImageElement>('img[data-storage-path]'));
   const paths=[...new Set(elements.map(element=>element.dataset.storagePath||''))];
-  const urls=new Map(await Promise.all(paths.map(async path=>{
-    try{return [path,await resolvePropertyImage(path)] as const;}
-    catch{return [path,null] as const;}
-  })));
-  if(generation!==imageGenerations.get(root))return;
-  for(const element of elements){
-    if(!element.isConnected)continue;
-    const url=urls.get(element.dataset.storagePath||'');
-    if(url)element.src=url;
-    else {
-      const region = element.closest<HTMLElement>('.property-image');
-      if (region) {
-        element.closest('a')?.remove();
-        element.remove();
-        region.classList.add('no-image');
-        if (!region.querySelector('.missing-photo')) {
-          const message = document.createElement('p');
-          message.className = 'missing-photo';
-          message.textContent = 'Photograph unavailable';
-          region.append(message);
+  await Promise.all(paths.map(async path=>{
+    let url:string|null=null;
+    try{url=await resolvePropertyImage(path);}catch{/* Keep the honest unavailable state. */}
+    if(generation!==imageGenerations.get(root))return;
+    for(const element of elements){
+      if(!element.isConnected||element.dataset.storagePath!==path)continue;
+      if(url)element.src=url;
+      else {
+        const region=element.closest<HTMLElement>('.property-image');
+        if(region){
+          element.closest('a')?.remove();
+          element.remove();
+          region.classList.add('no-image');
+          if(!region.querySelector('.missing-photo')){
+            const message=document.createElement('p');
+            message.className='missing-photo';
+            message.textContent='Photograph unavailable';
+            region.append(message);
+          }
+        }else{
+          element.removeAttribute('src');
+          element.hidden=true;
         }
-      } else {
-        element.removeAttribute('src');
-        element.hidden = true;
       }
     }
-  }
+  }));
 }
 
 export function propertyPrice(property: Property): string {
@@ -113,7 +112,7 @@ function referenceFactIcon(label: string): string {
   return `<svg class="hp-reference-fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 }
 
-export function renderPropertyCard(property: Property, preview = false, homepage = false): string {
+export function renderPropertyCard(property: Property, preview = false, homepage = false, featured = false): string {
   const image = [...property.images]
     .sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.position - b.position)[0];
   const href = `/property/${safeText(property.slug)}${preview ? '?preview=demo' : ''}`;
@@ -126,7 +125,7 @@ export function renderPropertyCard(property: Property, preview = false, homepage
   const allFacts = propertyFacts(property);
   const homepageFacts = allFacts.filter(fact => fact.value !== 'Not provided').slice(0, 3);
   const facts = homepageFacts.length ? homepageFacts : allFacts.slice(0, 2);
-  const cardClass = homepage ? 'property-card homepage-listing-card' : 'property-card';
+  const cardClass = (homepage ? 'property-card homepage-listing-card' : 'property-card') + (featured ? ' hp-featured-compact' : '');
   const agentName = property.agent?.name?.trim();
   const agentInitials = agentName ? agentName.split(/\s+/).slice(0, 2).map(part => Array.from(part)[0]).join('').toUpperCase() : '';
   const agentMarkup = agentName
@@ -142,6 +141,8 @@ export function renderPropertyCard(property: Property, preview = false, homepage
     .map(fact => `<div><dt>${referenceFactIcon(fact.label)}${safeText(fact.label)}</dt><dd>${safeText(fact.value)}</dd></div>`)
     .join('');
 
+  const priceMarkup = `<p class="price hp-ledger hp-card-price">${safeText(propertyPrice(property))}</p>`;
+  const titleMarkup = `<h3><a href="${href}">${safeText(property.title)}</a></h3>`;
   return `<article class="${cardClass} hp-card hp-reference-card" data-property-id="${safeText(property.id)}">
     <div class="property-image hp-card-media${image ? '' : ' no-image'}">
       ${imageMarkup}
@@ -151,10 +152,12 @@ export function renderPropertyCard(property: Property, preview = false, homepage
       ${preview && image ? '<small class="card-image-note">Demonstration image</small>' : ''}
     </div>
     <div class="property-body hp-card-body">
-      <h3><a href="${href}">${safeText(property.title)}</a></h3>
+      ${featured ? `<div class="hp-featured-title-row">${titleMarkup}${priceMarkup}</div>` : `${priceMarkup}
+      ${titleMarkup}`}
       <p class="property-location">${safeText(property.location?.name || 'Location on enquiry')}</p>
-      <dl class="ledger">${factsMarkup}</dl>
-      <div class="hp-reference-bottom">${agentMarkup}<p class="price hp-ledger">${safeText(propertyPrice(property))}</p></div>
+      ${featured ? `<div class="hp-reference-bottom">${agentMarkup}</div>
+      <dl class="ledger">${factsMarkup}</dl>` : `<dl class="ledger">${factsMarkup}</dl>
+      <div class="hp-reference-bottom">${agentMarkup}</div>`}
       <div class="card-actions">
         <a class="property-link" href="${href}">View property →</a>
         <button type="button" class="link-button" data-compare="${safeText(property.slug)}" aria-pressed="false">Compare</button>
