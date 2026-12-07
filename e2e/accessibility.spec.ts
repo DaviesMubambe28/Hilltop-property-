@@ -18,6 +18,11 @@ const publicPages = [
   '/properties.html?preview=demo&view=map',
   '/properties.html?preview=demo',
   '/compare.html?preview=demo&properties=demo-kabulonga-family-house,demo-foxdale-apartment',
+  '/how-to-buy-and-rent-safely.html',
+  '/invest-from-abroad.html',
+  '/neighbourhood-guides.html',
+  '/neighbourhood.html',
+  '/insights.html',
 ];
 
 for (const path of publicPages) {

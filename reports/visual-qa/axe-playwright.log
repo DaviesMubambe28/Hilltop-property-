@@ -1,0 +1,36 @@
+
+Running 32 tests using 1 worker
+
+[1/32] [mobile] › e2e\accessibility.spec.ts:24:3 › / has no automatically detectable critical or serious accessibility violations
+[2/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /properties.html has no automatically detectable critical or serious accessibility violations
+[3/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /property/demo-kabulonga-family-house?preview=demo has no automatically detectable critical or serious accessibility violations
+[4/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /compare.html has no automatically detectable critical or serious accessibility violations
+[5/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /sell.html has no automatically detectable critical or serious accessibility violations
+[6/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /about.html has no automatically detectable critical or serious accessibility violations
+[7/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /contact.html has no automatically detectable critical or serious accessibility violations
+[8/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /resources.html has no automatically detectable critical or serious accessibility violations
+[9/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /sign-in.html has no automatically detectable critical or serious accessibility violations
+[10/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /sign-up.html has no automatically detectable critical or serious accessibility violations
+[11/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /forgot-password.html has no automatically detectable critical or serious accessibility violations
+[12/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /reset-password.html has no automatically detectable critical or serious accessibility violations
+[13/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /sign-out.html has no automatically detectable critical or serious accessibility violations
+[14/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo&view=map has no automatically detectable critical or serious accessibility violations
+[15/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo has no automatically detectable critical or serious accessibility violations
+[16/32] [mobile] › e2e\accessibility.spec.ts:24:3 › /compare.html?preview=demo&properties=demo-kabulonga-family-house,demo-foxdale-apartment has no automatically detectable critical or serious accessibility violations
+[17/32] [desktop] › e2e\accessibility.spec.ts:24:3 › / has no automatically detectable critical or serious accessibility violations
+[18/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html has no automatically detectable critical or serious accessibility violations
+[19/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /property/demo-kabulonga-family-house?preview=demo has no automatically detectable critical or serious accessibility violations
+[20/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /compare.html has no automatically detectable critical or serious accessibility violations
+[21/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /sell.html has no automatically detectable critical or serious accessibility violations
+[22/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /about.html has no automatically detectable critical or serious accessibility violations
+[23/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /contact.html has no automatically detectable critical or serious accessibility violations
+[24/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /resources.html has no automatically detectable critical or serious accessibility violations
+[25/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-in.html has no automatically detectable critical or serious accessibility violations
+[26/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-up.html has no automatically detectable critical or serious accessibility violations
+[27/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /forgot-password.html has no automatically detectable critical or serious accessibility violations
+[28/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /reset-password.html has no automatically detectable critical or serious accessibility violations
+[29/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-out.html has no automatically detectable critical or serious accessibility violations
+[30/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo&view=map has no automatically detectable critical or serious accessibility violations
+[31/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo has no automatically detectable critical or serious accessibility violations
+[32/32] [desktop] › e2e\accessibility.spec.ts:24:3 › /compare.html?preview=demo&properties=demo-kabulonga-family-house,demo-foxdale-apartment has no automatically detectable critical or serious accessibility violations
+  32 passed (1.7m)

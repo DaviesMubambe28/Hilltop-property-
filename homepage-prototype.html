@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Isolated visual prototype for a future Hilltop Properties Zambia homepage.">
+    <title>Hilltop Properties — Homepage Visual Prototype</title>
+    <link rel="stylesheet" href="/homepage-prototype.css">
+    <script type="module" src="/homepage-prototype.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#prototype-main">Skip to prototype</a>
+    <aside class="prototype-notice" role="note">Visual prototype · All properties and prices shown below are fictional examples</aside>
+
+    <header class="prototype-header">
+      <a class="prototype-brand" href="/homepage-prototype.html" aria-label="Hilltop Properties visual prototype home">
+        <img src="/assets/brand/hilltop-logo-trimmed.png" alt="Hilltop Properties Zambia — Your Comfort Is Our Priority" width="730" height="407">
+      </a>
+      <nav class="prototype-nav" aria-label="Prototype navigation">
+        <a href="#residences">Residences</a><a href="#collections">Collections</a><a href="#places">Places</a><a href="#concierge">Concierge</a>
+      </nav>
+      <div class="prototype-actions">
+        <a href="#prototype-contact">Private enquiry</a>
+        <button class="prototype-menu" type="button" aria-expanded="false" aria-controls="prototype-mobile-nav" aria-label="Open prototype menu"><span></span><span></span></button>
+      </div>
+      <nav id="prototype-mobile-nav" class="prototype-mobile-nav" aria-label="Prototype mobile navigation" hidden>
+        <a href="#residences">Residences</a><a href="#collections">Collections</a><a href="#places">Places</a><a href="#concierge">Concierge</a><a href="#prototype-contact">Private enquiry</a>
+      </nav>
+    </header>
+
+    <main id="prototype-main">
+      <section class="prototype-hero" aria-labelledby="prototype-title">
+        <div class="hero-image" aria-hidden="true">
+          <picture><source media="(max-width: 680px)" srcset="/assets/hero/country-estate-mobile.webp"><img src="/assets/hero/country-estate.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">HILLTOP PROPERTIES · ZAMBIA</p>
+          <h1 id="prototype-title">Find your place<br><em>in Zambia.</em></h1>
+          <p class="hero-intro">A more considered way to discover remarkable homes, land and places to grow.</p>
+        </div>
+        <form class="prototype-search" id="prototype-search" aria-label="Prototype property search">
+          <div class="search-modes" role="group" aria-label="Property journey"><button class="active" type="button" data-mode="Buy">Buy</button><button type="button" data-mode="Rent">Rent</button><button type="button" data-mode="Land">Land</button></div>
+          <label><span>Where in Zambia?</span><input name="location" type="search" placeholder="Lusaka, Livingstone, Chongwe" autocomplete="off"></label>
+          <label><span>What are you looking for?</span><select name="type"><option>Any property</option><option>House</option><option>Apartment</option><option>Land or farm</option><option>Commercial</option></select></label>
+          <button class="search-submit" type="submit">Explore the prototype</button>
+          <p class="search-feedback" role="status"></p>
+        </form>
+        <p class="hero-caption">Editorial photograph · Not a current listing</p>
+        <a class="hero-scroll" href="#residences">Explore curated residences</a>
+      </section>
+
+      <section class="residences section-shell" id="residences" aria-labelledby="residences-title">
+        <header class="section-intro">
+          <div><p class="eyebrow">CURATED FOR VISUAL REVIEW</p><h2 id="residences-title">Properties with<br>presence.</h2></div>
+          <p>A signature editorial composition for browsing a small, intentional selection. Every example is fictional and exists only to test the visual direction.</p>
+        </header>
+        <div class="residence-grid">
+          <article class="residence residence-lead">
+            <div class="residence-photo"><img src="/assets/hero/selected-01-villa.jpg" alt="Contemporary villa at sunset used as prototype imagery" width="1920" height="1080"><span>PROTOTYPE LISTING</span></div>
+            <div class="residence-copy"><p class="residence-price">ZMW 12,800,000</p><h3>Light House, Kabulonga</h3><p class="residence-place">Kabulonga · Lusaka</p><ul><li>4 bedrooms</li><li>4 bathrooms</li><li>410 m²</li></ul><button type="button" data-prototype-detail="Light House, Kabulonga">View prototype details</button></div>
+          </article>
+          <article class="residence residence-side">
+            <div class="residence-photo"><img src="/assets/hero/selected-02-apartments.jpg" alt="Modern apartment exterior used as prototype imagery" width="1920" height="1080"><span>PROTOTYPE LISTING</span></div>
+            <div class="residence-copy"><p class="residence-price">ZMW 3,250,000</p><h3>The Arc Residence</h3><p class="residence-place">Roma Park · Lusaka</p><ul><li>2 bedrooms</li><li>2 bathrooms</li><li>126 m²</li></ul><button type="button" data-prototype-detail="The Arc Residence">View prototype details</button></div>
+          </article>
+          <article class="residence residence-side">
+            <div class="residence-photo"><img src="/assets/categories/farms-720w.jpg" alt="Agricultural landscape used as prototype imagery" width="720" height="480"><span>PROTOTYPE LISTING</span></div>
+            <div class="residence-copy"><p class="residence-price">Price on request</p><h3>Chongwe Field Estate</h3><p class="residence-place">Chongwe · Lusaka Province</p><ul><li>42 hectares</li><li>Farm</li><li>Basis unconfirmed</li></ul><button type="button" data-prototype-detail="Chongwe Field Estate">View prototype details</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="collections" id="collections" aria-labelledby="collections-title">
+        <div class="collections-heading"><p class="eyebrow">EXPLORE BY AMBITION</p><h2 id="collections-title">Not just property types.<br>Ways of living.</h2></div>
+        <div class="collection-panorama">
+          <a href="#residences"><img src="/assets/categories/houses-720w.jpg" alt="Contemporary house used as editorial category imagery" width="720" height="480"><span><small>HOME</small><strong>City sanctuaries</strong><em>Houses and estates</em></span></a>
+          <a href="#residences"><img src="/assets/categories/land-720w.jpg" alt="Open land used as editorial category imagery" width="720" height="480"><span><small>CREATE</small><strong>Ground for an idea</strong><em>Land and plots</em></span></a>
+          <a href="#residences"><img src="/assets/categories/farms-720w.jpg" alt="Agricultural landscape used as editorial category imagery" width="720" height="480"><span><small>GROW</small><strong>Beyond the city</strong><em>Farms and acreage</em></span></a>
+        </div>
+        <p class="image-disclosure">Editorial category photography · No current inventory is represented</p>
+      </section>
+
+      <section class="places section-shell" id="places" aria-labelledby="places-title">
+        <div class="place-story">
+          <div class="place-photo"><img src="/assets/locations/lusaka-aerial.jpg" alt="Aerial view of Lusaka" width="1300" height="975"></div>
+          <div class="place-copy"><p class="eyebrow">A CITY IN MOTION</p><h2 id="places-title">Begin in<br>Lusaka.</h2><p>Move between established neighbourhoods, growing residential corridors and quieter places beyond the city edge.</p><div class="place-links"><a href="#prototype-contact">Kabulonga</a><a href="#prototype-contact">Ibex Hill</a><a href="#prototype-contact">Roma Park</a><a href="#prototype-contact">Chongwe</a></div><small>Location imagery is editorial</small></div>
+        </div>
+      </section>
+
+      <section class="concierge" id="concierge" aria-labelledby="concierge-title">
+        <div class="concierge-copy"><p class="eyebrow">THE HILLTOP APPROACH</p><h2 id="concierge-title">Search with<br>a human point<br>of view.</h2></div>
+        <div class="concierge-steps">
+          <article><h3>Describe the life around the property.</h3><p>Start with location, pace, purpose and the practical details that matter to you.</p></article>
+          <article><h3>Question every important detail.</h3><p>Confirm availability, ownership records and payment arrangements before committing.</p></article>
+          <article><h3>Move when the fit feels right.</h3><p>Use a viewing and independent professional advice to make an informed decision.</p></article>
+        </div>
+      </section>
+
+      <section class="prototype-contact" id="prototype-contact" aria-labelledby="contact-title">
+        <div><p class="eyebrow">YOUR BRIEF, IN YOUR WORDS</p><h2 id="contact-title">What would<br>the right place<br>feel like?</h2></div>
+        <div class="contact-panel"><p>This prototype stops before production enquiry handling. Use the live Hilltop contact page for genuine property enquiries.</p><a href="/contact.html">Continue to Hilltop contact</a><a class="contact-secondary" href="/">Return to the current homepage</a></div>
+      </section>
+    </main>
+
+    <footer class="prototype-footer">
+      <img src="/assets/brand/hilltop-logo-trimmed.png" alt="Hilltop Properties Zambia" width="730" height="407">
+      <p>Isolated homepage visual prototype · No backend connection · No genuine inventory</p>
+      <p>Hilltop Properties Zambia</p>
+    </footer>
+
+    <dialog class="prototype-dialog" id="prototype-dialog" aria-labelledby="prototype-dialog-title"><button type="button" data-close-dialog aria-label="Close prototype details">Close</button><p class="eyebrow">VISUAL PROTOTYPE</p><h2 id="prototype-dialog-title">Prototype property</h2><p>This is an illustrative property story for visual review only. It is not available for sale, rent or enquiry.</p></dialog>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import { track, trackConfirmedLead, trackConfirmedViewing } from './integrations/analytics';
 import { installPropertyImageFallbacks } from './property-images';
 import { config } from './config';
-import { propertyFacts, propertyPrice, renderPropertyCard, hydratePropertyImages } from './property-presentation';
+import { propertyFacts, propertyImageFallbackMarkup, renderPropertyPriceMarkup, renderPropertyCard, hydratePropertyImages, presentationTitle } from './property-presentation';
 import { getPropertyBySlug, listSimilarProperties, recordPropertyView } from './services/properties';
 import { resolvePropertyImage } from './services/property-media';
 import { submitEnquiry, submitViewingRequest } from './services/enquiries';
@@ -12,13 +12,58 @@ import { createSubmissionController, lusakaLocalToIso, lusakaMinimumLocal } from
 import { requireSupabase } from './supabase';
 import { validateOffer } from './ecosystem';
 import { recordRecentlyViewed } from './recently-viewed';
+import { refreshShortlistUi } from './shortlist';
+import { lastSearch } from './search-memory';
 
 const content=document.querySelector<HTMLElement>('#property-page-content')!;
 const similarTarget=document.querySelector<HTMLElement>('#similar-properties')!;
 const lightbox=document.querySelector<HTMLDialogElement>('#gallery-lightbox')!;
 const lightboxImage=document.querySelector<HTMLImageElement>('#gallery-lightbox-image')!;
 const lightboxCaption=document.querySelector<HTMLElement>('#gallery-lightbox-caption')!;
-let galleryImages:Array<{url:string;alt:string}>=[];
+let galleryImages:Array<{path:string;alt:string;url?:string}>=[];
+const galleryRequests = new Map<number, Promise<string>>();
+let gallerySelection = 0;
+
+function resolveGalleryImage(index:number):Promise<string> {
+  const image=galleryImages[index];
+  if(!image)return Promise.resolve('');
+  if(image.url!==undefined)return Promise.resolve(image.url);
+  const pending=galleryRequests.get(index);
+  if(pending)return pending;
+  const request=resolvePropertyImage(image.path).catch(()=> '').then(url=>{
+    image.url=url;
+    galleryRequests.delete(index);
+    return url;
+  });
+  galleryRequests.set(index,request);
+  return request;
+}
+
+async function hydrateGalleryPreview(index:number):Promise<void> {
+  const button=content.querySelector<HTMLButtonElement>(`[data-gallery-index="${index}"]`);
+  if(!button)return;
+  const url=await resolveGalleryImage(index);
+  if(!button.isConnected)return;
+  const placeholder=button.querySelector('.gallery-slot-status');
+  if(!url){
+    if(placeholder)placeholder.textContent='Photograph unavailable';
+    button.classList.add('no-image');
+    // Preserve an accessible route to the other photographs if the cover fails.
+    if(index===0 && galleryImages.length>1)button.disabled=false;
+    else button.querySelector('span:not(.sr-only)')?.remove();
+    return;
+  }
+  const img=document.createElement('img');
+  img.alt=galleryImages[index]?.alt||'';
+  img.width=720;img.height=480;
+  img.loading=index===0?'eager':'lazy';
+  img.fetchPriority=index===0?'high':'auto';
+  img.decoding='async';
+  placeholder?.remove();
+  button.prepend(img);
+  button.disabled=false;
+  img.src=url;
+}
 let activeImage=0;
 let activeProperty: Property | null = null;
 const preview = import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'demo';
@@ -26,10 +71,6 @@ let galleryTrigger:HTMLElement|null=null;
 const submissionControllers = new WeakMap<HTMLFormElement, ReturnType<typeof createSubmissionController>>();
 
 function installMobileActionOffset(root: HTMLElement = document.documentElement): void {
-  if (!window.matchMedia('(max-width:720px)').matches) {
-    root.style.setProperty('--hp-bottom-actions','0px');
-    return;
-  }
   const measure = () => {
     const bar=document.querySelector<HTMLElement>('.mobile-enquiry-bar');
     const visible=!!bar&&getComputedStyle(bar).display!=='none'&&bar.getClientRects().length>0;
@@ -43,7 +84,23 @@ function installMobileActionOffset(root: HTMLElement = document.documentElement)
   measure();
 }
 
-function showGalleryImage(index:number){activeImage=galleryIndex(index,0,galleryImages.length);const image=galleryImages[activeImage];if(!image)return;lightboxImage.hidden=false;lightboxImage.src=image.url;lightboxImage.alt=image.alt;lightboxCaption.textContent=`${galleryPositionLabel(activeImage,galleryImages.length)} — ${image.alt}`;}
+function showGalleryImage(index:number){
+  activeImage=galleryIndex(index,0,galleryImages.length);
+  const image=galleryImages[activeImage];if(!image)return;
+  const selection=++gallerySelection;
+  const position=galleryPositionLabel(activeImage,galleryImages.length);
+  lightboxImage.hidden=true;
+  lightboxImage.removeAttribute('src');
+  lightboxCaption.textContent=`${position} — Loading photograph…`;
+  void resolveGalleryImage(activeImage).then(url=>{
+    if(selection!==gallerySelection)return;
+    if(!url){lightboxCaption.textContent=`${position} — This photograph is unavailable. Close the gallery or try another image.`;return;}
+    lightboxImage.alt=image.alt;
+    lightboxImage.hidden=false;
+    lightboxCaption.textContent=`${position} — ${image.alt}`;
+    lightboxImage.src=url;
+  });
+}
 function openGallery(index:number,trigger:HTMLElement){galleryTrigger=trigger;showGalleryImage(index);lightbox.showModal();document.querySelector<HTMLButtonElement>('[data-gallery-close]')?.focus();}
 function closeGallery(){lightbox.close();galleryTrigger?.focus();}
 
@@ -54,6 +111,13 @@ function setMeta(attribute: 'name' | 'property', key: string, value: string) {
   node.content = value;
 }
 function markNonIndexable() { setMeta('name', 'robots', 'noindex,follow'); }
+function formatPropertyDate(value: string | null | undefined): string {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isFinite(date.getTime())
+    ? new Intl.DateTimeFormat('en-ZM', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Africa/Lusaka' }).format(date)
+    : '';
+}
 function updateMetadata(property: Property, images: string[], preview: boolean) {
   const title = `${property.title} | Hilltop Properties Zambia`;
   const description = (property.summary || property.description || '').replace(/\s+/g, ' ').trim().slice(0, 160);
@@ -77,18 +141,41 @@ function updateMetadata(property: Property, images: string[], preview: boolean) 
   document.head.append(schema);
 }
 
-async function render(property:Property,preview=false){activeProperty = property;if(!preview)recordRecentlyViewed(property.slug,property.title);const sortedImages=[...property.images].sort((a,b)=>a.position-b.position);const images=await Promise.all(sortedImages.map(async image=>{
-  try{return await resolvePropertyImage(image.storage_path);}catch{return '';}
-}));galleryImages=sortedImages.map((image,index)=>({url:images[index],alt:image.alt_text||property.title}));updateMetadata(property,images.filter(Boolean),preview);document.querySelector('#property-breadcrumb')!.textContent=property.title;const whatsapp=config?.VITE_WHATSAPP_NUMBER?`https://wa.me/${config.VITE_WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Hilltop, I am interested in ${property.title} (${property.reference}). ${location.href}`)}`:'';const amenities=property.amenities.map((item)=>item.amenity?.name).filter(Boolean);const lat=property.latitude===null?null:Number(property.latitude.toFixed(3)),lng=property.longitude===null?null:Number(property.longitude.toFixed(3));const map=lat!==null&&lng!==null?`<details class="map-disclosure"><summary>Show approximate map</summary><iframe class="property-map" title="Approximate property location" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=${lng-.01}%2C${lat-.01}%2C${lng+.01}%2C${lat+.01}&amp;layer=mapnik&amp;marker=${lat}%2C${lng}"></iframe></details><small>Approximate location shown for privacy. <a href="https://www.openstreetmap.org/?mlat=${lat}&amp;mlon=${lng}#map=14/${lat}/${lng}" target="_blank" rel="noopener">Open map in a new tab →</a></small>`:'<p>Map location is not available for this property. <a href="/contact.html">Ask Hilltop about the location →</a></p>';
-const contactHref = propertyContactHref(property.agent?.phone, document.querySelector<HTMLAnchorElement>('.hilltop-phone')?.getAttribute('href'));
-content.innerHTML=`<article>${import.meta.env.DEV&&property.reference.startsWith('DEMO-')?'<p class="demo-notice" role="note"><b>Development preview</b> — synthetic listing and demonstration imagery; not public inventory.</p>':''}<div class="property-gallery">${images.length?images.slice(0,3).map((url,index)=>`<button type="button" data-gallery-index="${index}"><img src="${safeText(url)}" alt="${safeText(sortedImages[index]?.alt_text||property.title)}" ${index?'loading="lazy"':''}/>${index===0?`<span>View gallery · ${images.length} image${images.length===1?'':'s'}</span>`:''}<span class="sr-only">Open image ${index+1} of ${images.length}: ${safeText(sortedImages[index]?.alt_text||property.title)}</span></button>`).join(''):'<div class="property-placeholder">Images coming soon</div>'}</div><div class="property-information hp-detail-layout"><div class="property-overview hp-detail-main"><p class="eyebrow">${safeText(property.reference)} · ${safeText(property.listing_type)} ${property.verification_status==='verified'?'· Verified':''}</p><h1>${safeText(property.title)}</h1><p class="detail-price hp-detail-price">${safeText(propertyPrice(property))}</p><dl class="detail-meta hp-detail-specs"><div><dt>Location</dt><dd>${safeText(property.location?.name || 'On enquiry')}</dd></div><div><dt>Type</dt><dd>${safeText(property.property_type?.name || 'Property')}</dd></div>${propertyFacts(property).filter(fact => fact.label !== 'Type').map(fact => `<div><dt>${safeText(fact.label)}</dt><dd>${safeText(fact.value)}</dd></div>`).join('')}</dl><h2>About this property</h2><p class="property-description">${safeText(property.description||property.summary)}</p><h2>Amenities</h2><ul class="amenity-list">${amenities.length?amenities.map((name)=>`<li>${safeText(name)}</li>`).join(''):'<li>No amenities have been published.</li>'}</ul></div><aside class="enquiry-sidebar hp-detail-side"><p class="eyebrow">Your property enquiry</p><h2>${property.agent?.name ? safeText(property.agent.name) : 'Speak to Hilltop'}</h2><p>Ask about availability, property details or arrange a viewing.</p><div class="detail-actions"><button class="button button-yellow" data-action="viewing">Request viewing</button><button class="button button-dark" data-action="enquiry">Enquire</button><a class="button hp-detail-call" href="${safeText(contactHref)}">${contactHref.startsWith('tel:') ? 'Call our team' : 'Contact Hilltop'}</a>${property.listing_type!=='rent'?'<button class="button" data-action="offer">Make an offer</button>':''}<button class="button" data-action="share">Share</button>${whatsapp?`<a class="button button-dark" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div><div id="property-action"></div></aside></div><section class="property-location-section"><h2>Location</h2>${map}</section>${property.agent?`<section class="agent-panel"><p class="eyebrow">Property advisor</p><h2>Your agent</h2><p><b>${safeText(property.agent.name)}</b><br/>${safeText(property.agent.phone||'')} ${property.agent.email?`· <a href="mailto:${safeText(property.agent.email)}">Email agent</a>`:''}</p></section>`:''}<div class="mobile-enquiry-bar" aria-label="Property contact actions"><a href="${safeText(contactHref)}">${contactHref.startsWith('tel:')?'Call':'Contact'}</a><button type="button" data-action="viewing">Request viewing</button></div></article>`;
+async function render(property:Property,preview=false){activeProperty = property;if(!preview)recordRecentlyViewed(property.slug,property.title);const search=lastSearch();const back=document.querySelector<HTMLAnchorElement>('#property-main nav[aria-label="Breadcrumb"] a[href="/properties.html"]');if(back&&search){back.href=`/properties.html?${search}#properties`;back.textContent='Back to search';}const requestedImages=[...property.images].sort((a,b)=>Number(b.is_primary)-Number(a.is_primary)||a.position-b.position);
+ galleryRequests.clear();
+ galleryImages=requestedImages.map(image=>({path:image.storage_path,alt:image.alt_text||property.title}));
+ updateMetadata(property,requestedImages.map(image=>image.storage_path),preview);document.querySelector('#property-breadcrumb')!.textContent=property.title;const whatsapp=!preview&&config?.VITE_WHATSAPP_NUMBER?`https://wa.me/${config.VITE_WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Hilltop, I am interested in ${property.title} (${property.reference}). ${location.href}`)}`:'';const amenities=property.amenities.map((item)=>item.amenity?.name).filter(Boolean);const lat=property.latitude===null?null:Number(property.latitude.toFixed(3)),lng=property.longitude===null?null:Number(property.longitude.toFixed(3));const map=lat!==null&&lng!==null?`<details class="map-disclosure"><summary>Show approximate map</summary><iframe class="property-map" title="Approximate property location" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=${lng-.01}%2C${lat-.01}%2C${lng+.01}%2C${lat+.01}&amp;layer=mapnik&amp;marker=${lat}%2C${lng}"></iframe></details><small>Approximate location shown for privacy. <a href="https://www.openstreetmap.org/?mlat=${lat}&amp;mlon=${lng}#map=14/${lat}/${lng}" target="_blank" rel="noopener">Open map in a new tab →</a></small>`:'<p>Map location is not available for this property. <a href="/contact.html">Ask Hilltop about the location →</a></p>';
+const contactHref = preview?'/contact.html':propertyContactHref(property.agent?.phone, document.querySelector<HTMLAnchorElement>('.hilltop-phone')?.getAttribute('href'));const description=property.description?.trim()||property.summary?.trim();const priceMarkup=property.price===null?'<button type="button" class="detail-price hp-detail-price price-request-action" data-action="request-price">Request price</button>':`<p class="detail-price hp-detail-price">${renderPropertyPriceMarkup(property,'hp-detail-price-value')}</p>`;
+content.innerHTML=`<article>${import.meta.env.DEV&&property.reference.startsWith('DEMO-')?'<p class="demo-notice" role="note"><b>Development preview</b> — synthetic listing and demonstration imagery; not public inventory.</p>':''}<div class="property-gallery">${galleryImages.length?galleryImages.slice(0,4).map((image,index)=>`<button type="button" data-gallery-index="${index}" disabled><div class="gallery-slot-status" aria-hidden="true">Loading photograph…</div>${index===0?`<span>View gallery · ${galleryImages.length} image${galleryImages.length===1?'':'s'}</span>`:''}<span class="sr-only">Open image ${index+1} of ${galleryImages.length}: ${safeText(image.alt)}</span></button>`).join(''):'<div class="property-placeholder property-image no-image">${propertyImageFallbackMarkup(property.property_type?.name,property.property_type?.slug)}</div>'}</div><div class="property-information hp-detail-layout"><div class="property-overview hp-detail-main"><p class="eyebrow">${safeText(property.reference)} · ${safeText(property.listing_type)}</p><p class="detail-dates">${property.published_at ? `Listed on ${safeText(formatPropertyDate(property.published_at))}` : ''}${property.published_at && property.updated_at ? ' · ' : ''}${property.updated_at ? `Record updated ${safeText(formatPropertyDate(property.updated_at))}` : ''}</p><h1>${safeText(presentationTitle(property))}</h1>${priceMarkup}<div class="hp-detail-utilities"><button type="button" class="button hp-detail-save" data-save="${safeText(property.id)}" data-save-slug="${safeText(property.slug)}" data-save-title="${safeText(presentationTitle(property))}" aria-pressed="false" aria-label="Save ${safeText(presentationTitle(property))} to saved properties">♡</button><button type="button" class="button" data-action="share">Share property</button></div><dl class="detail-meta hp-detail-specs"><div><dt>Location</dt><dd>${safeText(property.location?.name || 'On enquiry')}</dd></div><div><dt>Type</dt><dd>${safeText(property.property_type?.name || 'Property')}</dd></div>${propertyFacts(property).filter(fact => fact.label !== 'Type' && fact.value !== 'Not provided').map(fact => `<div><dt>${safeText(fact.label)}</dt><dd>${safeText(fact.value)}</dd></div>`).join('')}</dl>${description?`<h2>About this property</h2><p class="property-description">${safeText(description)}</p>`:''}${amenities.length?`<h2>Amenities</h2><ul class="amenity-list">${amenities.map((name)=>`<li>${safeText(name)}</li>`).join('')}</ul>`:''}</div><aside class="enquiry-sidebar hp-detail-side"><p class="eyebrow">Your property enquiry</p><h2>${property.agent?.name ? safeText(property.agent.name) : 'Speak to Hilltop'}</h2><p>Ask about availability, property details or arrange a viewing.</p><div class="detail-actions"><button class="button button-yellow" data-action="viewing">Request viewing</button><button class="button button-dark" data-action="enquiry">Enquire</button><a class="button hp-detail-call" href="${safeText(contactHref)}">${contactHref.startsWith('tel:') ? 'Call our team' : 'Contact Hilltop'}</a>${whatsapp?`<a class="button button-dark" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div><div id="property-action"></div></aside></div><section class="property-location-section"><h2>Location</h2>${map}</section>${property.agent?`<section class="agent-panel"><p class="eyebrow">Property advisor</p><h2>Your agent</h2><p><b>${safeText(property.agent.name)}</b><br/>${safeText(property.agent.phone||'')} ${property.agent.email?`· <a href="mailto:${safeText(property.agent.email)}">Email agent</a>`:''}</p></section>`:''}<div class="mobile-enquiry-bar" aria-label="Property contact actions"><a href="${safeText(contactHref)}">${contactHref.startsWith('tel:')?'Call':'Contact'}</a>${whatsapp?`<a class="hp-detail-mobile-whatsapp" href="${safeText(whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`:'<button type="button" class="hp-detail-mobile-enquire" data-action="enquiry" aria-label="Enquire about this property">Enquire</button>'}<button type="button" class="hp-detail-mobile-viewing" data-action="viewing" aria-label="Request viewing for this property">Request viewing</button></div></article>`;
+refreshShortlistUi(content);
+const propertyPlaceholder = content.querySelector<HTMLElement>('.property-gallery .property-placeholder');
+if (propertyPlaceholder) {
+  propertyPlaceholder.innerHTML = propertyImageFallbackMarkup(property.property_type?.name, property.property_type?.slug);
+}
 content.addEventListener('click',(event)=>handleAction(event,property));
+const primary=hydrateGalleryPreview(0);
+for(let index=1;index<Math.min(galleryImages.length,4);index++)void hydrateGalleryPreview(index);
 installMobileActionOffset();
-if (!preview) { track('property_viewed'); void recordPropertyView(property.id).catch(()=>undefined); }}
+if (!preview) { track('property_viewed'); void recordPropertyView(property.id).catch(()=>undefined); }
+await primary;
+}
 
-function formShell(property:Property,type:'enquiry'|'viewing'){const action=document.querySelector<HTMLElement>('#property-action')!;const common=`<label>Name<input name="name" autocomplete="name" required minlength="2" maxlength="120"/></label><label>Email<input name="email" autocomplete="email" type="email" required/></label><label>Phone<input name="phone" autocomplete="tel" type="tel" maxlength="30"/></label><label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1"/></label>`;action.innerHTML=type==='enquiry'?`<form id="detail-enquiry" data-idempotency="${crypto.randomUUID()}">${common}<label>Message<textarea name="message" required minlength="10" maxlength="4000">I would like more information about ${safeText(property.title)}.</textarea></label><label><input name="consent" type="checkbox" required/> I consent to being contacted.</label><button type="submit" class="button button-yellow">Send enquiry</button><p role="status" aria-live="polite"></p></form>`:`<form id="detail-viewing" data-idempotency="${crypto.randomUUID()}">${common}<label>Mode<select name="mode"><option value="physical">In person</option><option value="virtual">Virtual</option></select></label><label>Preferred date and time (Africa/Lusaka)<input name="preferredStart" type="datetime-local" min="${lusakaMinimumLocal()}" required/></label><label><input name="consent" type="checkbox" required/> I consent to being contacted.</label><button type="submit" class="button button-yellow">Request viewing</button><p role="status" aria-live="polite"></p></form>`;action.querySelector<HTMLInputElement>('input[name="name"]')?.focus();action.scrollIntoView({block:"nearest",behavior:"instant"});}
+function formShell(property:Property,type:'enquiry'|'viewing',requestPrice=false){
+  const action=document.querySelector<HTMLElement>('#property-action')!;
+  const name=presentationTitle(property);
+  const common=`<label>Name<input name="name" autocomplete="name" required minlength="2" maxlength="120"/></label><label>Email<input name="email" autocomplete="email" type="email" required/></label><label>Phone<input name="phone" autocomplete="tel" type="tel" maxlength="30"/></label><label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1"/></label>`;
+  const message=requestPrice?`Please send me the price and details for ${name} (Reference ${property.reference}).`:`I would like more information about ${name} (Reference ${property.reference}).`;
+  action.innerHTML=type==='enquiry'
+    ?`<form id="detail-enquiry" data-idempotency="${crypto.randomUUID()}"><h3>${requestPrice?'Request the price':'Enquire about this property'}</h3><p>Ask Hilltop about this listing. We will respond to your chosen contact route.</p>${common}<label>Preferred contact<select name="preferredContact"><option value="Email">Email</option><option value="Phone">Phone</option><option value="WhatsApp">WhatsApp</option></select></label><label>Message<textarea name="message" required minlength="10" maxlength="3800">${safeText(message)}</textarea></label><label><input name="consent" type="checkbox" required/> I consent to being contacted.</label><button type="submit" class="button button-yellow">Send enquiry</button><p role="status" aria-live="polite"></p></form>`
+    :`<form id="detail-viewing" data-idempotency="${crypto.randomUUID()}"><h3>Request a viewing</h3><p>Choose your preferred time. Hilltop will confirm availability.</p>${common}<label>Mode<select name="mode"><option value="physical">In person</option><option value="virtual">Virtual request, if available</option></select></label><label>Preferred date and time (Africa/Lusaka)<input name="preferredStart" type="datetime-local" min="${lusakaMinimumLocal()}" required/></label><label><input name="consent" type="checkbox" required/> I consent to being contacted.</label><button type="submit" class="button button-yellow">Request viewing</button><p role="status" aria-live="polite"></p></form>`;
+  const preferred=action.querySelector<HTMLSelectElement>('[name="preferredContact"]');
+  const phone=action.querySelector<HTMLInputElement>('[name="phone"]');
+  preferred?.addEventListener('change',()=>{if(phone)phone.required=preferred.value!=='Email';});
+  action.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+  action.scrollIntoView({block:'start',behavior:'instant'});
+}
 
-async function handleAction(event:Event,property:Property){const action=(event.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action;if(action==='enquiry')formShell(property,'enquiry');if(action==='viewing')formShell(property,'viewing');if(action==='offer'){const target=document.querySelector<HTMLElement>('#property-action')!;target.innerHTML=`<form id="property-offer"><label>Offer amount (${safeText(property.currency)})<input name="amount" type="number" min="1" step="0.01" required/></label><label>Conditions<textarea name="conditions" maxlength="4000"></textarea></label><label>Offer expiry<input name="expires_at" type="date"/></label><button class="button button-yellow">Submit offer</button><p role="status"></p></form>`;}if(action==='share'){try{if(navigator.share)await navigator.share({title:property.title,url:location.href});else{await navigator.clipboard.writeText(location.href);document.querySelector<HTMLElement>('.toast')!.textContent='Property link copied.';document.querySelector<HTMLElement>('.toast')!.classList.add('visible');}}catch{document.querySelector<HTMLElement>('.toast')!.textContent='You can copy the property address from your browser.';document.querySelector<HTMLElement>('.toast')!.classList.add('visible');}}}
+async function handleAction(event:Event,property:Property){const action=(event.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action;if(action==='enquiry')formShell(property,'enquiry');if(action==='request-price')formShell(property,'enquiry',true);if(action==='viewing')formShell(property,'viewing');if(action==='offer'){const target=document.querySelector<HTMLElement>('#property-action')!;target.innerHTML=`<form id="property-offer"><label>Offer amount (${safeText(property.currency)})<input name="amount" type="number" min="1" step="0.01" required/></label><label>Conditions<textarea name="conditions" maxlength="4000"></textarea></label><label>Offer expiry<input name="expires_at" type="date"/></label><button class="button button-yellow">Submit offer</button><p role="status"></p></form>`;}if(action==='share'){try{if(navigator.share)await navigator.share({title:property.title,url:location.href});else{await navigator.clipboard.writeText(location.href);document.querySelector<HTMLElement>('.toast')!.textContent='Property link copied.';document.querySelector<HTMLElement>('.toast')!.classList.add('visible');}}catch{document.querySelector<HTMLElement>('.toast')!.textContent='You can copy the property address from your browser.';document.querySelector<HTMLElement>('.toast')!.classList.add('visible');}}}
 
 content.addEventListener('click',(event)=>{const trigger=(event.target as HTMLElement).closest<HTMLElement>('[data-gallery-index]');if(trigger)openGallery(Number(trigger.dataset.galleryIndex),trigger);});
 lightbox.addEventListener('click',(event)=>{const target=event.target as HTMLElement;if(target.closest('[data-gallery-close]'))closeGallery();if(target.closest('[data-gallery-previous]'))showGalleryImage(galleryIndex(activeImage,-1,galleryImages.length));if(target.closest('[data-gallery-next]'))showGalleryImage(galleryIndex(activeImage,1,galleryImages.length));if(event.target===lightbox)closeGallery();});
@@ -114,7 +201,8 @@ document.addEventListener('submit',async(event)=>{
     if(!property)throw new Error('Property unavailable');
     if(preview)throw new Error('Preview submissions are not sent. Please contact Hilltop about a live property.');
     if(form.id==='detail-enquiry'){
-      const result=await submitEnquiry({type:'property',propertyId:property.id,name:String(data.get('name')),email:String(data.get('email')),phone:String(data.get('phone')||''),message:String(data.get('message')),consent:data.get('consent')==='on',idempotencyKey:attemptKey,website:String(data.get('website')||'')});
+      const message=`${String(data.get('message'))}\nPreferred contact: ${String(data.get('preferredContact')||'Email')}.`;
+      const result=await submitEnquiry({type:'property',propertyId:property.id,name:String(data.get('name')),email:String(data.get('email')),phone:String(data.get('phone')||''),message,consent:data.get('consent')==='on',idempotencyKey:attemptKey,website:String(data.get('website')||'')});
       controller.finish('confirmed');
       trackConfirmedLead(result.id, 'property');
       status.textContent=`Thank you. Your enquiry has been received. A Hilltop Properties representative will contact you. Reference: ${result.id.slice(0,8)}.`;

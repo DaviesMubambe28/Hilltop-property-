@@ -27,4 +27,11 @@ describe('property category destinations', () => {
     expect(normalized.get('listing')).toBe('all');
     expect(parseSearchFilters(normalized, 'sale').allListingTypes).toBe(true);
   });
+
+  it('supports shareable slug destinations before the lookup resolves', () => {
+    const filters = parseSearchFilters(new URLSearchParams('category=farm&listing=sale'), 'sale');
+    expect(filters.propertyTypeSlug).toBe('farm');
+    expect(filters.listingType).toBe('sale');
+    expect(searchParamsFromFilters(filters).get('category')).toBe('farm');
+  });
 });

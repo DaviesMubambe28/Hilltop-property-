@@ -23,3 +23,17 @@ No authenticated current property inventory, launch photography package or authe
 No participants were available or recruited. CUSTOMER-TESTING.md contains the protocol and blank evidence template. No results or participant feedback are invented.
 
 Shared-browser visual inspection was also attempted through the Cloud desktop tool. It failed before a page could be opened with “the gaas-browser node_repl sandbox cannot be disabled”. No competitor screenshot, mobile audit or visual conclusion is claimed from that attempt.
+
+## 28 November 2026 checkpoint
+
+The eight owner-supplied references remain without comparable 1440px or 390px browser captures in this session. No external form was submitted and no restriction was bypassed.
+
+Local Hilltop evidence is now:
+
+- `npm run ci`: lint, typecheck, 221 unit tests and production build passed.
+- Public Playwright: 115 passed and 1 desktop mobile-navigation case skipped.
+- Integration Playwright: 56 passed.
+- The shared CSS foundation now includes a 12-column utility grid, mobile 4-column grid, touch targets, Ledger price/fact primitives and a single-column mobile property-card override.
+- Local route and accessibility suites are not evidence of competitor superiority or independent customer validation.
+
+Required smallest owner action: provide comparable screenshots or authorize legitimate browser access and independent task testing for the exact eight references.

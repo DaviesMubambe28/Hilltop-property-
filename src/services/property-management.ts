@@ -1,6 +1,7 @@
 import { requireSupabase } from '../supabase';
 import { reportDataFailure } from '../data-errors';
 import { isConfirmedPublishedUpdate, type PublishedPropertyResult } from '../published-property';
+import { validateListingCompleteness } from '../property-completeness';
 export type { PublishedPropertyResult } from '../published-property';
 
 function reportedCode(error: unknown): string {
@@ -86,6 +87,38 @@ export async function publishProperty(
   placement: { homepage: boolean; featured: boolean },
 ): Promise<PublishedPropertyResult> {
   const client = requireSupabase();
+  const draft = await client.from('properties')
+    .select(`reference,title,listing_type,price,currency,description,summary,address,latitude,longitude,verification_status,verification_level,
+      location:locations(name,slug),property_type:property_types(name,slug),agent:agents(name,phone,email),
+      images:property_images(storage_path,is_primary,position)`)
+    .eq('id', propertyId)
+    .maybeSingle();
+  if (draft.error) {
+    reportDataFailure('listing completeness check', draft);
+    throw new Error('Listing completeness could not be checked. Retry before publishing.');
+  }
+  if (!draft.data) throw new Error('The listing could not be found.');
+  const completeness = validateListingCompleteness(draft.data as unknown as {
+    reference?: string | null;
+    title?: string | null;
+    listing_type?: string | null;
+    price?: number | null;
+    currency?: string | null;
+    description?: string | null;
+    summary?: string | null;
+    address?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    verification_status?: string | null;
+    verification_level?: string | null;
+    location?: { name?: string | null; slug?: string | null } | null;
+    property_type?: { name?: string | null; slug?: string | null } | null;
+    agent?: { name?: string | null; phone?: string | null; email?: string | null } | null;
+    images?: Array<{ storage_path: string | null; is_primary: boolean }> | null;
+  });
+  if (!completeness.publishable) {
+    throw new Error(`Listing is incomplete: ${completeness.missing.join(', ')}.`);
+  }
   let request: Awaited<ReturnType<typeof client.rpc>>;
   try {
     request = await client.rpc('admin_publish_property', {
@@ -219,7 +252,32 @@ export async function recoverDraft(
     .select('id,created_by,updated_at,status,review_status')
     .eq('id',pendingId).maybeSingle();
   if(retry.error){reportDataFailure('property draft recovery verification',retry);throw new Error('Draft status unavailable. Retry verification.');}
-  if(!retry.data)throw new Error(inserted.error?'Draft creation was not confirmed. Retry.':'Draft could not be created.');
+  if(!retry.data){
+    reportDataFailure('property draft creation verification',{
+      status:retry.status,
+      error:{code:inserted.error?.code??'unconfirmed_response'},
+    });
+    if(inserted.error?.code==='23505'){
+      const message=inserted.error.message??'';
+      if(message.includes('properties_reference_key')){
+        throw new Error(
+          'This property reference is already in use. '+
+          'Enter a unique property reference before saving.'
+        );
+      }
+      if(message.includes('properties_slug_key')){
+        throw new Error(
+          'This property URL slug is already in use. '+
+          'Enter a unique slug before saving.'
+        );
+      }
+      throw new Error(
+        'A property with conflicting unique details already exists. '+
+        'Check the reference and URL slug.'
+      );
+    }
+    throw new Error(inserted.error?'Draft creation was not confirmed. Retry.':'Draft could not be created.');
+  }
   const row=retry.data as DraftRow;
   if(row.created_by!==actorId||row.status!=='draft'||!['draft','changes_requested'].includes(row.review_status)){
     throw new Error('Draft cannot be resumed. Reload your portfolio.');

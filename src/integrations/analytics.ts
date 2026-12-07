@@ -99,7 +99,10 @@ function showPreferences() {
     document.querySelector<HTMLElement>('[data-analytics-preferences]')?.focus();
   });
   document.body.append(banner);
-  banner.querySelector<HTMLButtonElement>('button')?.focus();
+  // The homepage notice is in document flow; do not move a new visitor to the footer.
+  if (document.body.classList.contains('homepage')) {
+    if (document.activeElement?.matches('[data-analytics-preferences]')) banner.querySelector<HTMLButtonElement>('button')?.focus();
+  } else banner.querySelector<HTMLButtonElement>('button')?.focus();
 }
 
 export function initializeAnalytics() {

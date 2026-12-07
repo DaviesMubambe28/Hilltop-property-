@@ -85,3 +85,9 @@ Verified locally: 121 unit tests pass, 22 authentication/slideshow public browse
 General My Account entry now targets `/account.html` rather than the current public page or homepage. Legacy `returnTo=/` values are normalized to `/account.html`. Property-specific saved-property and alert actions continue preserving their action page.
 
 Owner-hosted evidence confirmed that `public.profiles` has RLS enabled but authenticated table-level SELECT and UPDATE grants are missing. A least-privilege SELECT migration was prepared without execution or migration-history modification.
+
+## Master roadmap checkpoint — 27 November 2026
+
+The `feature/phase4-implementation` branch remains at HEAD `411362c805cc4b84190fb6adcaf10718710dd43c` with substantial uncommitted work. Latest locally verified evidence: 184 unit tests, 111 public browser tests with one expected desktop skip, 48 mocked integration tests, lint/typecheck/build and diff check.
+
+Post-1B source integration includes listing finalization, staff activation, property RPC, signed media resolver, account persistence and role/workspace boundaries. Real hosted database, Storage, Auth, email, Edge and migration behavior remain blocked. Resume from `MASTER-EXECUTION-STATE.md`.

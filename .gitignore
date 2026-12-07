@@ -10,7 +10,6 @@ coverage/
 .DS_Store
 
 work/
-/.wrangler/
 /.dev.vars
 /.dev.vars.*
 !/.dev.vars.example
@@ -18,3 +17,7 @@ work/
 !/.env.example
 /hilltop-phase3e.bundle
 /docs/screenshots/
+/.wrangler/
+
+# Local Netlify folder
+.netlify

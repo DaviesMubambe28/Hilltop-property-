@@ -3,21 +3,33 @@ import type { Property, SearchFilters } from '../types';
 import { persistedSearchFilters, samePersistedSearch, savedSearchName, SearchAlertAccessError } from '../saved-searches';
 import { currentProfile } from './auth';
 import { dataFailureMessage, reportDataFailure } from '../data-errors';
+import { canDisplayPublishedProperty } from '../property-completeness';
 
-const select = `id,reference,slug,title,summary,description,listing_type,price,price_period,currency,bedrooms,bathrooms,land_size,land_unit,floor_size,furnished_status,condition,verification_status,is_available,latitude,longitude,address,is_featured,show_on_homepage,
+const select = `id,reference,slug,title,summary,description,listing_type,price,price_period,currency,bedrooms,bathrooms,land_size,land_unit,floor_size,furnished_status,condition,verification_status,is_available,latitude,longitude,address,is_featured,show_on_homepage,published_at,updated_at,
   location:locations(name,slug),property_type:property_types(name,slug),agent:agents(name,phone,email),images:property_images(storage_path,alt_text,is_primary,position),amenities:property_amenities(amenity:amenities(name,slug))`;
 
 export async function listProperties(filters: SearchFilters): Promise<{ data: Property[]; total: number }> {
   if (filters.invalidCurrency) throw new Error('Choose a supported currency: ZMW or USD.');
+  if (filters.missingPriceCurrency) throw new Error('Choose ZMW or USD before applying a minimum or maximum price.');
   if (filters.invalidPriceRange) throw new Error('Minimum price cannot exceed maximum price.');
   const client = requireSupabase();
+  let propertyTypeId = filters.propertyTypeId;
+  if (!propertyTypeId && filters.propertyTypeSlug) {
+    const typeResult = await client.from('property_types').select('id').eq('slug', filters.propertyTypeSlug).maybeSingle();
+    if (typeResult.error) {
+      reportDataFailure('property category', typeResult);
+      throw new Error(dataFailureMessage('property category', typeResult));
+    }
+    propertyTypeId = typeResult.data?.id;
+    if (!propertyTypeId) return { data: [], total: 0 };
+  }
   const offset = (filters.page - 1) * filters.pageSize;
   const hasPriceOperation = filters.minPrice !== undefined || filters.maxPrice !== undefined
     || filters.sort === 'priceAsc' || filters.sort === 'priceDesc';
   const matched = await client.rpc('search_property_ids_v2', {
     p_query: filters.query ?? null, p_location_id: filters.locationId ?? null, p_province: filters.province ?? null,
     p_city_id: filters.cityId ?? null, p_neighborhood_id: filters.neighborhoodId ?? null,
-    p_property_type_id: filters.propertyTypeId ?? null, p_listing_type: filters.listingType ?? null,
+    p_property_type_id: propertyTypeId ?? null, p_listing_type: filters.listingType ?? null,
     p_currency: filters.currency ?? (hasPriceOperation ? 'ZMW' : null), p_min_price: filters.minPrice ?? null, p_max_price: filters.maxPrice ?? null,
     p_bedrooms: filters.bedrooms ?? null, p_bathrooms: filters.bathrooms ?? null,
     p_min_land_size_sqm: filters.minLandSize ?? null, p_min_floor_size: filters.minFloorSize ?? null,
@@ -38,7 +50,7 @@ export async function listProperties(filters: SearchFilters): Promise<{ data: Pr
     reportDataFailure('catalogue properties', result);
     throw new Error(dataFailureMessage('catalogue properties', result));
   }
-  const propertyRows = (result.data ?? []) as unknown as Property[];
+  const propertyRows = ((result.data ?? []) as unknown as Property[]).filter(canDisplayPublishedProperty);
   const byId = new Map(propertyRows.map((property) => [property.id, property]));
   return { data: ids.map((id) => byId.get(id)).filter((property): property is Property => Boolean(property)), total: Number(rows[0].total_count) };
 }
@@ -57,7 +69,7 @@ export async function listFeaturedProperties(): Promise<Property[]> {
     reportDataFailure('featured properties', result);
     throw new Error(dataFailureMessage('featured properties', result));
   }
-  return (result.data ?? []) as unknown as Property[];
+  return ((result.data ?? []) as unknown as Property[]).filter(canDisplayPublishedProperty);
 }
 
 export async function listMainHomepageProperties(limit = 6): Promise<Property[]> {
@@ -75,7 +87,7 @@ export async function listMainHomepageProperties(limit = 6): Promise<Property[]>
     reportDataFailure('main homepage properties', result);
     throw new Error(dataFailureMessage('main homepage properties', result));
   }
-  return (result.data ?? []) as unknown as Property[];
+  return ((result.data ?? []) as unknown as Property[]).filter(canDisplayPublishedProperty);
 }
 
 export function listLocations() {
@@ -85,6 +97,23 @@ export function listLocations() {
 
 export function listPropertyTypes() {
   return requireSupabase().from('property_types').select('id,name,slug').order('name');
+}
+
+export async function listPublishedPropertyTypeSlugs(): Promise<string[]> {
+  const client = requireSupabase();
+  const result = await client
+    .from('properties')
+    .select('property_type:property_types(slug)')
+    .eq('status', 'published')
+    .eq('is_available', true);
+  if (result.error) {
+    reportDataFailure('category counts', result);
+    throw new Error(dataFailureMessage('category counts', result));
+  }
+  return (result.data ?? []).map((row: unknown) => {
+    const value = row as { property_type?: { slug?: string } | null };
+    return value.property_type?.slug ?? '';
+  }).filter(Boolean);
 }
 
 export { resolvePropertyImage as imageUrl } from './property-media';
@@ -117,7 +146,8 @@ export async function recordPropertyView(propertyId: string): Promise<void> {
 export async function getPropertyBySlug(slug: string): Promise<Property | null> {
   const result = await requireSupabase().from('properties').select(select).eq('slug', slug).eq('status', 'published').eq('is_available', true).maybeSingle();
   if (result.error) throw new Error(result.error.message);
-  return result.data as unknown as Property | null;
+  const property = result.data as unknown as Property | null;
+  return property && canDisplayPublishedProperty(property) ? property : null;
 }
 
 export async function listSimilarProperties(property: Property): Promise<Property[]> {
@@ -126,14 +156,14 @@ export async function listSimilarProperties(property: Property): Promise<Propert
   if (property.property_type?.slug) query = query.eq('property_type.slug', property.property_type.slug);
   const result = await query.limit(3);
   if (result.error) throw new Error(result.error.message);
-  return (result.data ?? []) as unknown as Property[];
+  return ((result.data ?? []) as unknown as Property[]).filter(canDisplayPublishedProperty);
 }
 
 export async function getPropertiesBySlugs(slugs: string[]): Promise<Property[]> {
   if (!slugs.length) return [];
   const result = await requireSupabase().from('properties').select(select).in('slug', slugs).eq('status', 'published').eq('is_available', true);
   if (result.error) throw new Error(result.error.message);
-  const rows = (result.data ?? []) as unknown as Property[];
+  const rows = ((result.data ?? []) as unknown as Property[]).filter(canDisplayPublishedProperty);
   const bySlug = new Map(rows.map((property) => [property.slug, property]));
   return slugs.map((slug) => bySlug.get(slug)).filter((property): property is Property => Boolean(property));
 }

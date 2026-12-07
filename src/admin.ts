@@ -11,10 +11,12 @@ import { dashboardMetric, upcomingViewingTimeFilter, sameViewingTime } from './d
 import { requirePersisted } from './services/mutation-result';
 import { resolvePropertyImage } from './services/property-media';
 import { lusakaDatetimeLocal, lusakaLocalToIso } from './lead-submission';
+import { validateListingCompleteness } from './property-completeness';
 import { loadWorkspacePanels } from './workspace-panels';
 import type { VerifiedAccountSession } from './services/auth';
 import { createLookupTask, renderAmenityChoices, renderLookupSelect, retainLookupValue, clearLookupValidity } from './form-lookups';
 import { reportDataFailure } from './data-errors';
+import { hasValidPrimaryPhoto, type PropertyPhotoRecord } from './property-completeness';
 
 const client = requireSupabase();
 const feedback = document.querySelector<HTMLElement>('#admin-feedback');
@@ -51,6 +53,7 @@ type AdminPropertyRow = {
   location: { id: string; name: string; province: string | null } | null;
   property_type: { id: string; name: string } | null;
   agent: { id: string; name: string } | null;
+  images: PropertyPhotoRecord[];
 };
 let adminPropertyRows: AdminPropertyRow[] = [];
 
@@ -134,7 +137,7 @@ async function loadDashboard() {
     client.from('properties').select('id', { count: 'exact', head: true }).in('review_status', ['submitted','under_review']),
     client.from('properties').select('id', { count: 'exact', head: true }).eq('status','published').eq('is_available',true).eq('is_featured',true),
     client.from('properties').select('id', { count: 'exact', head: true }).in('status',['sold','rented','archived']),
-    client.from('agents').select('id,profile:profiles!agents_profile_id_fkey!inner(is_active)', { count: 'exact', head: true }).eq('profile.is_active',true),
+    client.from('profiles').select('id', { count: 'exact', head: true }).eq('role','agent').eq('is_active',true),
     client.from('enquiries').select('id', { count: 'exact', head: true }).eq('status','new').is('assigned_to',null),
     client.from('viewing_appointments').select('id', { count: 'exact', head: true }).in('status',['confirmed','proposed']).or(upcomingViewingTimeFilter(now)),
     client.from('follow_ups').select('id', { count: 'exact', head: true }).is('completed_at',null),
@@ -145,7 +148,7 @@ async function loadDashboard() {
   const metricResults: Array<[string, { status?: number; error: { code?: string | null } | null }]> = [
     ['admin dashboard published count', published], ['admin dashboard draft count', drafts],
     ['admin dashboard approval count', approvals], ['admin dashboard featured count', featured],
-    ['admin dashboard closed count', closed], ['admin dashboard eligible-agent count', agents],
+    ['admin dashboard closed count', closed], ['admin dashboard active-agent count', agents],
     ['admin dashboard enquiry count', enquiries], ['admin dashboard viewing count', viewings],
     ['admin dashboard follow-up count', followUps], ['admin dashboard verification count', verification],
   ];
@@ -157,7 +160,7 @@ async function loadDashboard() {
     ['Awaiting review', dashboardMetric(approvals)],
     ['Featured', dashboardMetric(featured)],
     ['Sold, rented or archived', dashboardMetric(closed)],
-    ['Agents', dashboardMetric(agents)],
+    ['Active agents', dashboardMetric(agents)],
     ['New unassigned enquiries', dashboardMetric(enquiries)],
     ['Upcoming viewings', dashboardMetric(viewings)],
     ['Open follow-ups', dashboardMetric(followUps)],
@@ -205,16 +208,17 @@ function renderPropertyRows(): void {
     (!agentId || (agentId === 'unassigned' ? !item.agent : item.agent?.id === agentId)) &&
     (!status || (status === 'archived' ? item.status === status : item.review_status === status)),
   );
-  target.innerHTML = table(['Reference','Property','Listing','Type','Location','Agent','Approval','Price','Featured','Actions'], rows.map(item => {
+  target.innerHTML = table(['Reference','Property','Listing','Type','Location','Agent','Approval','Photo readiness','Price','Featured','Actions'], rows.map(item => {
     const location = item.location ? [item.location.name, item.location.province].filter(Boolean).join(', ') : 'Not set';
     const approval = item.review_status.replaceAll('_', ' ');
-    return `<tr><td>${safeText(item.reference)}</td><td>${safeText(item.title)}</td><td>${safeText(item.listing_type)}</td><td>${safeText(item.property_type?.name ?? 'Unknown')}</td><td>${safeText(location)}</td><td>${safeText(item.agent?.name ?? 'Unassigned')}</td><td><span class="approval-status" data-status="${safeText(item.review_status)}">${safeText(approval)}</span></td><td>${safeText(item.currency)} ${item.price ?? 'On enquiry'}</td><td>${item.is_featured ? 'Yes' : 'No'}</td><td class="property-row-actions"><button type="button" data-edit-property="${item.id}">Edit</button><button type="button" data-preview-property="${item.id}">Preview</button><button type="button" data-duplicate-property="${item.id}">Duplicate as draft</button><button type="button" data-feature-property="${item.id}" data-featured="${item.is_featured}">${item.is_featured ? 'Remove feature' : 'Feature'}</button><button type="button" data-archive-property="${item.id}">Archive</button></td></tr>`;
+    const photoReady = hasValidPrimaryPhoto(item.images);
+    return `<tr><td>${safeText(item.reference)}</td><td>${safeText(item.title)}</td><td>${safeText(item.listing_type)}</td><td>${safeText(item.property_type?.name ?? 'Unknown')}</td><td>${safeText(location)}</td><td>${safeText(item.agent?.name ?? 'Unassigned')}</td><td><span class="approval-status" data-status="${safeText(item.review_status)}">${safeText(approval)}</span></td><td><span class="photo-readiness" data-photo-readiness="${photoReady ? 'ready' : 'missing'}">${photoReady ? 'Primary photo configured' : 'Missing valid primary photo'}</span></td><td>${safeText(item.currency)} ${item.price ?? 'On enquiry'}</td><td>${item.is_featured ? 'Yes' : 'No'}</td><td class="property-row-actions"><button type="button" data-edit-property="${item.id}">Edit</button><button type="button" data-preview-property="${item.id}">Preview</button><button type="button" data-duplicate-property="${item.id}">Duplicate as draft</button><button type="button" data-feature-property="${item.id}" data-featured="${item.is_featured}">${item.is_featured ? 'Remove feature' : 'Feature'}</button><button type="button" data-archive-property="${item.id}">Archive</button></td></tr>`;
   }));
 }
 
 async function loadProperties() {
   const { data, error, status } = await client.from('properties')
-    .select('id,reference,title,slug,listing_type,status,review_status,price,currency,is_available,is_featured,show_on_homepage,updated_at,location:locations(id,name,province),property_type:property_types(id,name),agent:agents(id,name)')
+    .select('id,reference,title,slug,listing_type,status,review_status,price,currency,is_available,is_featured,show_on_homepage,updated_at,location:locations(id,name,province),property_type:property_types(id,name),agent:agents(id,name),images:property_images(storage_path,is_primary)')
     .order('updated_at',{ascending:false}).limit(500);
   if(error) {
     reportDataFailure('admin property list', { error, status });
@@ -225,6 +229,7 @@ async function loadProperties() {
     location: Array.isArray(item.location) ? item.location[0] ?? null : item.location ?? null,
     property_type: Array.isArray(item.property_type) ? item.property_type[0] ?? null : item.property_type ?? null,
     agent: Array.isArray(item.agent) ? item.agent[0] ?? null : item.agent ?? null,
+    images: Array.isArray(item.images) ? item.images : [],
   })) as AdminPropertyRow[];
   setPropertyFilterOptions('location', 'All locations', [...new Map(adminPropertyRows.filter(item => item.location)
     .map(item => [item.location!.id, { value: item.location!.id, label: [item.location!.name, item.location!.province].filter(Boolean).join(', ') }])).values()]);
@@ -310,6 +315,39 @@ function renderAdminImages(): void {
     img.addEventListener('error', unavailable, { once: true });
     if (!img.getAttribute('src') || (img.complete && img.naturalWidth === 0)) unavailable();
   });
+  updateAdminCompleteness();
+}
+
+function updateAdminCompleteness(): void {
+  const form = document.querySelector<HTMLFormElement>('#property-form');
+  if (!form) return;
+  const data = new FormData(form);
+  const locationSelect = form.querySelector<HTMLSelectElement>('select[name="location_id"]');
+  const typeSelect = form.querySelector<HTMLSelectElement>('select[name="property_type_id"]');
+  const locationName = locationSelect?.selectedOptions[0]?.textContent?.trim() || '';
+  const typeName = typeSelect?.selectedOptions[0]?.textContent?.trim() || '';
+  const price = data.get('price') ? Number(data.get('price')) : null;
+  const result = validateListingCompleteness({
+    reference: String(data.get('reference') ?? ''),
+    title: String(data.get('title') ?? ''),
+    listing_type: String(data.get('listing_type') ?? ''),
+    property_type: typeName ? { name: typeName, slug: typeName.toLowerCase() } : null,
+    price,
+    currency: String(data.get('currency') ?? ''),
+    location: locationName ? { name: locationName, slug: locationName.toLowerCase() } : null,
+    address: locationName,
+    description: String(data.get('description') ?? ''),
+    summary: String(data.get('summary') ?? ''),
+    agent: null,
+    images: adminImages.map(image => ({ storage_path: image.storagePath ?? image.pendingPath ?? '', is_primary: image.isPrimary })),
+    verification_status: 'unverified',
+  });
+  const score = document.querySelector<HTMLElement>('#admin-completeness-score');
+  if (score) score.textContent = `Completeness: ${result.score}% — ${result.publishable ? 'ready to publish' : 'not publishable yet'}`;
+  const fixes = document.querySelector<HTMLElement>('#admin-completeness-fixes');
+  if (fixes) fixes.innerHTML = [...result.missing, ...result.warnings].map(item =>
+    `<li>${safeText(item)}</li>`,
+  ).join('');
 }
 
 let refreshingAdminPreviews = false;
@@ -1352,6 +1390,8 @@ document.querySelector<HTMLFormElement>('#property-list-filters')?.addEventListe
 document.querySelector<HTMLFormElement>('#property-list-filters')?.addEventListener('reset', () => requestAnimationFrame(renderPropertyRows));
 document.querySelector('#refresh-admin-previews')?.addEventListener('click', () => void refreshAdminPhotoPreviews());
 window.addEventListener('online', () => void refreshAdminPhotoPreviews());
+document.querySelector<HTMLFormElement>('#property-form')?.addEventListener('input', updateAdminCompleteness);
+document.querySelector<HTMLFormElement>('#property-form')?.addEventListener('change', updateAdminCompleteness);
 document.querySelector('#property-form')?.addEventListener('submit', (event) => {
   event.preventDefault();
   if (savingProperty || !workspaceSessionIsCurrent()) return;

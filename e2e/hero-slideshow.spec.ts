@@ -85,14 +85,14 @@ test.describe('Homepage hero slideshow', () => {
     await expect(active).toHaveCSS('transition-duration', '0s');
     await expect(active.locator('img')).toHaveCSS('animation-name', 'none');
     await advanceHeroClock(page, 15_000);
-    await expect(active).toHaveAttribute('data-hero-slide', 'family-home');
+    await expect(active).toHaveAttribute('data-hero-slide', 'apartments');
     await motionToggle.click();
     await expect(hero).toHaveAttribute('data-playback', 'paused');
     await advanceHeroClock(page, 20_000);
-    await expect(active).toHaveAttribute('data-hero-slide', 'family-home');
+    await expect(active).toHaveAttribute('data-hero-slide', 'apartments');
     await motionToggle.click();
     await advanceHeroClock(page, 15_000);
-    await expect(active).toHaveAttribute('data-hero-slide', 'apartments');
+    await expect(active).toHaveAttribute('data-hero-slide', 'family-home');
   });
 
   test('advances rendered images every 15 seconds and wraps to the opening image', async ({ page }) => {
@@ -118,21 +118,21 @@ test.describe('Homepage hero slideshow', () => {
     await advanceHeroClock(page, 14_900);
     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'villa');
     await advanceHeroClock(page, 100);
-    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'family-home');
+    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'apartments');
     const familyImage = await activeSlide.locator('img').evaluate(image => image.currentSrc);
     expect(familyImage).not.toBe(openingImage);
     await expect.poll(() => activeSlide.evaluate(slide => getComputedStyle(slide).opacity)).toBe('1');
     expect(await title.boundingBox()).toEqual(titlePosition);
 
     await advanceHeroClock(page, 15_000);
-    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'apartments');
+    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'family-home');
     const apartmentImage = await activeSlide.locator('img').evaluate(image => image.currentSrc);
     expect(apartmentImage).not.toBe(familyImage);
 
     await advanceHeroClock(page, 15_000);
-    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'victoria-falls');
-    await advanceHeroClock(page, 15_000);
     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'country-estate');
+    await advanceHeroClock(page, 15_000);
+    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'victoria-falls');
     await advanceHeroClock(page, 15_000);
     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'villa');
     expect(await activeSlide.locator('img').evaluate(image => image.currentSrc)).toBe(openingImage);
@@ -155,7 +155,7 @@ test.describe('Homepage hero slideshow', () => {
     await advanceHeroClock(page, 14_999);
     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'villa');
     await advanceHeroClock(page, 1);
-    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'family-home');
+    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'apartments');
   });
 
   test('visibility changes stop rotation and resume with a fresh interval', async ({ page }) => {
@@ -180,11 +180,11 @@ test.describe('Homepage hero slideshow', () => {
     await advanceHeroClock(page, 14_999);
     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'villa');
     await advanceHeroClock(page, 1);
-    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'family-home');
+    await expect(activeSlide).toHaveAttribute('data-hero-slide', 'apartments');
   });
 
   test('preserves the opening image and hides the external setting when added images fail', async ({ page }) => {
-    await page.route('**/assets/hero/**', route => /investor-30781823(?:-mobile)?\.jpg(?:\?|$)/.test(route.request().url()) ? route.continue() : route.abort());
+    await page.route('**/assets/hero/**', route => /selected-01-villa(?:-mobile)?\.jpg(?:\?|$)/.test(route.request().url()) ? route.continue() : route.abort());
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
 

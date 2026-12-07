@@ -1,12 +1,35 @@
 import { initializeAnalytics } from './integrations/analytics';
+import './site-motion';
+import { installCurrencyDisplay } from './currency-display';
+import { installShortlist } from './shortlist';
+import '../brand-continuity.css';
+
+installCurrencyDisplay();
+installShortlist();
 
 const header = document.querySelector<HTMLElement>('.hilltop-header');
 
 if (header) {
   const menuButton = header.querySelector<HTMLButtonElement>('.menu-button');
   const mobileMenu = header.querySelector<HTMLElement>('#mobile-menu');
-  const desktopBreakpoint = window.matchMedia('(min-width: 1101px)');
+  const desktopBreakpoint = window.matchMedia(document.body.dataset.ui === 'home-redesign' ? '(min-width: 901px)' : '(min-width: 1101px)');
+  const compactHeader = window.matchMedia('(max-width: 720px)');
   const dropdowns = Array.from(header.querySelectorAll<HTMLDetailsElement>('.hilltop-nav-dropdown'));
+  // Keep every public route on the shared header pattern. The menu remains in
+  // the actions group so mobile reads logo, Saved, then Menu in that order.
+  const mainNav = header.querySelector<HTMLElement>('.hilltop-main-nav');
+  if (menuButton && mainNav && mobileMenu && document.body.dataset.ui === 'competitive') {
+    header.classList.add('hp-navigation-refined');
+  }
+  const headerAccount = header.querySelector<HTMLElement>('.hilltop-nav-actions .hilltop-login');
+  const syncHeaderAccount = () => {
+    if (!headerAccount || document.body.dataset.ui !== 'competitive') return;
+    headerAccount.hidden = compactHeader.matches;
+    if (compactHeader.matches) headerAccount.style.setProperty('display', 'none', 'important');
+    else headerAccount.style.removeProperty('display');
+  };
+  syncHeaderAccount();
+  compactHeader.addEventListener('change', syncHeaderAccount);
 
   function closeDropdowns(exception?: HTMLDetailsElement): void {
     dropdowns.forEach(dropdown => {
@@ -102,29 +125,27 @@ if (header) {
     primaryLinks.forEach(link => {
       link.removeAttribute('aria-current');
       const url = new URL(link.href, location.origin);
-      if (url.origin !== location.origin || url.hash || url.pathname !== path) return;
+      if (url.origin !== location.origin || url.pathname !== path) return;
       if (path === '/properties.html') {
         const listing = params.get('listing');
-        const query = params.get('q');
-        if (listing) {
-          if (url.searchParams.get('listing') === listing) link.setAttribute('aria-current', 'page');
+        const category = params.get('category');
+        if (category) {
+          if (url.searchParams.get('category') === category) link.setAttribute('aria-current', 'page');
           return;
         }
-        if (query === 'land') {
-          if (url.searchParams.get('q') === 'land') link.setAttribute('aria-current', 'page');
+        if (listing) {
+          if (!url.searchParams.get('category') && url.searchParams.get('listing') === listing) link.setAttribute('aria-current', 'page');
           return;
         }
         if (!url.search) link.setAttribute('aria-current', 'page');
         return;
       }
+      if (url.hash) return;
       if (!url.search) link.setAttribute('aria-current', 'page');
     });
     dropdowns.forEach(dropdown => {
       dropdown.classList.toggle('is-current', Boolean(dropdown.querySelector('[aria-current="page"]')));
     });
-    if (path === '/properties.html' || path === '/property.html' || path.startsWith('/property/') || path === '/compare.html') {
-      dropdowns[0]?.classList.add('is-current');
-    }
   }
 
   updateActiveNavigation();
@@ -133,3 +154,14 @@ if (header) {
 }
 
 initializeAnalytics();
+
+document.querySelector<HTMLAnchorElement>('.skip-link[href^="#"]')?.addEventListener('click', event => {
+  const link = event.currentTarget as HTMLAnchorElement;
+  const target = document.querySelector<HTMLElement>(link.hash);
+  if (!target) return;
+  event.preventDefault();
+  history.replaceState(null, '', link.hash);
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
+});

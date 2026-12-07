@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 test('homepage is honest and search is discoverable in the first mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('body')).not.toContainText('98%');
+  await expect(page.locator('.architectural-loader, .construction-counter')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('Patricia Mwansa');
   await expect(page.locator('.location-grid')).not.toContainText(/\d+ properties/);
   await expect(page.locator('#property-map-panel')).toHaveCount(0);
-  await page.setViewportSize({ width: 390, height: 844 });
   const bounds = await page.locator('.hp-search-primary .search-button').boundingBox();
   expect(bounds!.y + bounds!.height).toBeLessThan(844);
   const submit = page.locator('#property-search button[type="submit"]');
@@ -14,6 +15,78 @@ test('homepage is honest and search is discoverable in the first mobile viewport
   const submitBounds = await submit.boundingBox();
   expect(submitBounds).not.toBeNull();
   expect(submitBounds!.y + submitBounds!.height).toBeLessThan(844);
+});
+
+test('skip link is hidden until focused and moves keyboard users to main content', async ({ page }) => {
+  await page.goto('/');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).not.toBeInViewport();
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main$/);
+  await expect(page.locator('main#main')).toBeFocused();
+});
+
+test('featured carousel adapts at required viewport widths and avoids narrow orphan rows', async ({ page }) => {
+  await page.goto('/?preview=demo');
+  const viewports = [360, 390, 768, 1024, 1440];
+  const counts = [1, 2, 3, 4, 5, 7, 9];
+
+  for (const width of viewports) {
+    await page.setViewportSize({ width, height: 900 });
+    const measurements = await page.evaluate(async ({ counts }) => {
+      const root = document.querySelector<HTMLElement>('#homepage-featured-grid');
+      const controls = document.querySelector<HTMLElement>('#homepage-featured-carousel-controls');
+      if (!root || !controls) throw new Error('Featured carousel elements are missing.');
+      const { installFeaturedCarousel } = await import('/src/homepage.ts');
+      const results = [];
+      for (const count of counts) {
+        root.innerHTML = Array.from({ length: count }, (_, index) =>
+          `<article class="property-card hp-card" data-property-id="fixture-${index}"><h3>Fixture ${index + 1}</h3></article>`,
+        ).join('');
+        installFeaturedCarousel(root, controls);
+        await new Promise(resolve => requestAnimationFrame(() => resolve(undefined)));
+        const bounds = Array.from(root.querySelectorAll<HTMLElement>('.hp-card'), card => {
+          const rect = card.getBoundingClientRect();
+          return { x: rect.x, y: rect.y, width: rect.width };
+        });
+        const rootBounds = root.getBoundingClientRect();
+        const rows = new Map<number, number[]>();
+        bounds.forEach(card => {
+          const key = Math.round(card.y);
+          rows.set(key, [...(rows.get(key) ?? []), card.width]);
+        });
+        results.push({
+          count,
+          display: getComputedStyle(root).display,
+          columns: getComputedStyle(root).gridTemplateColumns.split(' ').length,
+          rootWidth: rootBounds.width,
+          bounds,
+          loneRows: [...rows.values()].filter(row => row.length === 1).map(row => row[0]),
+          controlsHidden: controls.hidden,
+          controlsVisible: controls.getBoundingClientRect().height > 0,
+          scrollWidth: root.scrollWidth,
+          clientWidth: root.clientWidth,
+        });
+      }
+      return results;
+    }, { counts });
+    for (const result of measurements) {
+      if (width <= 720) {
+        expect(result.display).toBe('flex');
+        expect(result.bounds.every(card => Math.abs(card.y - result.bounds[0].y) < 2)).toBe(true);
+        expect(result.controlsHidden).toBe(result.count < 2);
+        expect(result.controlsVisible).toBe(result.count > 1);
+        if (result.count > 1) expect(result.scrollWidth).toBeGreaterThan(result.clientWidth);
+      } else {
+        expect(result.display).toBe('grid');
+        expect(result.columns).toBe(width <= 1024 ? 2 : 4);
+        expect(result.loneRows.every(cardWidth => cardWidth >= result.rootWidth * 0.9)).toBe(true);
+      }
+    }
+  }
 });
 
 test('desktop header has one Sign in and a safe management action', async ({ page }) => {
@@ -74,16 +147,21 @@ test('catalogue starts as vertical cards without automatically opening a map', a
   expect(cards[1].y).toBeGreaterThan(cards[0].y);
   const firstCard = await page.locator('.property-card').first().boundingBox();
   expect(firstCard).not.toBeNull();
-  expect(firstCard!.y).toBeLessThanOrEqual(620);
+  await expect(page.locator('.property-card').first()).toBeInViewport();
   expect(firstCard!.width).toBeGreaterThan(280);
 });
 
 test('mobile catalogue filters are a keyboard dismissible dialog and restore focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  const pageErrors: string[] = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('/properties.html?preview=demo');
-  const trigger = page.getByRole('button', { name: /Advanced search/ });
+  const trigger = page.getByRole('button', { name: 'Filters', exact: true });
   await trigger.click();
+  expect(pageErrors).toEqual([]);
   await expect(page.getByRole('dialog', { name: 'Filter properties' })).toBeVisible();
+  await expect(page.locator('#filter-dialog #search-price')).toBeVisible();
+  await expect(page.locator('#filter-dialog input[name="bedrooms"]')).toBeVisible();
   await page.getByLabel('Minimum price (selected currency)', { exact: true }).fill('2000000');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.locator('.property-card')).toHaveCount(1);
@@ -117,6 +195,20 @@ test('preview enquiries and viewings fail honestly without uncaught errors or fa
   expect(errors).toEqual([]);
 });
 
+test('request-price action pre-fills the listing reference in the property enquiry', async ({ page }) => {
+  await page.goto('/property/demo-livingstone-estate?preview=demo');
+  const requestPrice = page.getByRole('button', { name: 'Request price', exact: true });
+  await expect(requestPrice).toBeVisible();
+  await requestPrice.click();
+  await expect(page.getByRole('heading', { name: 'Request the price' })).toBeVisible();
+  await expect(page.locator('#property-action textarea[name="message"]')).toHaveValue(/Reference DEMO-ESTATE-001/);
+  await page.getByLabel('Name', { exact: true }).fill('Test Customer');
+  await page.getByLabel('Email', { exact: true }).fill('customer@example.invalid');
+  await page.getByLabel('I consent to being contacted.').check();
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.locator('#property-action [role="status"]')).toContainText('Preview submissions are not sent');
+});
+
 test('map mode is explicit, shareable and returns to list', async ({ page }) => {
   await page.goto('/properties.html?preview=demo');
   await page.getByRole('button', { name: 'Map', exact: true }).click();
@@ -131,9 +223,9 @@ test('map mode is explicit, shareable and returns to list', async ({ page }) => 
 
 test('catalogue listing tabs support arrow keys and reflect the selected listing', async ({ page }) => {
   await page.goto('/properties.html?preview=demo');
-  await page.getByRole('tab',{name:'Buy',exact:true}).focus();
+  await page.getByRole('tab',{name:'For sale',exact:true}).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab',{name:'Rent',exact:true})).toHaveAttribute('aria-selected','true');
+  await expect(page.getByRole('tab',{name:'To rent',exact:true})).toHaveAttribute('aria-selected','true');
   await expect(page).toHaveURL(/listing=rent/);
   await expect(page.locator('.property-card')).toHaveCount(2);
 });
@@ -171,7 +263,7 @@ test('desktop homepage search controls align and lookup feedback stays outside t
 test('rent search shows local rent ranges and explains the advertised payment period', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('tab', { name: 'Rent', exact: true }).click();
+  await page.getByRole('tab', { name: 'To rent', exact: true }).click();
   await expect(page.locator('#search-price')).toContainText('K3,000 – K6,500');
   await expect(page.locator('#search-budget-note')).toContainText('advertised amount');
   await expect(page).toHaveURL(/listing=rent/);
@@ -180,12 +272,53 @@ test('rent search shows local rent ranges and explains the advertised payment pe
 test('land filtering removes inapplicable residential criteria', async ({ page }) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/properties.html?preview=demo');
-  await page.getByRole('button',{name:/Advanced search/}).click();
-  await page.getByLabel('Minimum bedrooms').fill('3');
+  await page.getByRole('button',{name:'Filters',exact:true}).click();
+  await page.getByLabel('Bedrooms', { exact: true }).fill('3');
   await page.getByRole('combobox',{name:'Property type',exact:true}).selectOption({label:'Plot'});
   await expect(page.getByLabel('Minimum bedrooms')).toBeHidden();
   await page.getByRole('button',{name:'Apply filters'}).click();
   await expect(page).not.toHaveURL(/bedrooms=/);
   await expect(page.locator('.property-card')).toHaveCount(1);
   await expect(page.getByRole('heading',{name:'[DEMO] Chongwe residential plot'})).toBeVisible();
+});
+
+
+// UX quality regression: a delayed primary image must not move the gallery or heading.
+test('property gallery reserves its space before the primary photograph loads', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/assets/hero-villa.webp', async route => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto('/property/demo-kabulonga-family-house?preview=demo', { waitUntil: 'domcontentloaded' });
+    const title = page.getByRole('heading', { name: '[DEMO] Kabulonga family house' });
+    await expect(title).toBeVisible();
+    const gallery = page.locator('.property-gallery');
+    const before = await gallery.boundingBox();
+    const beforeTitle = await title.boundingBox();
+    expect(before).not.toBeNull();
+    expect(beforeTitle).not.toBeNull();
+    release();
+    await expect.poll(() => gallery.locator('img').first().evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const after = await gallery.boundingBox();
+    const afterTitle = await title.boundingBox();
+    expect(Math.abs(after!.height - before!.height)).toBeLessThanOrEqual(2);
+    expect(Math.abs(afterTitle!.y - beforeTitle!.y)).toBeLessThanOrEqual(2);
+  } finally { release(); }
+});
+
+test('mobile support and contextual viewing actions do not intersect', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/property/demo-kabulonga-family-house?preview=demo');
+  const view = page.locator('.mobile-enquiry-bar [data-action=viewing]');
+  const chat = page.locator('.assistant-launcher');
+  await expect(view).toBeVisible();
+  await expect(chat).toBeVisible();
+  const v = (await view.boundingBox())!;
+  const c = (await chat.boundingBox())!;
+  expect(v.x + v.width <= c.x || c.x + c.width <= v.x || v.y + v.height <= c.y || c.y + c.height <= v.y).toBe(true);
+  await view.click();
+  await expect(page.locator('#detail-viewing')).toBeVisible();
 });

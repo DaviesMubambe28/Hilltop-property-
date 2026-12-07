@@ -15,15 +15,6 @@ document.querySelectorAll('.filter-row button').forEach((button) => {
   button.addEventListener('click', () => activateButton(button, '.filter-row button'));
 });
 
-const toast = document.querySelector('.toast');
-let toastTimer;
-function showToast(message) {
-  clearTimeout(toastTimer);
-  toast.textContent = message;
-  toast.classList.add('visible');
-  toastTimer = setTimeout(() => toast.classList.remove('visible'), 2400);
-}
-
 const dialog = document.querySelector('#tool-dialog');
 const dialogTitle = document.querySelector('#dialog-title');
 const toolNames = { mortgage: 'Mortgage calculator', affordability: 'Affordability calculator', rental: 'Rental yield calculator', cost: 'Buying cost estimator' };
@@ -78,6 +69,24 @@ document.querySelector('#calculator-form').addEventListener('submit', (event) =>
     output.textContent = error instanceof Error ? error.message : 'Check the values and try again.';
   }
 });
+
+// Reveal substantial homepage sections as they enter the viewport. Content
+// remains fully visible without JavaScript and when reduced motion is enabled.
+const homepage = document.body.classList.contains('homepage');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (homepage && !reducedMotion && 'IntersectionObserver' in window) {
+  document.body.classList.add('js-enhanced');
+  const revealTargets = [...document.querySelectorAll('.ht-signature-discovery .container, .ht-category-mosaic .container, .ht-explore .container, .ht-utility-strip .container, .ht-guidance-layout, .ht-final-cta .container')];
+  revealTargets.forEach(target => target.setAttribute('data-home-reveal', ''));
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  revealTargets.forEach(target => revealObserver.observe(target));
+}
 
 // Preserve existing calculator deep links after
 // relocating the homepage calculator controls.

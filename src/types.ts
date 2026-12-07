@@ -1,4 +1,5 @@
 export type ListingType = 'sale' | 'rent' | 'investment';
+export type VerificationLevel = 'owner_confirmed' | 'documents_checked' | 'inspected_by_hilltop';
 
 export interface Property {
   id: string;
@@ -19,12 +20,15 @@ export interface Property {
   furnished_status: 'furnished' | 'unfurnished' | 'part-furnished' | null;
   condition: 'new' | 'excellent' | 'good' | 'renovation' | null;
   verification_status: 'unverified' | 'pending' | 'verified' | 'rejected';
+  verification_level?: VerificationLevel;
   is_available: boolean;
   latitude: number | null;
   longitude: number | null;
   address: string | null;
   is_featured: boolean;
   show_on_homepage: boolean;
+  published_at?: string | null;
+  updated_at?: string | null;
   location: { name: string; slug: string } | null;
   property_type: { name: string; slug: string } | null;
   agent: { name: string; phone: string | null; email: string | null } | null;
@@ -39,12 +43,15 @@ export interface SearchFilters {
   cityId?: string;
   neighborhoodId?: string;
   propertyTypeId?: string;
+  /** Canonical property-type slug used by shareable category destinations. */
+  propertyTypeSlug?: string;
   listingType?: ListingType;
   allListingTypes?: boolean;
   minPrice?: number;
   maxPrice?: number;
   currency?: 'ZMW'|'USD';
   invalidCurrency?: boolean;
+  missingPriceCurrency?: boolean;
   invalidPriceRange?: boolean;
   bedrooms?: number;
   bathrooms?: number;

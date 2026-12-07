@@ -1,0 +1,59 @@
+Listing tests:
+  [mobile] › account-reliability.spec.ts:51:1 › account section retries independently and preserves unsaved form input
+  [mobile] › account-reliability.spec.ts:67:1 › specialist form blocks concurrent submissions and preserves other drafts
+  [mobile] › account-reliability.spec.ts:97:1 › malformed specialist success response does not clear the form or report success
+  [mobile] › agent-invitation.spec.ts:3:1 › invalid invite never reveals password form
+  [mobile] › agent-invitation.spec.ts:9:1 › ambiguous invitation never verifies OTP or reveals password form
+  [mobile] › agent-invitation.spec.ts:22:1 › invitation rechecks agent access before password creation
+  [mobile] › authentication-journey.spec.ts:58:3 › Mocked authentication journeys › direct reset access stays locked
+  [mobile] › authentication-journey.spec.ts:70:3 › Mocked authentication journeys › sign-in preserves a same-origin return URL
+  [mobile] › authentication-journey.spec.ts:78:3 › Mocked authentication journeys › unsafe sign-in return URL falls back to account
+  [mobile] › authentication-journey.spec.ts:86:3 › Mocked authentication journeys › authenticated customer fixture renders the account profile
+  [mobile] › authentication-journey.spec.ts:141:3 › Mocked authentication journeys › opening sign-out does not terminate a session
+  [mobile] › catalogue-layout-feedback.spec.ts:3:1 › catalogue lookup feedback stays with mobile drawer fields and remains retryable
+  [mobile] › customer-journey.spec.ts:8:3 › customer journey with successful mocked persistence
+  [mobile] › customer-journey.spec.ts:8:3 › customer journey with failed mocked persistence
+  [mobile] › customer-journey.spec.ts:64:1 › missing photos, empty, loading and backend errors have honest recovery states
+  [mobile] › customer-journey.spec.ts:102:1 › location and property-type option failures are independent and preserve URL filters
+  [mobile] › customer-journey.spec.ts:152:1 › tile failures preserve catalogue browsing and explain recovery
+  [mobile] › customer-journey.spec.ts:165:3 › related properties use the selected category alias
+  [mobile] › customer-journey.spec.ts:165:3 › related properties fail independently
+  [mobile] › lead-generation.spec.ts:28:3 › Mocked lead generation › property enquiry confirms persistence and prevents rapid duplicate submit
+  [mobile] › lead-generation.spec.ts:49:3 › Mocked lead generation › malformed enquiry success response remains unconfirmed
+  [mobile] › lead-generation.spec.ts:62:3 › Mocked lead generation › failed enquiry reports a recoverable error
+  [mobile] › lead-generation.spec.ts:79:3 › Mocked lead generation › physical viewing request is stored as requested, not confirmed
+  [mobile] › lead-generation.spec.ts:97:3 › Mocked lead generation › spoofed success is not treated as persistence
+  [mobile] › phase4-workspaces.spec.ts:78:1 › captures the redesigned public, sign-out, and rotating hero experiences
+  [mobile] › phase4-workspaces.spec.ts:97:1 › captures administrator dashboard, upload, agents, and approval queue
+  [mobile] › phase4-workspaces.spec.ts:120:1 › authorized administrator opens a stable property form with independent populated lookups and multiple photo batches
+  [mobile] › phase4-workspaces.spec.ts:175:1 › cancel confirms before discarding property form changes and unauthenticated visitors cannot access it
+  [mobile] › phase4-workspaces.spec.ts:196:1 › a failed property write keeps the pending draft ID and selected photographs
+  [mobile] › phase4-workspaces.spec.ts:232:1 › captures the scoped agent workspace and property uploader
+  [mobile] › phase4-workspaces.spec.ts:242:1 › captures the scoped editor dashboard
+  [mobile] › phase4-workspaces.spec.ts:295:1 › admin viewing count uses effective time and failed list can be retried
+  [mobile] › phase4-workspaces.spec.ts:310:3 › admin appointment save blocks duplicate saves and confirms persistence
+  [mobile] › phase4-workspaces.spec.ts:310:3 › admin appointment save rejects a mismatched persisted time
+  [mobile] › phase4-workspaces.spec.ts:333:1 › admin CRM uses migration 029 RPCs and preserves drafts on an unconfirmed note
+  [mobile] › phase4-workspaces.spec.ts:402:1 › admin agent directory filters access and preserves an unconfirmed invitation draft
+  [mobile] › phase4-workspaces.spec.ts:428:1 › staff combined workspace filters agent portfolio and exposes scoped read-only follow-ups
+  [mobile] › phase4-workspaces.spec.ts:445:1 › staff combined workspace editor keeps published content read only
+  [mobile] › phase4-workspaces.spec.ts:457:1 › staff completion agent performance validates period and reports real denominator
+  [mobile] › phase4-workspaces.spec.ts:470:1 › staff completion editor creates unpublished article with SEO
+  [mobile] › phase4-workspaces.spec.ts:492:1 › launch safety agent directory remains available when branches are denied
+  [mobile] › phase4-workspaces.spec.ts:503:1 › launch safety CRM preserves the existing branch when lookup is denied
+  [mobile] › property-publishing.spec.ts:3:1 › protected property publishing remains separated
+  [mobile] › published-property.spec.ts:79:3 › published property edit: success never falls back to draft writes
+  [mobile] › published-property.spec.ts:79:3 › published property edit: upload failure never falls back to draft writes
+  [mobile] › published-property.spec.ts:79:3 › published property edit: stale version never falls back to draft writes
+  [mobile] › published-property.spec.ts:79:3 › published property edit: malformed response never falls back to draft writes
+  [mobile] › published-property.spec.ts:79:3 › published property edit: offline request never falls back to draft writes
+  [mobile] › published-property.spec.ts:79:3 › published property edit: database rejection never falls back to draft writes
+  [mobile] › role-isolation.spec.ts:3:1 › agent route does not reveal content without authorization
+  [mobile] › v1-premium-homepage.spec.ts:4:1 › premium homepage preserves search and accommodates a single listing
+  [mobile] › v1-premium-homepage.spec.ts:47:1 › premium homepage keeps featured listings separate and moves credits out of the hero
+  [mobile] › v1-public-quality.spec.ts:5:1 › v1 public quality preserves an empty inventory state
+  [mobile] › v1-public-quality.spec.ts:15:1 › v1 public quality loads images in both homepage collections
+  [mobile] › v1-public-quality.spec.ts:32:1 › v1 public quality rental budgets reach the catalogue URL
+  [mobile] › v1-public-quality.spec.ts:47:1 › v1 public quality captures responsive customer journeys
+  [mobile] › workspace-failure-states.spec.ts:3:1 › editor route shows a recoverable access state without credentials
+Total: 57 tests in 13 files

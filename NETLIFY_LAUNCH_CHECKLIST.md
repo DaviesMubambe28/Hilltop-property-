@@ -1,0 +1,29 @@
+# Netlify Launch Checklist
+
+- [ ] Migration branch reviewed and approved.
+- [ ] Existing uncommitted changes preserved.
+- [ ] Clean `npm ci` succeeds.
+- [ ] Lint, typecheck and unit tests pass.
+- [ ] Production build succeeds.
+- [ ] Netlify preview deploy succeeds.
+- [ ] Public `.html` routes return 200.
+- [ ] `/property/<slug>` rewrites correctly.
+- [ ] Unknown routes return 404.
+- [ ] Sitemap and robots responses are correct.
+- [ ] Preview and branch deploys have `X-Robots-Tag: noindex, nofollow`.
+- [ ] Supabase sign-in and session refresh pass.
+- [ ] Public property retrieval and images pass.
+- [ ] Synthetic draft/create/publish workflow passes.
+- [ ] RLS and staff authorization pass.
+- [ ] Private pages have no-store behavior.
+- [ ] Security headers verified.
+- [ ] CSP verified without weakening.
+- [ ] Mobile widths verified: 320, 375, 390, 430, 768, 1024, 1440 and 1920 px.
+- [ ] Core Web Vitals measured rather than assumed.
+- [ ] DNS backup completed.
+- [ ] MX, SPF, DKIM and DMARC preserved.
+- [ ] Netlify custom domain and HTTPS verified.
+- [ ] Apex redirects to canonical `www`.
+- [ ] Supabase redirect URLs updated.
+- [ ] Existing Cloudflare deployment remains available.
+- [ ] Explicit production launch approval recorded.

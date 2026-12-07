@@ -1,0 +1,109 @@
+HILLTOP HOMEPAGE REDESIGN — IMPLEMENTATION HANDOFF
+
+Implemented in the existing Vite / TypeScript / multi-page HTML stack.
+Homepage preview: http://127.0.0.1:4182/
+No deployment, database migration, publication or business enquiry was performed.
+
+DESIGN AND COMPONENTS
+The hierarchy is search, one available-listings grid, combined location/type
+exploration, a transparent enquiry process, services/guides, and a compact footer.
+The existing logo and navy/teal/yellow identity remain. The static desktop hero
+uses an existing licensed editorial photograph, labelled as illustrative.
+Mobile prioritises search over decorative photography. The homepage has one
+stylesheet rather than the previous cascade of homepage overrides.
+
+The 1240px content container uses 18px mobile gutters. Source Serif 4 is reused
+for large headings, with Arial/system sans for body, controls and prices.
+Primary colours: #0B2F3F, #F4CF32, #F8F7F3, #182F38, #596970, #DDE5E6.
+Cards use a stable 3:2 photo area, explicit currency, relevant recorded facts,
+independent save controls, detail links and existing enquiry actions.
+Grid: three columns on desktop, two on tablet, one on narrow phones.
+Search: Buy/Rent, typed location and typed ZMW budget. Property type is visible
+on desktop and moves into the native mobile filter dialog. Additional supported
+filters remain progressive. Dialogs dismiss with Escape and return focus.
+Motion respects the reduced-motion setting. The hero does not rotate.
+
+ROOT CAUSES AND DATA FIXES
+The live public property read returned HTTP 400 because verification_level was
+selected even though that column does not exist in the connected database.
+The unsupported optional column was removed from the public select. No schema
+was changed and no verification claim was substituted.
+
+Five published records were then rejected by an authoring-level completeness
+check because they did not have detailed area/address data and assigned-agent
+contact records. Public browsing now accepts their recorded location and the
+existing Hilltop company enquiry route. Missing photographs can use an honest
+fallback. The stricter authoring/publication validator remains unchanged.
+Identity, purpose, currency, price and descriptive content are still checked.
+The frontend never substitutes a neighbourhood or agent identity.
+
+The duplicated featured/new-listings sections and separate homepage queries
+were consolidated into the existing public search RPC and one result grid.
+The old featured carousel no longer runs on the homepage.
+Form criteria are written to the URL before results navigation so browser Back
+restores the search. Transaction changes preserve compatible values and reset
+incompatible price criteria. Incomplete rental periods are disclosed explicitly.
+Authenticated saved states are read back when cards render; saves require sign-in.
+
+INTEGRATIONS AND DEPENDENCIES
+Existing Supabase property search, location/type lookups and signed media reads
+are preserved. Existing property detail, enquiry, viewing, sign-in, comparison,
+selling, guide and contact destinations remain usable. General contact uses the
+repository's configured +260 979 972 019 / admin@hilltopproperties.co.zm details.
+Homepage alerts are omitted rather than presenting an unverified signup.
+Configured property management remains under Services; unavailable management
+controls are hidden on the homepage. Existing account alerts remain in results.
+The analytics notice remains optional and in normal homepage flow; it does not
+steal initial focus or obscure the search. Existing cookie consent is preserved.
+
+Business data still needs fuller neighbourhood/address information, assigned
+agents where applicable, and accurate rental payment periods. The frontend
+does not fill these gaps with invented details. No testimonials, team portraits,
+statistics, response-time promises or viewing-fee claims were manufactured.
+The homepage uses existing licensed assets; photo attribution is included.
+
+VALIDATION
+npm run ci: lint, TypeScript, 372 unit tests across 53 files, production build pass.
+node scripts/homepage-redesign-audit.mjs: responsive and browser journey checks.
+Raw browser results: reports/homepage-redesign/audit.json.
+Widths checked: 320, 360, 390, 768, 1024 and 1440 CSS px, without horizontal overflow.
+Automated axe checks: desktop, mobile and the open mobile filter dialog.
+No violations were detected in those checks; this is not full WCAG conformance.
+The responsive audit uses real published inventory for normal homepage previews.
+Sample previews are explicitly labelled and gated to Vite development mode.
+Loading, failure/retry, empty inventory, no results and missing-photo tests use
+controlled browser interception; they do not change the database.
+No actual enquiry, viewing, alert or authenticated saved-property write was sent.
+Authenticated save/unsave against a real account and delivery of enquiry/viewing
+messages remain unverified. Core Web Vitals and conversion targets are unmeasured.
+Full manual screen-reader, zoom and assistive-technology testing remains open.
+
+PREVIEWS
+reports/homepage-redesign/homepage-1440.png — real inventory, full desktop page.
+reports/homepage-redesign/homepage-390.png — real inventory, full mobile page.
+reports/homepage-redesign/homepage-screen-1440.png — desktop first screen.
+reports/homepage-redesign/homepage-screen-390.png — mobile first screen.
+reports/homepage-redesign/sample-desktop-1440.png — labelled development fixture.
+reports/homepage-redesign/sample-mobile-390.png — labelled development fixture.
+
+BENCHMARK AND NEXT VALIDATION
+Reference homepages were read for comparative search and information hierarchy:
+https://www.pamgolding.co.zm/
+https://www.homesplatinum.co.zm/
+https://broadleafhomes.co.zm/
+Pam Golding emphasises brand/lifestyle and property specifications. Homes
+Platinum exposes transaction/search controls and utilities. Broadleaf presents
+concrete property information. These are observations, not measured UX rankings.
+
+Run equivalent tasks on the saved old homepage, this redesign and the references:
+1. Find a Lusaka home for sale within a stated ZMW budget; identify area and size.
+2. Find a rental; state its currency and payment period before opening the detail.
+3. Find land; identify recorded area and open the enquiry flow.
+4. Find contact information and begin an enquiry from abroad.
+Use constraints supported by each site's current inventory, record stock gaps,
+counterbalance site order, and include mobile, desktop and keyboard users.
+Measure task completion, mistaken selections, time on task, first-contact success
+and self-reported clarity. Do not send real enquiries during usability testing.
+Measure mobile and desktop field LCP/INP/CLS separately at the 75th percentile
+after release. Performance, accessibility and conversion improvement are outcomes
+to measure, not conclusions established by the present implementation checks.

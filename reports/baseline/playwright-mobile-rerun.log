@@ -1,0 +1,329 @@
+
+Running 72 tests using 1 worker
+
+[1/72] [mobile] › e2e\accessibility.spec.ts:24:3 › / has no automatically detectable critical or serious accessibility violations
+[2/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /properties.html has no automatically detectable critical or serious accessibility violations
+[3/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /property/demo-kabulonga-family-house?preview=demo has no automatically detectable critical or serious accessibility violations
+  1) [mobile] › e2e\accessibility.spec.ts:24:3 › /property/demo-kabulonga-family-house?preview=demo has no automatically detectable critical or serious accessibility violations 
+
+    Error: [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "tags": [
+          "cat.semantics",
+          "wcag21a",
+          "wcag253",
+          "EN-301-549",
+          "EN-9.2.5.3",
+          "RGAAv4",
+          "RGAA-6.1.5"
+        ],
+        "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button type=\"button\" class=\"hp-detail-mobile-viewing\" data-action=\"viewing\" aria-label=\"Request a viewing for this property\">Request viewing</button>",
+            "target": [
+              ".hp-detail-mobile-viewing"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button type=\"button\" class=\"hp-detail-mobile-viewing\" data-action=\"viewing\" aria-label=\"Request a viewing for this property\">Request viewing</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".hp-detail-mobile-viewing",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      29 |     const blockingViolations = results.violations.filter(({ impact }) => impact === 'critical' || impact === 'serious');
+      30 |
+    > 31 |     expect(blockingViolations, JSON.stringify(blockingViolations, null, 2)).toEqual([]);
+         |                                                                             ^
+      32 |   });
+      33 | }
+      34 |
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\accessibility.spec.ts:31:77
+
+    Error Context: work\reconstruction\public-results\accessibility--property-de-53184-us-accessibility-violations-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\reconstruction\public-results\accessibility--property-de-53184-us-accessibility-violations-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace work\reconstruction\public-results\accessibility--property-de-53184-us-accessibility-violations-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /compare.html has no automatically detectable critical or serious accessibility violations
+[5/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /sell.html has no automatically detectable critical or serious accessibility violations
+[6/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /about.html has no automatically detectable critical or serious accessibility violations
+[7/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /contact.html has no automatically detectable critical or serious accessibility violations
+[8/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /resources.html has no automatically detectable critical or serious accessibility violations
+[9/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /sign-in.html has no automatically detectable critical or serious accessibility violations
+[10/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /sign-up.html has no automatically detectable critical or serious accessibility violations
+[11/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /forgot-password.html has no automatically detectable critical or serious accessibility violations
+[12/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /reset-password.html has no automatically detectable critical or serious accessibility violations
+[13/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /sign-out.html has no automatically detectable critical or serious accessibility violations
+[14/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo&view=map has no automatically detectable critical or serious accessibility violations
+[15/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo has no automatically detectable critical or serious accessibility violations
+[16/72] [mobile] › e2e\accessibility.spec.ts:24:3 › /compare.html?preview=demo&properties=demo-kabulonga-family-house,demo-foxdale-apartment has no automatically detectable critical or serious accessibility violations
+[17/72] [mobile] › e2e\authentication-navigation.spec.ts:14:3 › Public authentication navigation › desktop and mobile show only one customer sign-in control
+  2) [mobile] › e2e\authentication-navigation.spec.ts:14:3 › Public authentication navigation › desktop and mobile show only one customer sign-in control 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Sign in' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Sign in' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Sign in' })
+
+
+      16 |     if (testInfo.project.name === 'mobile') {
+      17 |       await page.getByRole('button', { name: 'Open menu' }).click();
+    > 18 |       await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Sign in' })).toBeVisible();
+         |                                                                                                                        ^
+      19 |     } else {
+      20 |       const visibleSignIns = page.locator('.hilltop-header [data-account-entry]:visible');
+      21 |       await expect(visibleSignIns).toHaveCount(1);
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\authentication-navigation.spec.ts:18:120
+
+    Error Context: work\reconstruction\public-results\authentication-navigation--61820-ne-customer-sign-in-control-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\reconstruction\public-results\authentication-navigation--61820-ne-customer-sign-in-control-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace work\reconstruction\public-results\authentication-navigation--61820-ne-customer-sign-in-control-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[18/72] [mobile] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /
+[19/72] [mobile] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /properties.html
+[20/72] [mobile] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /about.html
+[21/72] [mobile] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /contact.html
+[22/72] [mobile] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /sell.html
+[23/72] [mobile] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /resources.html
+[24/72] [mobile] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /compare.html
+[25/72] [mobile] › e2e\authentication-navigation.spec.ts:39:3 › Public authentication navigation › direct reset access does not unlock password update
+[26/72] [mobile] › e2e\authentication-navigation.spec.ts:45:3 › Public authentication navigation › authentication navigation is meaningful without JavaScript
+[27/72] [mobile] › e2e\authentication-navigation.spec.ts:57:3 › Public authentication navigation › desktop authentication pages load the official logo and slideshow
+[28/72] [mobile] › e2e\authentication-navigation.spec.ts:67:3 › Public authentication navigation › mobile authentication pages hide the slideshow and load no slideshow image
+[29/72] [mobile] › e2e\catalogue-chat-polish.spec.ts:3:1 › catalogue photograph and chat launcher remain usable
+  3) [mobile] › e2e\catalogue-chat-polish.spec.ts:3:1 › catalogue photograph and chat launcher remain usable 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.catalogue-hero').getByRole('heading', { level: 1 })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.catalogue-hero').getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for locator('.catalogue-hero').getByRole('heading', { level: 1 })
+
+
+      4 |   await page.goto('/properties.html');
+      5 |   const banner = page.locator('.catalogue-hero');
+    > 6 |   await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
+        |                                                           ^
+      7 |   await expect(banner.locator('p:not(.eyebrow)')).toBeVisible();
+      8 |   await expect(banner).toHaveCSS('background-image', /hero-villa(?:-mobile)?\.webp/);
+      9 |   await expect(banner.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(255, 255, 255)');
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\catalogue-chat-polish.spec.ts:6:59
+
+    Error Context: work\reconstruction\public-results\catalogue-chat-polish-cata-69e0c-chat-launcher-remain-usable-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\reconstruction\public-results\catalogue-chat-polish-cata-69e0c-chat-launcher-remain-usable-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace work\reconstruction\public-results\catalogue-chat-polish-cata-69e0c-chat-launcher-remain-usable-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[30/72] [mobile] › e2e\hero-slideshow.spec.ts:70:3 › Homepage hero slideshow › rotates automatically without animated effects in reduced motion, with footer pause
+[31/72] [mobile] › e2e\hero-slideshow.spec.ts:98:3 › Homepage hero slideshow › advances rendered images every 15 seconds and wraps to the opening image
+[32/72] [mobile] › e2e\hero-slideshow.spec.ts:141:3 › Homepage hero slideshow › pause and resume are external and resume starts a fresh 15 second interval
+[33/72] [mobile] › e2e\hero-slideshow.spec.ts:161:3 › Homepage hero slideshow › visibility changes stop rotation and resume with a fresh interval
+[34/72] [mobile] › e2e\hero-slideshow.spec.ts:186:3 › Homepage hero slideshow › preserves the opening image and hides the external setting when added images fail
+
+
+[WebServer] 11:36:55 pm [vite] (client) [console.warn] Hero photograph unavailable: apartments
+[WebServer] 11:36:55 pm [vite] (client) [console.warn] Hero photograph unavailable: family-home
+[WebServer] 11:36:55 pm [vite] (client) [console.warn] Hero photograph unavailable: country-estate
+[WebServer] 11:36:55 pm [vite] (client) [console.warn] Hero photograph unavailable: victoria-falls
+
+[35/72] [mobile] › e2e\public-site.spec.ts:4:1 › dedicated public journeys load and expose working forms
+  4) [mobile] › e2e\public-site.spec.ts:4:1 › dedicated public journeys load and expose working forms 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.catalogue-hero').getByRole('heading', { level: 1 })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.catalogue-hero').getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for locator('.catalogue-hero').getByRole('heading', { level: 1 })
+
+
+       7 |   await expect(page.getByRole('tab', { name: 'Rent' })).toHaveAttribute('aria-selected', 'true');
+       8 |   const banner = page.locator('.catalogue-hero');
+    >  9 |   await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
+         |                                                           ^
+      10 |   await expect(banner.locator('p:not(.eyebrow)')).toBeVisible();
+      11 |   await expect(banner).toHaveCSS('background-image', /hero-villa(?:-mobile)?\.webp/);
+      12 |
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\public-site.spec.ts:9:59
+
+    Error Context: work\reconstruction\public-results\public-site-dedicated-publ-a20fd-ad-and-expose-working-forms-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\reconstruction\public-results\public-site-dedicated-publ-a20fd-ad-and-expose-working-forms-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace work\reconstruction\public-results\public-site-dedicated-publ-a20fd-ad-and-expose-working-forms-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[36/72] [mobile] › e2e\public-site.spec.ts:22:1 › homepage category cards and hero preserve responsive layout
+[37/72] [mobile] › e2e\public-site.spec.ts:64:1 › capture final correction screenshots
+[38/72] [mobile] › e2e\public-site.spec.ts:87:1 › about and comparison journeys provide clear recovery paths
+[39/72] [mobile] › e2e\public-site.spec.ts:97:1 › major public pages have no horizontal overflow or broken internal destinations
+[40/72] [mobile] › e2e\public-site.spec.ts:113:1 › customer and staff portals fail safely without deployment credentials
+[41/72] [mobile] › e2e\public-site.spec.ts:123:1 › public site remains usable without deployment credentials
+[42/72] [mobile] › e2e\public-site.spec.ts:133:1 › dedicated authentication pages fail safely without credentials
+[43/72] [mobile] › e2e\public-site.spec.ts:141:1 › public support widgets are accessible and configuration-aware
+[44/72] [mobile] › e2e\public-site.spec.ts:153:1 › mobile navigation is keyboard and touch operable
+[45/72] [mobile] › e2e\public-site.spec.ts:163:1 › calculator produces a repayment estimate
+[46/72] [mobile] › e2e\public-site.spec.ts:170:1 › financial tools use distinct inputs and calculations
+[47/72] [mobile] › e2e\public-site.spec.ts:181:1 › calculator rejects a deposit greater than the property price
+[48/72] [mobile] › e2e\public-site.spec.ts:190:1 › property alerts only report success after persistence
+[49/72] [mobile] › e2e\public-site.spec.ts:204:1 › advanced search state is shareable and restored by browser navigation
+  5) [mobile] › e2e\public-site.spec.ts:204:1 › advanced search state is shareable and restored by browser navigation 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Minimum bedrooms')
+
+
+      208 |   await page.getByLabel('Keywords').fill('family home');
+      209 |   await page.getByLabel('Minimum price (ZMW)', { exact: true }).fill('2500');
+    > 210 |   await page.getByLabel('Minimum bedrooms').fill('3');
+          |                                             ^
+      211 |   await page.getByLabel('Solar').check();
+      212 |   await page.getByRole('button', { name: /Find properties/ }).click();
+      213 |   await expect(page).toHaveURL(/listing=rent/);
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\public-site.spec.ts:210:45
+
+    Error Context: work\reconstruction\public-results\public-site-advanced-searc-2fd04-tored-by-browser-navigation-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\reconstruction\public-results\public-site-advanced-searc-2fd04-tored-by-browser-navigation-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace work\reconstruction\public-results\public-site-advanced-searc-2fd04-tored-by-browser-navigation-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[50/72] [mobile] › e2e\public-site.spec.ts:232:1 › friendly property URLs load the dedicated property page
+[51/72] [mobile] › e2e\public-site.spec.ts:241:1 › development property preview provides an accessible gallery and conversion actions
+[52/72] [mobile] › e2e\public-site.spec.ts:262:1 › development catalogue supports populated filtering and comparison without claiming persistence
+[53/72] [mobile] › e2e\public-site.spec.ts:284:1 › comparison page fails safely without deployment credentials
+[54/72] [mobile] › e2e\reconstruction.spec.ts:3:1 › homepage is honest and search is discoverable in the first mobile viewport
+[55/72] [mobile] › e2e\reconstruction.spec.ts:20:1 › skip link is hidden until focused and moves keyboard users to main content
+[56/72] [mobile] › e2e\reconstruction.spec.ts:31:1 › featured carousel adapts at required viewport widths and avoids narrow orphan rows
+[57/72] [mobile] › e2e\reconstruction.spec.ts:91:1 › desktop header has one Sign in and a safe management action
+[58/72] [mobile] › e2e\reconstruction.spec.ts:100:1 › all property category photographs stay inside their media containers
+[59/72] [mobile] › e2e\reconstruction.spec.ts:125:1 › password recovery pages use the official logo and 480px card
+[60/72] [mobile] › e2e\reconstruction.spec.ts:139:1 › catalogue starts as vertical cards without automatically opening a map
+[61/72] [mobile] › e2e\reconstruction.spec.ts:153:1 › mobile catalogue filters are a keyboard dismissible dialog and restore focus
+[62/72] [mobile] › e2e\reconstruction.spec.ts:173:1 › comparison retains two readable properties in a narrow viewport
+[63/72] [mobile] › e2e\reconstruction.spec.ts:181:1 › preview enquiries and viewings fail honestly without uncaught errors or false delivery
+[64/72] [mobile] › e2e\reconstruction.spec.ts:197:1 › request-price action pre-fills the listing reference in the property enquiry
+[65/72] [mobile] › e2e\reconstruction.spec.ts:211:1 › map mode is explicit, shareable and returns to list
+[66/72] [mobile] › e2e\reconstruction.spec.ts:223:1 › catalogue listing tabs support arrow keys and reflect the selected listing
+[67/72] [mobile] › e2e\reconstruction.spec.ts:232:1 › gallery recovers when a photograph cannot be retrieved
+[68/72] [mobile] › e2e\reconstruction.spec.ts:244:1 › desktop homepage search controls align and lookup feedback stays outside the primary row
+[69/72] [mobile] › e2e\reconstruction.spec.ts:262:1 › rent search shows local rent ranges and explains the advertised payment period
+[70/72] [mobile] › e2e\reconstruction.spec.ts:271:1 › land filtering removes inapplicable residential criteria
+[71/72] [mobile] › e2e\reconstruction.spec.ts:286:1 › property gallery reserves its space before the primary photograph loads
+[72/72] [mobile] › e2e\reconstruction.spec.ts:311:1 › mobile support and contextual viewing actions do not intersect
+  5 failed
+    [mobile] › e2e\accessibility.spec.ts:24:3 › /property/demo-kabulonga-family-house?preview=demo has no automatically detectable critical or serious accessibility violations 
+    [mobile] › e2e\authentication-navigation.spec.ts:14:3 › Public authentication navigation › desktop and mobile show only one customer sign-in control 
+    [mobile] › e2e\catalogue-chat-polish.spec.ts:3:1 › catalogue photograph and chat launcher remain usable 
+    [mobile] › e2e\public-site.spec.ts:4:1 › dedicated public journeys load and expose working forms 
+    [mobile] › e2e\public-site.spec.ts:204:1 › advanced search state is shareable and restored by browser navigation 
+  67 passed (3.6m)

@@ -204,10 +204,10 @@ test('property alerts only report success after persistence', async ({ page }) =
 test('advanced search state is shareable and restored by browser navigation', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Rent' }).click();
-  await page.getByRole('button', { name: /Advanced search/ }).click();
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
   await page.getByLabel('Keywords').fill('family home');
   await page.getByLabel('Minimum price (ZMW)', { exact: true }).fill('2500');
-  await page.getByLabel('Minimum bedrooms').fill('3');
+  await page.getByLabel('Bedrooms', { exact: true }).fill('3');
   await page.getByLabel('Solar').check();
   await page.getByRole('button', { name: /Find properties/ }).click();
   await expect(page).toHaveURL(/listing=rent/);
@@ -216,7 +216,7 @@ test('advanced search state is shareable and restored by browser navigation', as
   await expect(page).toHaveURL(/minPrice=2500/);
   await expect(page).toHaveURL(/currency=ZMW/);
 
-  const advanced = page.getByRole('button', { name: /Advanced search/ });
+  const advanced = page.getByRole('button', { name: 'Filters', exact: true });
   if (await advanced.isVisible() && await page.locator('#advanced-search').isHidden()) await advanced.click();
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page).not.toHaveURL(/q=family/);
@@ -224,7 +224,7 @@ test('advanced search state is shareable and restored by browser navigation', as
   await expect(page.getByLabel('Minimum price (selected currency)', { exact: true })).toHaveValue('');
   await page.goBack();
   await expect(page.getByLabel('Keywords')).toHaveValue('family home');
-  await expect(page.getByLabel('Minimum bedrooms')).toHaveValue('3');
+  await expect(page.getByLabel('Bedrooms', { exact: true })).toHaveValue('3');
   await expect(page.getByLabel('Minimum price (selected currency)', { exact: true })).toHaveValue('2500');
   await expect(page.getByLabel('Solar')).toBeChecked();
 });

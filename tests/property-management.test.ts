@@ -137,6 +137,43 @@ describe('recover draft',()=>{
     });
     await expect(recoverDraft('p','u',{title:'Home'})).resolves.toMatchObject({id:'p',updated_at:'v2'});
   });
+  it('keeps the failure message safe and logs when an errored insert cannot be verified',async()=>{
+    const warn=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    mock.from.mockReturnValueOnce({
+      select:()=>({eq:()=>({maybeSingle:()=>Promise.resolve({data:null,error:null})})}),
+    }).mockReturnValueOnce({
+      insert:()=>({select:()=>({maybeSingle:()=>Promise.resolve({data:null,error:{code:'23505'},status:409})})}),
+    }).mockReturnValueOnce({
+      select:()=>({eq:()=>({maybeSingle:()=>Promise.resolve({data:null,error:null,status:200})})}),
+    });
+
+    await expect(recoverDraft('p','u',{title:'Home'})).rejects.toThrow(
+      'A property with conflicting unique details already exists. Check the reference and URL slug.'
+    );
+    expect(warn).toHaveBeenNthCalledWith(1,'[Hilltop data]',{
+      operation:'property draft creation',status:409,code:'23505',
+    });
+    expect(warn).toHaveBeenNthCalledWith(2,'[Hilltop data]',{
+      operation:'property draft creation verification',status:200,code:'23505',
+    });
+  });
+  it.each([
+    ['properties_reference_key','This property reference is already in use. Enter a unique property reference before saving.'],
+    ['properties_slug_key','This property URL slug is already in use. Enter a unique slug before saving.'],
+    ['other_unique_key','A property with conflicting unique details already exists. Check the reference and URL slug.'],
+  ])('explains unique insert conflict for %s',async(constraint,message)=>{
+    mock.from.mockReturnValueOnce({
+      select:()=>({eq:()=>({maybeSingle:()=>Promise.resolve({data:null,error:null})})}),
+    }).mockReturnValueOnce({
+      insert:()=>({select:()=>({maybeSingle:()=>Promise.resolve({
+        data:null,error:{code:'23505',message:`duplicate key violates ${constraint}`},status:409,
+      })})}),
+    }).mockReturnValueOnce({
+      select:()=>({eq:()=>({maybeSingle:()=>Promise.resolve({data:null,error:null,status:200})})}),
+    });
+
+    await expect(recoverDraft('p','u',{title:'Home'})).rejects.toThrow(message);
+  });
   it('rejects a draft owned by someone else',async()=>{
     mock.from.mockReturnValueOnce({
       select:()=>({eq:()=>({maybeSingle:()=>Promise.resolve({data:{id:'p',created_by:'other',updated_at:'v2',status:'draft',review_status:'draft'},error:null})})}),

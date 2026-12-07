@@ -3,7 +3,8 @@ export function updateCategoryFilters(clearHidden = false) {
   const form = document.querySelector<HTMLFormElement>('#property-search');
   const type = document.querySelector<HTMLSelectElement>('#search-type');
   if (!form || !type) return;
-  const category = type.selectedOptions[0]?.dataset.category || '';
+  const routeCategory = new URLSearchParams(location.search).get('category') || '';
+  const category = type.selectedOptions[0]?.dataset.category || routeCategory;
   const land = ['plot', 'farm', 'estate', 'land'].includes(category);
   const commercial = ['office', 'retail', 'warehouse', 'commercial'].includes(category);
   const visibility: Record<string, boolean> = {

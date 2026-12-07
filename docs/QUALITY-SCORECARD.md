@@ -27,3 +27,24 @@ Assessment date: 25 November 2026. Scores reflect observable repository and brow
 Database evidence and its boundaries are recorded in `PHASE-3-TEST-ENVIRONMENT.md`.
 Property-detail visual, accessibility and performance evidence is recorded in `PHASE-3-CUSTOMER-EXPERIENCE.md`.
 Populated discovery evidence and its fixture boundary are recorded in `FLAGSHIP-DISCOVERY-IMPLEMENTATION.md`.
+
+## Master roadmap checkpoint — 27 November 2026
+
+The latest local evidence is stronger for source and browser behavior, but the score remains not production-approved:
+
+- 184 unit tests pass across 32 files.
+- 111 public Playwright tests pass with one expected desktop skip.
+- 48 mocked integration tests pass.
+- Phase 1B admin, agent, account, media and listing source contracts remain locally implemented.
+- Real database, Storage, Edge, Auth and migration replay evidence remains BLOCKED.
+
+No category is upgraded solely from source integration. Security and genuine-content categories remain incomplete until authorized real-service evidence exists.
+
+## Milestone checkpoint — 28 November 2026
+
+Recent fixes strengthen local reliability but do not upgrade hosted security or genuine-content evidence:
+- Draft retry ambiguity and ambiguous upload recovery are source-integrated and covered by focused tests.
+- Recently viewed storage is defensive and demo/detail rendering avoids recording demo listings.
+- `toggleSaved` and agent profile mutations verify server-returned rows.
+- Owner submission and verification private Storage policies are prepared in migration 010, not applied.
+- Currency and normalized land search are prepared in migration 011, not applied or hosted-tested.

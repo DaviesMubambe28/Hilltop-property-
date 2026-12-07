@@ -46,7 +46,7 @@ describe('search parameter validation', () => {
     const cityId = crypto.randomUUID();
     const neighbourhoodId = crypto.randomUUID();
     const filters = parseSearchFilters(new URLSearchParams({
-      listing: 'rent', province: 'Lusaka', city: cityId, neighbourhood: neighbourhoodId,
+      listing: 'rent', province: 'Lusaka', city: cityId, neighbourhood: neighbourhoodId, currency: 'ZMW',
       minPrice: '2500', maxPrice: '12000', bedrooms: '3', bathrooms: '2', minLandSize: '400',
       minFloorSize: '120', furnished: 'furnished', condition: 'new', verification: 'verified',
       amenities: 'borehole,solar,not-allowed', sort: 'priceAsc',
@@ -81,8 +81,10 @@ describe('search parameter validation', () => {
   it('leaves mixed-currency browse unrestricted without price operations',()=>{
     expect(parseSearchFilters(new URLSearchParams(),'sale').currency).toBeUndefined();
   });
-  it('defaults legacy numerical bounds and price sorts to ZMW',()=>{
-    expect(parseSearchFilters(new URLSearchParams('maxPrice=500000'),'sale').currency).toBe('ZMW');
+  it('requires currency for canonical numerical bounds and keeps legacy price sorts in ZMW',()=>{
+    const range = parseSearchFilters(new URLSearchParams('maxPrice=500000'),'sale');
+    expect(range.currency).toBeUndefined();
+    expect(range.missingPriceCurrency).toBe(true);
     expect(parseSearchFilters(new URLSearchParams('sort=priceAsc'),'sale').currency).toBe('ZMW');
   });
   it('preserves an explicit USD budget and flags invalid ranges',()=>{

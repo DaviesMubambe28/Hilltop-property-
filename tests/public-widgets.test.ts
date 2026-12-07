@@ -20,5 +20,11 @@ describe('WhatsApp links', () => {
     it('builds a canonical URL state',()=>{
       expect(searchUrl('3 bedroom house in Lusaka under K3000000')).toBe('/properties.html?listing=sale&q=lusaka&bedrooms=3&maxPrice=3000000&currency=ZMW');
     });
+    it('parses the standard Roma borehole example into editable filters',()=>{
+      expect(parseAssistantSearch('3-bedroom house in Roma under K2M with borehole')).toMatchObject({
+        listing:'sale',query:'roma',bedrooms:3,maxPrice:2_000_000,currency:'ZMW',amenities:['borehole'],
+      });
+      expect(searchUrl('3-bedroom house in Roma under K2M with borehole')).toContain('amenities=borehole');
+    });
   });
 });

@@ -4,6 +4,14 @@ export interface RecentProperty {
   viewedAt:number;
 }
 
+export function readRecentlyViewed(storage?:Storage):RecentProperty[]{
+  try{
+    const value:unknown=JSON.parse((storage??window.localStorage).getItem('hilltop_recently_viewed')??'[]');
+    return Array.isArray(value)?value.filter((item):item is RecentProperty=>item!==null&&typeof item==='object'&&
+      typeof item.slug==='string'&&typeof item.title==='string'&&Number.isFinite(item.viewedAt)):[];
+  }catch{return [];}
+}
+
 export function recordRecentlyViewed(slug:string,title:string,storage?:Storage,max=8):RecentProperty[]{
   if(!slug||!title||!Number.isSafeInteger(max)||max<1)return [];
   try{

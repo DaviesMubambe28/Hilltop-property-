@@ -1,3 +1,5 @@
+import { propertyImageFallbackMarkup } from './property-presentation';
+
 /** Failed listing images must not fall back to unrelated property photography. */
 export function installPropertyImageFallbacks() {
   document.addEventListener('error', event => {
@@ -11,13 +13,16 @@ export function installPropertyImageFallbacks() {
     }
     const region = image.closest<HTMLElement>('.property-image, .property-gallery button');
     if (!region) return;
+    region.removeAttribute('aria-busy');
     region.querySelector('img')?.remove();
     region.querySelector('a')?.remove();
     region.classList.add('no-image');
     if (region instanceof HTMLButtonElement) { region.disabled = true; region.querySelector('span:not(.sr-only)')?.remove(); }
-    const message = document.createElement('p');
-    message.className = 'missing-photo';
-    message.textContent = 'Photograph unavailable';
-    region.append(message);
+    if (!region.querySelector('.missing-photo')) {
+      region.insertAdjacentHTML('beforeend', propertyImageFallbackMarkup(
+        region.dataset.propertyTypeName,
+        region.dataset.propertyTypeSlug,
+      ));
+    }
   }, true);
 }

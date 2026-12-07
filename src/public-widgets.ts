@@ -1,4 +1,3 @@
-import { config } from './config';
 import { supabase } from './supabase';
 import { currentProfile } from './services/auth';
 import { buildAccountSignInUrl } from './auth-navigation';
@@ -14,6 +13,7 @@ export interface AssistantSearchFilters {
   bedrooms?: number;
   maxPrice?: number;
   currency?: 'ZMW' | 'USD';
+  amenities?: string[];
 }
 
 export function parseAssistantSearch(message: string): AssistantSearchFilters {
@@ -21,9 +21,9 @@ export function parseAssistantSearch(message: string): AssistantSearchFilters {
   const listing: AssistantSearchFilters['listing'] = text.includes('rent') || text.includes('rental')
     ? 'rent'
     : text.includes('invest') ? 'investment' : 'sale';
-  const knownLocations=['lusaka','livingstone','chongwe','ndola','kitwe','kabwe','kasama','chipata','kabwe'];
+  const knownLocations=['lusaka','livingstone','chongwe','ndola','kitwe','kabwe','kasama','chipata','roma','kabulonga','woodlands','chamba valley','salama park','meanwood'];
   const query=knownLocations.find(place=>text.includes(place));
-  const bedroomsMatch=text.match(/(\d{1,2})\s*(?:bed|bedroom)/);
+  const bedroomsMatch=text.match(/(\d{1,2})[\s-]*(?:bed|bedroom)/);
   const bedrooms=bedroomsMatch?Number(bedroomsMatch[1]):undefined;
   const usd=/\b(?:usd|\$)\b/i.test(text);
   const priceMatch=text.match(/(?:under|below|max(?:imum)?|budget(?: of)?|k|zmw|usd|\$)\s*([0-9][0-9,.]*(?:[kKmM])?)/i);
@@ -34,8 +34,10 @@ export function parseAssistantSearch(message: string): AssistantSearchFilters {
     const base=Number(raw.replace(/[km]$/,''));
     if(Number.isFinite(base)&&base>=0)maxPrice=base*multiplier;
   }
-  if(/not in lusaka|without lusaka|exclude lusaka/.test(text)) return {listing,currency:usd?'USD':'ZMW'};
-  return {listing,query,bedrooms,maxPrice,currency:usd?'USD':'ZMW'};
+  const amenities = ['borehole','solar','gated-community','title-deeds','serviced-plot','water-tank','road-frontage','electricity']
+    .filter(feature => text.includes(feature === 'gated-community' ? 'gated' : feature));
+  if(/not in lusaka|without lusaka|exclude lusaka/.test(text)) return {listing,currency:usd?'USD':'ZMW',amenities};
+  return {listing,query,bedrooms,maxPrice,currency:usd?'USD':'ZMW',amenities};
 }
 
 export function searchUrl(message: string): string {
@@ -45,7 +47,25 @@ export function searchUrl(message: string): string {
   if(filters.query)params.set('q',filters.query);
   if(filters.bedrooms!==undefined)params.set('bedrooms',String(filters.bedrooms));
   if(filters.maxPrice!==undefined){params.set('maxPrice',String(filters.maxPrice));params.set('currency',filters.currency??'ZMW');}
+  if(filters.amenities?.length)params.set('amenities',filters.amenities.join(','));
   return `/properties.html?${params}`;
+}
+
+export function installSafetyNotice(): void {
+  const strip = document.querySelector<HTMLElement>('#property-safety');
+  if (!strip) return;
+  try {
+    if (localStorage.getItem('hilltop-safety-dismissed') === 'true') {
+      strip.hidden = true;
+      return;
+    }
+  } catch {
+    // Storage may be unavailable; keep the notice visible.
+  }
+  strip.querySelector('[data-dismiss-safety]')?.addEventListener('click', () => {
+    strip.hidden = true;
+    try { localStorage.setItem('hilltop-safety-dismissed', 'true'); } catch { /* Notice remains dismissed for this page. */ }
+  });
 }
 
 export function installPublicWidgets(): void {
@@ -92,7 +112,8 @@ export function installPublicWidgets(): void {
   });
 
   support.append(assistant, launcher);
-  if (config?.VITE_WHATSAPP_NUMBER) {
+  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER;
+  if (typeof whatsappNumber === 'string' && /^\d{8,15}$/.test(whatsappNumber)) {
     const propertyTitle = document.querySelector('h1')?.textContent?.trim();
     const propertyReference = document.querySelector<HTMLElement>('[data-property-reference]')?.dataset.propertyReference;
     const message = location.pathname.startsWith('/property') && propertyTitle
@@ -100,7 +121,7 @@ export function installPublicWidgets(): void {
       : 'Hello Hilltop Properties Zambia. I would like assistance finding a property.';
     const whatsapp = document.createElement('a');
     whatsapp.className = 'whatsapp-float';
-    whatsapp.href = whatsappUrl(config.VITE_WHATSAPP_NUMBER, message);
+    whatsapp.href = whatsappUrl(whatsappNumber, message);
     whatsapp.target = '_blank';
     whatsapp.rel = 'noopener';
     whatsapp.setAttribute('aria-label', 'Chat with Hilltop on WhatsApp');
@@ -108,7 +129,9 @@ export function installPublicWidgets(): void {
     whatsapp.innerHTML = '<svg aria-hidden="true" viewBox="0 0 32 32" width="27" height="27" fill="currentColor"><path d="M16 3a12 12 0 0 0-10.3 18.2L4 28l7-1.6A12 12 0 1 0 16 3Zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.1 1 1.1-4-.3-.4A9.7 9.7 0 1 1 16 24.8Zm5.3-7.2c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-1.9-.9-3.2-1.7-4.5-3.9-.3-.6.3-.6.9-1.4.1-.2.1-.4 0-.6l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.4-.2-.7-.3Z"/></svg>';
     support.append(whatsapp);
   }
-  document.body.append(support);
+  const footer = document.querySelector<HTMLElement>('.hilltop-footer');
+  if (document.body.classList.contains('catalogue-page') && footer) footer.before(support);
+  else document.body.append(support);
 }
 
 async function updateAccountLinks() {
@@ -134,4 +157,8 @@ async function updateAccountLinks() {
   });
 }
 
-if (typeof document !== 'undefined'){installPublicWidgets();void updateAccountLinks();}
+if (typeof document !== 'undefined'){
+  installSafetyNotice();
+  installPublicWidgets();
+  void updateAccountLinks();
+}

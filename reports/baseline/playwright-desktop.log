@@ -1,0 +1,1647 @@
+
+Running 69 tests using 1 worker
+
+  x   1 [desktop] › e2e\accessibility.spec.ts:24:3 › / has no automatically detectable critical or serious accessibility violations (8.8s)
+  x   2 [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html has no automatically detectable critical or serious accessibility violations (4.4s)
+  ok  3 [desktop] › e2e\accessibility.spec.ts:24:3 › /property/demo-kabulonga-family-house?preview=demo has no automatically detectable critical or serious accessibility violations (3.9s)
+  ok  4 [desktop] › e2e\accessibility.spec.ts:24:3 › /compare.html has no automatically detectable critical or serious accessibility violations (2.9s)
+  ok  5 [desktop] › e2e\accessibility.spec.ts:24:3 › /sell.html has no automatically detectable critical or serious accessibility violations (3.0s)
+  ok  6 [desktop] › e2e\accessibility.spec.ts:24:3 › /about.html has no automatically detectable critical or serious accessibility violations (2.9s)
+  ok  7 [desktop] › e2e\accessibility.spec.ts:24:3 › /contact.html has no automatically detectable critical or serious accessibility violations (3.0s)
+  ok  8 [desktop] › e2e\accessibility.spec.ts:24:3 › /resources.html has no automatically detectable critical or serious accessibility violations (2.9s)
+  ok  9 [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-in.html has no automatically detectable critical or serious accessibility violations (2.3s)
+  ok 10 [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-up.html has no automatically detectable critical or serious accessibility violations (2.3s)
+  ok 11 [desktop] › e2e\accessibility.spec.ts:24:3 › /forgot-password.html has no automatically detectable critical or serious accessibility violations (2.2s)
+  ok 12 [desktop] › e2e\accessibility.spec.ts:24:3 › /reset-password.html has no automatically detectable critical or serious accessibility violations (2.6s)
+  ok 13 [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-out.html has no automatically detectable critical or serious accessibility violations (2.2s)
+  x  14 [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo&view=map has no automatically detectable critical or serious accessibility violations (4.3s)
+  x  15 [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo has no automatically detectable critical or serious accessibility violations (4.3s)
+  ok 16 [desktop] › e2e\accessibility.spec.ts:24:3 › /compare.html?preview=demo&properties=demo-kabulonga-family-house,demo-foxdale-apartment has no automatically detectable critical or serious accessibility violations (3.2s)
+  ok 17 [desktop] › e2e\authentication-navigation.spec.ts:14:3 › Public authentication navigation › desktop and mobile show only one customer sign-in control (1.5s)
+  ok 18 [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on / (1.6s)
+  ok 19 [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /properties.html (1.2s)
+  ok 20 [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /about.html (1.2s)
+  ok 21 [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /contact.html (1.2s)
+  ok 22 [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /sell.html (1.2s)
+  ok 23 [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /resources.html (1.1s)
+  ok 24 [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /compare.html (1.1s)
+  ok 25 [desktop] › e2e\authentication-navigation.spec.ts:39:3 › Public authentication navigation › direct reset access does not unlock password update (988ms)
+  ok 26 [desktop] › e2e\authentication-navigation.spec.ts:45:3 › Public authentication navigation › authentication navigation is meaningful without JavaScript (700ms)
+  ok 27 [desktop] › e2e\authentication-navigation.spec.ts:57:3 › Public authentication navigation › desktop authentication pages load the official logo and slideshow (2.0s)
+  ok 28 [desktop] › e2e\authentication-navigation.spec.ts:67:3 › Public authentication navigation › mobile authentication pages hide the slideshow and load no slideshow image (980ms)
+  ok 29 [desktop] › e2e\catalogue-chat-polish.spec.ts:3:1 › catalogue photograph and chat launcher remain usable (1.6s)
+  x  30 [desktop] › e2e\hero-slideshow.spec.ts:70:3 › Homepage hero slideshow › rotates automatically without animated effects in reduced motion, with footer pause (7.2s)
+  x  31 [desktop] › e2e\hero-slideshow.spec.ts:98:3 › Homepage hero slideshow › advances rendered images every 15 seconds and wraps to the opening image (7.6s)
+  x  32 [desktop] › e2e\hero-slideshow.spec.ts:141:3 › Homepage hero slideshow › pause and resume are external and resume starts a fresh 15 second interval (33.8s)
+  x  33 [desktop] › e2e\hero-slideshow.spec.ts:161:3 › Homepage hero slideshow › visibility changes stop rotation and resume with a fresh interval (7.6s)
+[WebServer] 12:31:39 am [vite] (client) [console.warn] Hero photograph unavailable: apartments
+[WebServer] 12:31:39 am [vite] (client) [console.warn] Hero photograph unavailable: family-home
+[WebServer] 12:31:39 am [vite] (client) [console.warn] Hero photograph unavailable: country-estate
+[WebServer] 12:31:39 am [vite] (client) [console.warn] Hero photograph unavailable: victoria-falls
+  x  34 [desktop] › e2e\hero-slideshow.spec.ts:186:3 › Homepage hero slideshow › preserves the opening image and hides the external setting when added images fail (6.7s)
+  ok 35 [desktop] › e2e\public-site.spec.ts:4:1 › dedicated public journeys load and expose working forms (2.9s)
+  ok 36 [desktop] › e2e\public-site.spec.ts:22:1 › homepage category cards and hero preserve responsive layout (3.5s)
+  ok 37 [desktop] › e2e\public-site.spec.ts:64:1 › capture final correction screenshots (5.4s)
+  ok 38 [desktop] › e2e\public-site.spec.ts:87:1 › about and comparison journeys provide clear recovery paths (2.0s)
+  ok 39 [desktop] › e2e\public-site.spec.ts:97:1 › major public pages have no horizontal overflow or broken internal destinations (6.0s)
+  ok 40 [desktop] › e2e\public-site.spec.ts:113:1 › customer and staff portals fail safely without deployment credentials (1.6s)
+  ok 41 [desktop] › e2e\public-site.spec.ts:123:1 › public site remains usable without deployment credentials (1.7s)
+  ok 42 [desktop] › e2e\public-site.spec.ts:133:1 › dedicated authentication pages fail safely without credentials (3.0s)
+  x  43 [desktop] › e2e\public-site.spec.ts:141:1 › public support widgets are accessible and configuration-aware (33.3s)
+  -  44 [desktop] › e2e\public-site.spec.ts:153:1 › mobile navigation is keyboard and touch operable
+  x  45 [desktop] › e2e\public-site.spec.ts:163:1 › calculator produces a repayment estimate (33.0s)
+  x  46 [desktop] › e2e\public-site.spec.ts:170:1 › financial tools use distinct inputs and calculations (33.0s)
+  x  47 [desktop] › e2e\public-site.spec.ts:181:1 › calculator rejects a deposit greater than the property price (33.5s)
+  x  48 [desktop] › e2e\public-site.spec.ts:190:1 › property alerts only report success after persistence (33.3s)
+  x  49 [desktop] › e2e\public-site.spec.ts:204:1 › advanced search state is shareable and restored by browser navigation (33.4s)
+  ok 50 [desktop] › e2e\public-site.spec.ts:232:1 › friendly property URLs load the dedicated property page (1.2s)
+  ok 51 [desktop] › e2e\public-site.spec.ts:241:1 › development property preview provides an accessible gallery and conversion actions (1.5s)
+  ok 52 [desktop] › e2e\public-site.spec.ts:262:1 › development catalogue supports populated filtering and comparison without claiming persistence (2.4s)
+  ok 53 [desktop] › e2e\public-site.spec.ts:284:1 › comparison page fails safely without deployment credentials (1.0s)
+  x  54 [desktop] › e2e\reconstruction.spec.ts:3:1 › homepage is honest and search is discoverable in the first mobile viewport (2.1s)
+  ok 55 [desktop] › e2e\reconstruction.spec.ts:19:1 › desktop header has one Sign in and a safe management action (1.5s)
+  ok 56 [desktop] › e2e\reconstruction.spec.ts:28:1 › all property category photographs stay inside their media containers (2.3s)
+  ok 57 [desktop] › e2e\reconstruction.spec.ts:53:1 › password recovery pages use the official logo and 480px card (1.4s)
+  x  58 [desktop] › e2e\reconstruction.spec.ts:67:1 › catalogue starts as vertical cards without automatically opening a map (1.4s)
+  ok 59 [desktop] › e2e\reconstruction.spec.ts:81:1 › mobile catalogue filters are a keyboard dismissible dialog and restore focus (1.7s)
+  ok 60 [desktop] › e2e\reconstruction.spec.ts:96:1 › comparison retains two readable properties in a narrow viewport (1.1s)
+  ok 61 [desktop] › e2e\reconstruction.spec.ts:104:1 › preview enquiries and viewings fail honestly without uncaught errors or false delivery (1.6s)
+  ok 62 [desktop] › e2e\reconstruction.spec.ts:120:1 › map mode is explicit, shareable and returns to list (1.5s)
+  ok 63 [desktop] › e2e\reconstruction.spec.ts:132:1 › catalogue listing tabs support arrow keys and reflect the selected listing (1.3s)
+  ok 64 [desktop] › e2e\reconstruction.spec.ts:141:1 › gallery recovers when a photograph cannot be retrieved (1.7s)
+  ok 65 [desktop] › e2e\reconstruction.spec.ts:153:1 › desktop homepage search controls align and lookup feedback stays outside the primary row (1.5s)
+  x  66 [desktop] › e2e\reconstruction.spec.ts:171:1 › rent search shows local rent ranges and explains the advertised payment period (32.9s)
+  x  67 [desktop] › e2e\reconstruction.spec.ts:180:1 › land filtering removes inapplicable residential criteria (30.3s)
+  ok 68 [desktop] › e2e\reconstruction.spec.ts:195:1 › property gallery reserves its space before the primary photograph loads (1.5s)
+  ok 69 [desktop] › e2e\reconstruction.spec.ts:220:1 › mobile support and contextual viewing actions do not intersect (1.4s)
+
+
+  1) [desktop] › e2e\accessibility.spec.ts:24:3 › / has no automatically detectable critical or serious accessibility violations 
+
+    Error: [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "tags": [
+          "cat.semantics",
+          "wcag21a",
+          "wcag253",
+          "EN-301-549",
+          "EN-9.2.5.3",
+          "RGAAv4",
+          "RGAA-6.1.5"
+        ],
+        "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+            "target": [
+              ".active"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+            "target": [
+              "button[aria-label=\"Rent\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+            "target": [
+              "button[aria-label=\"Invest\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 80
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".active",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Rent\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Invest\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      29 |     const blockingViolations = results.violations.filter(({ impact }) => impact === 'critical' || impact === 'serious');
+      30 |
+    > 31 |     expect(blockingViolations, JSON.stringify(blockingViolations, null, 2)).toEqual([]);
+         |                                                                             ^
+      32 |   });
+      33 | }
+      34 |
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\accessibility.spec.ts:31:77
+
+    Error Context: work\baseline\playwright-results\accessibility--has-no-auto-c92dc-us-accessibility-violations-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\accessibility--has-no-auto-c92dc-us-accessibility-violations-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\accessibility--has-no-auto-c92dc-us-accessibility-violations-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html has no automatically detectable critical or serious accessibility violations 
+
+    Error: [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "tags": [
+          "cat.semantics",
+          "wcag21a",
+          "wcag253",
+          "EN-301-549",
+          "EN-9.2.5.3",
+          "RGAAv4",
+          "RGAA-6.1.5"
+        ],
+        "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+            "target": [
+              ".active"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+            "target": [
+              "button[aria-label=\"Rent\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+            "target": [
+              "button[aria-label=\"Invest\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 80
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".active",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Rent\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Invest\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      29 |     const blockingViolations = results.violations.filter(({ impact }) => impact === 'critical' || impact === 'serious');
+      30 |
+    > 31 |     expect(blockingViolations, JSON.stringify(blockingViolations, null, 2)).toEqual([]);
+         |                                                                             ^
+      32 |   });
+      33 | }
+      34 |
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\accessibility.spec.ts:31:77
+
+    Error Context: work\baseline\playwright-results\accessibility--properties--9b3a4-us-accessibility-violations-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\accessibility--properties--9b3a4-us-accessibility-violations-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\accessibility--properties--9b3a4-us-accessibility-violations-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo&view=map has no automatically detectable critical or serious accessibility violations 
+
+    Error: [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "tags": [
+          "cat.semantics",
+          "wcag21a",
+          "wcag253",
+          "EN-301-549",
+          "EN-9.2.5.3",
+          "RGAAv4",
+          "RGAA-6.1.5"
+        ],
+        "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+            "target": [
+              ".active"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+            "target": [
+              "button[aria-label=\"Rent\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+            "target": [
+              "button[aria-label=\"Invest\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 80
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".active",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Rent\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Invest\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      29 |     const blockingViolations = results.violations.filter(({ impact }) => impact === 'critical' || impact === 'serious');
+      30 |
+    > 31 |     expect(blockingViolations, JSON.stringify(blockingViolations, null, 2)).toEqual([]);
+         |                                                                             ^
+      32 |   });
+      33 | }
+      34 |
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\accessibility.spec.ts:31:77
+
+    Error Context: work\baseline\playwright-results\accessibility--properties--2fd76-us-accessibility-violations-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\accessibility--properties--2fd76-us-accessibility-violations-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\accessibility--properties--2fd76-us-accessibility-violations-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo has no automatically detectable critical or serious accessibility violations 
+
+    Error: [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "tags": [
+          "cat.semantics",
+          "wcag21a",
+          "wcag253",
+          "EN-301-549",
+          "EN-9.2.5.3",
+          "RGAAv4",
+          "RGAA-6.1.5"
+        ],
+        "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+            "target": [
+              ".active"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+            "target": [
+              "button[aria-label=\"Rent\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          },
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Text inside the element is not included in the accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+            "target": [
+              "button[aria-label=\"Invest\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 80
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button class=\"active\" role=\"tab\" aria-label=\"Buy\" aria-selected=\"true\" data-listing=\"sale\">For sale</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".active",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Rent\" aria-selected=\"false\" data-listing=\"rent\">To rent</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Rent\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button role=\"tab\" aria-label=\"Invest\" aria-selected=\"false\" data-listing=\"investment\">Investment</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Invest\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      29 |     const blockingViolations = results.violations.filter(({ impact }) => impact === 'critical' || impact === 'serious');
+      30 |
+    > 31 |     expect(blockingViolations, JSON.stringify(blockingViolations, null, 2)).toEqual([]);
+         |                                                                             ^
+      32 |   });
+      33 | }
+      34 |
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\accessibility.spec.ts:31:77
+
+    Error Context: work\baseline\playwright-results\accessibility--properties--69297-us-accessibility-violations-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\accessibility--properties--69297-us-accessibility-violations-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\accessibility--properties--69297-us-accessibility-violations-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [desktop] › e2e\hero-slideshow.spec.ts:70:3 › Homepage hero slideshow › rotates automatically without animated effects in reduced motion, with footer pause 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#homepage-hero').locator('.hero-slide.is-active')
+    Expected: "family-home"
+    Received: "apartments"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#homepage-hero').locator('.hero-slide.is-active') with timeout 5000ms
+      - waiting for locator('#homepage-hero').locator('.hero-slide.is-active')
+        14 × locator resolved to <picture data-hero-slide="apartments" class="hero-media hero-slide is-active">…</picture>
+           - unexpected value "apartments"
+
+
+      86 |     await expect(active.locator('img')).toHaveCSS('animation-name', 'none');
+      87 |     await advanceHeroClock(page, 15_000);
+    > 88 |     await expect(active).toHaveAttribute('data-hero-slide', 'family-home');
+         |                          ^
+      89 |     await motionToggle.click();
+      90 |     await expect(hero).toHaveAttribute('data-playback', 'paused');
+      91 |     await advanceHeroClock(page, 20_000);
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\hero-slideshow.spec.ts:88:26
+
+    Error Context: work\baseline\playwright-results\hero-slideshow-Homepage-he-46028-ed-motion-with-footer-pause-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\hero-slideshow-Homepage-he-46028-ed-motion-with-footer-pause-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\hero-slideshow-Homepage-he-46028-ed-motion-with-footer-pause-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [desktop] › e2e\hero-slideshow.spec.ts:98:3 › Homepage hero slideshow › advances rendered images every 15 seconds and wraps to the opening image 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#homepage-hero').locator('.hero-slide.is-active')
+    Expected: "family-home"
+    Received: "apartments"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#homepage-hero').locator('.hero-slide.is-active') with timeout 5000ms
+      - waiting for locator('#homepage-hero').locator('.hero-slide.is-active')
+        14 × locator resolved to <picture data-hero-slide="apartments" class="hero-media hero-slide is-active">…</picture>
+           - unexpected value "apartments"
+
+
+      119 |     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'villa');
+      120 |     await advanceHeroClock(page, 100);
+    > 121 |     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'family-home');
+          |                               ^
+      122 |     const familyImage = await activeSlide.locator('img').evaluate(image => image.currentSrc);
+      123 |     expect(familyImage).not.toBe(openingImage);
+      124 |     await expect.poll(() => activeSlide.evaluate(slide => getComputedStyle(slide).opacity)).toBe('1');
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\hero-slideshow.spec.ts:121:31
+
+    Error Context: work\baseline\playwright-results\hero-slideshow-Homepage-he-cbc14--wraps-to-the-opening-image-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\hero-slideshow-Homepage-he-cbc14--wraps-to-the-opening-image-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\hero-slideshow-Homepage-he-cbc14--wraps-to-the-opening-image-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [desktop] › e2e\hero-slideshow.spec.ts:141:3 › Homepage hero slideshow › pause and resume are external and resume starts a fresh 15 second interval 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#homepage-hero .hero-slide.is-active')
+    Expected: "family-home"
+    Received: "apartments"
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#homepage-hero .hero-slide.is-active') with timeout 5000ms
+      - waiting for locator('#homepage-hero .hero-slide.is-active')
+        6 × locator resolved to <picture data-hero-slide="apartments" class="hero-media hero-slide is-active">…</picture>
+          - unexpected value "apartments"
+      - Test timeout of 30000ms exceeded.
+
+
+      156 |     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'villa');
+      157 |     await advanceHeroClock(page, 1);
+    > 158 |     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'family-home');
+          |                               ^
+      159 |   });
+      160 |
+      161 |   test('visibility changes stop rotation and resume with a fresh interval', async ({ page }) => {
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\hero-slideshow.spec.ts:158:31
+
+    Error Context: work\baseline\playwright-results\hero-slideshow-Homepage-he-ac1b2--a-fresh-15-second-interval-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\hero-slideshow-Homepage-he-ac1b2--a-fresh-15-second-interval-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\hero-slideshow-Homepage-he-ac1b2--a-fresh-15-second-interval-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [desktop] › e2e\hero-slideshow.spec.ts:161:3 › Homepage hero slideshow › visibility changes stop rotation and resume with a fresh interval 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#homepage-hero .hero-slide.is-active')
+    Expected: "family-home"
+    Received: "apartments"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#homepage-hero .hero-slide.is-active') with timeout 5000ms
+      - waiting for locator('#homepage-hero .hero-slide.is-active')
+        14 × locator resolved to <picture data-hero-slide="apartments" class="hero-media hero-slide is-active">…</picture>
+           - unexpected value "apartments"
+
+
+      181 |     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'villa');
+      182 |     await advanceHeroClock(page, 1);
+    > 183 |     await expect(activeSlide).toHaveAttribute('data-hero-slide', 'family-home');
+          |                               ^
+      184 |   });
+      185 |
+      186 |   test('preserves the opening image and hides the external setting when added images fail', async ({ page }) => {
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\hero-slideshow.spec.ts:183:31
+
+    Error Context: work\baseline\playwright-results\hero-slideshow-Homepage-he-67e92-esume-with-a-fresh-interval-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\hero-slideshow-Homepage-he-67e92-esume-with-a-fresh-interval-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\hero-slideshow-Homepage-he-67e92-esume-with-a-fresh-interval-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [desktop] › e2e\hero-slideshow.spec.ts:186:3 › Homepage hero slideshow › preserves the opening image and hides the external setting when added images fail 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      196 |     await expect.poll(() => hero.locator('.hero-slide img').evaluateAll(images =>
+      197 |       images.filter(image => image.complete && image.naturalWidth > 0).length,
+    > 198 |     )).toBe(1);
+          |        ^
+      199 |     await expect(hero.locator('button, #hero-slideshow-controls, .hero-control')).toHaveCount(0);
+      200 |     await expect(page.locator('#hero-motion-control')).toBeHidden();
+      201 |     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\hero-slideshow.spec.ts:198:8
+
+    Error Context: work\baseline\playwright-results\hero-slideshow-Homepage-he-049f5-ting-when-added-images-fail-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\hero-slideshow-Homepage-he-049f5-ting-when-added-images-fail-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\hero-slideshow-Homepage-he-049f5-ting-when-added-images-fail-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [desktop] › e2e\public-site.spec.ts:141:1 › public support widgets are accessible and configuration-aware 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: work\baseline\playwright-results\public-site-public-support-6f3e4-ble-and-configuration-aware-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\public-site-public-support-6f3e4-ble-and-configuration-aware-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\public-site-public-support-6f3e4-ble-and-configuration-aware-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [desktop] › e2e\public-site.spec.ts:163:1 › calculator produces a repayment estimate ─────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: work\baseline\playwright-results\public-site-calculator-produces-a-repayment-estimate-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\public-site-calculator-produces-a-repayment-estimate-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\public-site-calculator-produces-a-repayment-estimate-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [desktop] › e2e\public-site.spec.ts:170:1 › financial tools use distinct inputs and calculations 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: work\baseline\playwright-results\public-site-financial-tool-4fec1-nct-inputs-and-calculations-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\public-site-financial-tool-4fec1-nct-inputs-and-calculations-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\public-site-financial-tool-4fec1-nct-inputs-and-calculations-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [desktop] › e2e\public-site.spec.ts:181:1 › calculator rejects a deposit greater than the property price 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: work\baseline\playwright-results\public-site-calculator-rej-c19a0-ter-than-the-property-price-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\public-site-calculator-rej-c19a0-ter-than-the-property-price-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\public-site-calculator-rej-c19a0-ter-than-the-property-price-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [desktop] › e2e\public-site.spec.ts:190:1 › property alerts only report success after persistence 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Save search & enable alerts' })
+        - locator resolved to <button type="button" data-save-search="" class="button button-yellow">Save search & enable alerts</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        53 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running is-complete" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="container hilltop-topbar-inner">…</div> from <header class="site-header hilltop-header hp-navigation-refined">…</header> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+
+
+      192 |   const saveSearch=page.getByRole('button',{name:'Save search & enable alerts'});
+      193 |   await expect(saveSearch).toBeVisible();
+    > 194 |   await saveSearch.click();
+          |                    ^
+      195 |   const alertDialog=page.locator('#search-alert-dialog');
+      196 |   await expect(alertDialog).toBeVisible();
+      197 |   await page.locator('#search-alert-name').fill('Lusaka homes');
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\public-site.spec.ts:194:20
+
+    Error Context: work\baseline\playwright-results\public-site-property-alert-8b722-t-success-after-persistence-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\public-site-property-alert-8b722-t-success-after-persistence-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\public-site-property-alert-8b722-t-success-after-persistence-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [desktop] › e2e\public-site.spec.ts:204:1 › advanced search state is shareable and restored by browser navigation 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Users\DAVIES MUBAMBE\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\DAVIES~1\AppData\Local\Temp\playwright_chromiumdev_profile-5ACzYN --remote-debugging-pipe --no-startup-window
+    <launched> pid=10960
+    [pid=10960][err] [1206/003525.420:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=10960][err] [1206/003525.456:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=10960] <gracefully close start>
+    Call log:
+      - waiting for getByRole('tab', { name: 'Rent' })
+        - locator resolved to <button role="tab" aria-label="Rent" data-listing="rent" aria-selected="false">To rent</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        53 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running is-complete" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span>admin@hilltopproperties.co.zm</span> from <header class="site-header hilltop-header hp-navigation-refined">…</header> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      204 | test('advanced search state is shareable and restored by browser navigation', async ({ page }) => {
+      205 |   await page.goto('/');
+    > 206 |   await page.getByRole('tab', { name: 'Rent' }).click();
+          |                                                 ^
+      207 |   await page.getByRole('button', { name: /Advanced search/ }).click();
+      208 |   await page.getByLabel('Keywords').fill('family home');
+      209 |   await page.getByLabel('Minimum price (ZMW)', { exact: true }).fill('2500');
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\public-site.spec.ts:206:49
+
+    Error Context: work\baseline\playwright-results\public-site-advanced-searc-2fd04-tored-by-browser-navigation-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\public-site-advanced-searc-2fd04-tored-by-browser-navigation-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\public-site-advanced-searc-2fd04-tored-by-browser-navigation-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [desktop] › e2e\reconstruction.spec.ts:3:1 › homepage is honest and search is discoverable in the first mobile viewport 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 844
+    Received:   944.65625
+
+       9 |   await page.setViewportSize({ width: 390, height: 844 });
+      10 |   const bounds = await page.locator('.hp-search-primary .search-button').boundingBox();
+    > 11 |   expect(bounds!.y + bounds!.height).toBeLessThan(844);
+         |                                      ^
+      12 |   const submit = page.locator('#property-search button[type="submit"]');
+      13 |   await expect(submit).toBeVisible();
+      14 |   const submitBounds = await submit.boundingBox();
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\reconstruction.spec.ts:11:38
+
+    Error Context: work\baseline\playwright-results\reconstruction-homepage-is-694ee-n-the-first-mobile-viewport-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\reconstruction-homepage-is-694ee-n-the-first-mobile-viewport-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\reconstruction-homepage-is-694ee-n-the-first-mobile-viewport-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [desktop] › e2e\reconstruction.spec.ts:67:1 › catalogue starts as vertical cards without automatically opening a map 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 620
+    Received:    1064.375
+
+      75 |   const firstCard = await page.locator('.property-card').first().boundingBox();
+      76 |   expect(firstCard).not.toBeNull();
+    > 77 |   expect(firstCard!.y).toBeLessThanOrEqual(620);
+         |                        ^
+      78 |   expect(firstCard!.width).toBeGreaterThan(280);
+      79 | });
+      80 |
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\reconstruction.spec.ts:77:24
+
+    Error Context: work\baseline\playwright-results\reconstruction-catalogue-s-05a2a-automatically-opening-a-map-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\reconstruction-catalogue-s-05a2a-automatically-opening-a-map-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\reconstruction-catalogue-s-05a2a-automatically-opening-a-map-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [desktop] › e2e\reconstruction.spec.ts:171:1 › rent search shows local rent ranges and explains the advertised payment period 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Users\DAVIES MUBAMBE\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\DAVIES~1\AppData\Local\Temp\playwright_chromiumdev_profile-K4Nsds --remote-debugging-pipe --no-startup-window
+    <launched> pid=12204
+    [pid=12204][err] [1206/003622.439:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003622.474:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204][err] [1206/003624.038:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003624.088:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204][err] [1206/003625.126:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003625.172:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204][err] [1206/003626.637:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003626.840:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204][err] [1206/003628.306:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003628.337:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204][err] [1206/003629.581:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003629.603:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204][err] [1206/003631.165:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003631.503:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204][err] [1206/003632.966:INFO:CONSOLE:934] "[vite] connecting...", source: http://127.0.0.1:4173/@vite/client (934)
+    [pid=12204][err] [1206/003632.998:INFO:CONSOLE:1043] "[vite] connected.", source: http://127.0.0.1:4173/@vite/client (1043)
+    [pid=12204] <gracefully close start>
+    Call log:
+      - waiting for getByRole('tab', { name: 'Rent', exact: true })
+        - locator resolved to <button role="tab" aria-label="Rent" data-listing="rent" aria-selected="false">To rent</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">01</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">02</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <svg role="img" class="house-svg " viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" aria-label="Custom line drawing of a modern luxury Hilltop home">…</svg> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">05</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <svg role="img" class="house-svg " viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" aria-label="Custom line drawing of a modern luxury Hilltop home">…</svg> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">13</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <svg role="img" class="house-svg " viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" aria-label="Custom line drawing of a modern luxury Hilltop home">…</svg> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">21</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <svg role="img" class="house-svg " viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" aria-label="Custom line drawing of a modern luxury Hilltop home">…</svg> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">28</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <svg role="img" class="house-svg " viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" aria-label="Custom line drawing of a modern luxury Hilltop home">…</svg> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">36</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">44</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">52</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">60</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">68</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">76</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">84</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">92</span> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div aria-hidden="true" class="architectural-loader__scene">…</div> from <div role="status" class="architectural-loader is-running" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span data-loader-counter="">100</span> from <div role="status" class="architectural-loader is-running is-complete" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <path class="draw balcony" d="M338 148h214v144H338M338 148h214M338 292h214M350 148v144M540 148v144M338 172h214M338 196h214"></path> from <div role="status" class="architectural-loader is-running is-complete" aria-label="Building the Hilltop Properties architectural illustration">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <img width="768" height="768" sizes="180px" fetchpriority="high" src="/assets/brand/hilltop-logo.png" alt="Hilltop Properties Zambia — Your Comfort Is Our Priority" srcset="/assets/brand/hilltop-logo-384w.png 384w, /assets/brand/hilltop-logo.png 768w"/> from <header class="site-header hilltop-header hp-navigation-refined">…</header> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      172 |   await page.setViewportSize({ width: 390, height: 844 });
+      173 |   await page.goto('/');
+    > 174 |   await page.getByRole('tab', { name: 'Rent', exact: true }).click();
+          |                                                              ^
+      175 |   await expect(page.locator('#search-price')).toContainText('K3,000 – K6,500');
+      176 |   await expect(page.locator('#search-budget-note')).toContainText('advertised amount');
+      177 |   await expect(page).toHaveURL(/listing=rent/);
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\reconstruction.spec.ts:174:62
+
+    Error Context: work\baseline\playwright-results\reconstruction-rent-search-3086c-e-advertised-payment-period-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\reconstruction-rent-search-3086c-e-advertised-payment-period-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\reconstruction-rent-search-3086c-e-advertised-payment-period-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [desktop] › e2e\reconstruction.spec.ts:180:1 › land filtering removes inapplicable residential criteria 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Minimum bedrooms')
+
+
+      182 |   await page.goto('/properties.html?preview=demo');
+      183 |   await page.getByRole('button',{name:/Advanced search/}).click();
+    > 184 |   await page.getByLabel('Minimum bedrooms').fill('3');
+          |                                             ^
+      185 |   await page.getByRole('combobox',{name:'Property type',exact:true}).selectOption({label:'Plot'});
+      186 |   await expect(page.getByLabel('Minimum bedrooms')).toBeHidden();
+      187 |   await page.getByRole('button',{name:'Apply filters'}).click();
+        at C:\Users\DAVIES MUBAMBE\Documents\tech work\HIlltop Properties\e2e\reconstruction.spec.ts:184:45
+
+    Error Context: work\baseline\playwright-results\reconstruction-land-filter-a8462-icable-residential-criteria-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    work\baseline\playwright-results\reconstruction-land-filter-a8462-icable-residential-criteria-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace work\baseline\playwright-results\reconstruction-land-filter-a8462-icable-residential-criteria-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19 failed
+    [desktop] › e2e\accessibility.spec.ts:24:3 › / has no automatically detectable critical or serious accessibility violations 
+    [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html has no automatically detectable critical or serious accessibility violations 
+    [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo&view=map has no automatically detectable critical or serious accessibility violations 
+    [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo has no automatically detectable critical or serious accessibility violations 
+    [desktop] › e2e\hero-slideshow.spec.ts:70:3 › Homepage hero slideshow › rotates automatically without animated effects in reduced motion, with footer pause 
+    [desktop] › e2e\hero-slideshow.spec.ts:98:3 › Homepage hero slideshow › advances rendered images every 15 seconds and wraps to the opening image 
+    [desktop] › e2e\hero-slideshow.spec.ts:141:3 › Homepage hero slideshow › pause and resume are external and resume starts a fresh 15 second interval 
+    [desktop] › e2e\hero-slideshow.spec.ts:161:3 › Homepage hero slideshow › visibility changes stop rotation and resume with a fresh interval 
+    [desktop] › e2e\hero-slideshow.spec.ts:186:3 › Homepage hero slideshow › preserves the opening image and hides the external setting when added images fail 
+    [desktop] › e2e\public-site.spec.ts:141:1 › public support widgets are accessible and configuration-aware 
+    [desktop] › e2e\public-site.spec.ts:163:1 › calculator produces a repayment estimate ───────────
+    [desktop] › e2e\public-site.spec.ts:170:1 › financial tools use distinct inputs and calculations 
+    [desktop] › e2e\public-site.spec.ts:181:1 › calculator rejects a deposit greater than the property price 
+    [desktop] › e2e\public-site.spec.ts:190:1 › property alerts only report success after persistence 
+    [desktop] › e2e\public-site.spec.ts:204:1 › advanced search state is shareable and restored by browser navigation 
+    [desktop] › e2e\reconstruction.spec.ts:3:1 › homepage is honest and search is discoverable in the first mobile viewport 
+    [desktop] › e2e\reconstruction.spec.ts:67:1 › catalogue starts as vertical cards without automatically opening a map 
+    [desktop] › e2e\reconstruction.spec.ts:171:1 › rent search shows local rent ranges and explains the advertised payment period 
+    [desktop] › e2e\reconstruction.spec.ts:180:1 › land filtering removes inapplicable residential criteria 
+  1 skipped
+  49 passed (8.7m)
+
+EXIT_CODE=1

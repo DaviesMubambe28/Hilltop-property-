@@ -1,0 +1,428 @@
+{
+  "viewports": [
+    {
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "searchBottom": 802.390625,
+      "gridColumns": "284px",
+      "state": "For sale\n♡\n\nZMW 5,300,000\n\n3 bedroom house in Ibex\n\nLusaka\n\nBedrooms\n3\nBathrooms\n2\nView property →\nFor sale\n♡\n\nZMW 650,000\n\n3-bedroom house + 2-bedroom cottage\n\nLivingstone\n\nSpecifications not provided\n\nView property →\nFor sale\n♡\n\nPrice on request\n\n148 acres. One exceptional estate\n\nLivingstone\n\nAcr",
+      "brokenImages": []
+    },
+    {
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "searchBottom": 802.390625,
+      "gridColumns": "324px",
+      "state": "For sale\n♡\n\nZMW 5,300,000\n\n3 bedroom house in Ibex\n\nLusaka\n\nBedrooms\n3\nBathrooms\n2\nView property →\nFor sale\n♡\n\nZMW 650,000\n\n3-bedroom house + 2-bedroom cottage\n\nLivingstone\n\nSpecifications not provided\n\nView property →\nFor sale\n♡\n\nPrice on request\n\n148 acres. One exceptional estate\n\nLivingstone\n\nAcr",
+      "brokenImages": []
+    },
+    {
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "searchBottom": 802.390625,
+      "gridColumns": "354px",
+      "state": "For sale\n♡\n\nZMW 5,300,000\n\n3 bedroom house in Ibex\n\nLusaka\n\nBedrooms\n3\nBathrooms\n2\nView property →\nFor sale\n♡\n\nZMW 650,000\n\n3-bedroom house + 2-bedroom cottage\n\nLivingstone\n\nSpecifications not provided\n\nView property →\nFor sale\n♡\n\nPrice on request\n\n148 acres. One exceptional estate\n\nLivingstone\n\nAcr",
+      "brokenImages": []
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "searchBottom": 764.390625,
+      "gridColumns": "348px 348px",
+      "state": "For sale\n♡\n\nZMW 5,300,000\n\n3 bedroom house in Ibex\n\nLusaka\n\nBedrooms\n3\nBathrooms\n2\nView property →\nFor sale\n♡\n\nZMW 650,000\n\n3-bedroom house + 2-bedroom cottage\n\nLivingstone\n\nSpecifications not provided\n\nView property →\nFor sale\n♡\n\nPrice on request\n\n148 acres. One exceptional estate\n\nLivingstone\n\nAcr",
+      "brokenImages": []
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "document": 1024,
+      "searchBottom": 764.390625,
+      "gridColumns": "309.328px 309.328px 309.344px",
+      "state": "For sale\n♡\n\nZMW 5,300,000\n\n3 bedroom house in Ibex\n\nLusaka\n\nBedrooms\n3\nBathrooms\n2\nView property →\nFor sale\n♡\n\nZMW 650,000\n\n3-bedroom house + 2-bedroom cottage\n\nLivingstone\n\nSpecifications not provided\n\nView property →\nFor sale\n♡\n\nPrice on request\n\n148 acres. One exceptional estate\n\nLivingstone\n\nAcr",
+      "brokenImages": []
+    },
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "searchBottom": 698.390625,
+      "gridColumns": "397.328px 397.328px 397.344px",
+      "state": "For sale\n♡\n\nZMW 5,300,000\n\n3 bedroom house in Ibex\n\nLusaka\n\nBedrooms\n3\nBathrooms\n2\nView property →\nFor sale\n♡\n\nZMW 650,000\n\n3-bedroom house + 2-bedroom cottage\n\nLivingstone\n\nSpecifications not provided\n\nView property →\nFor sale\n♡\n\nPrice on request\n\n148 acres. One exceptional estate\n\nLivingstone\n\nAcr",
+      "brokenImages": []
+    }
+  ],
+  "runtimeErrors": [],
+  "requests": [
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 503
+    },
+    {
+      "error": {
+        "message": "Simulated catalogue failure for UI verification"
+      }
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/property_types",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/locations",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/search_property_ids_v2",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/properties",
+      "status": 200
+    }
+  ],
+  "accessibility": [
+    {
+      "width": 390,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "saved page",
+      "violations": []
+    },
+    {
+      "state": "mobile filters",
+      "violations": []
+    }
+  ],
+  "journeys": [
+    "Guest save persists to dedicated Saved page, shows real listing and can be removed without registration",
+    "Live published listing opens its real detail page and prefills the property enquiry form; no enquiry sent",
+    "Recently viewed property appears only after a real visit and can be cleared",
+    "Mobile rental search, criteria preservation across transaction change, dialog Escape/focus return, currency and period, detail navigation, browser Back",
+    "Mobile menu opens and dismisses with Escape",
+    "Sample inventory is visibly labelled and gated to development",
+    "Land cards show recorded area without residential room counts",
+    "No-results state offers individual filter removal and returns inventory",
+    "Controlled loading skeleton, request failure, preserved search and successful retry against real inventory",
+    "No-current-inventory state has a genuine company contact destination",
+    "Missing-photo fallback preserves card identity and property-detail link"
+  ],
+  "inventoryChecks": [
+    {
+      "reference": "009",
+      "publishable": false,
+      "score": 75,
+      "missing": [
+        "City and area",
+        "Contact route"
+      ],
+      "warnings": [
+        "No map coordinates",
+        "No verification level",
+        "No title status"
+      ]
+    },
+    {
+      "reference": "006",
+      "publishable": false,
+      "score": 75,
+      "missing": [
+        "City and area",
+        "Contact route"
+      ],
+      "warnings": [
+        "Fewer than 8 images",
+        "No map coordinates",
+        "No verification level",
+        "No title status"
+      ]
+    },
+    {
+      "reference": "0023",
+      "publishable": false,
+      "score": 75,
+      "missing": [
+        "City and area",
+        "Contact route"
+      ],
+      "warnings": [
+        "No map coordinates",
+        "No verification level",
+        "No title status"
+      ]
+    }
+  ],
+  "unverified": [
+    "Cross-device account shortlist sync",
+    "Actual enquiry/viewing delivery",
+    "Field Core Web Vitals and conversion improvement",
+    "Full manual assistive-technology conformance"
+  ]
+}

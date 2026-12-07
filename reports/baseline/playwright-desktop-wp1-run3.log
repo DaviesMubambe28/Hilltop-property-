@@ -1,0 +1,83 @@
+
+Running 72 tests using 1 worker
+
+[1/72] [desktop] › e2e\accessibility.spec.ts:24:3 › / has no automatically detectable critical or serious accessibility violations
+[2/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html has no automatically detectable critical or serious accessibility violations
+[3/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /property/demo-kabulonga-family-house?preview=demo has no automatically detectable critical or serious accessibility violations
+[4/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /compare.html has no automatically detectable critical or serious accessibility violations
+[5/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /sell.html has no automatically detectable critical or serious accessibility violations
+[6/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /about.html has no automatically detectable critical or serious accessibility violations
+[7/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /contact.html has no automatically detectable critical or serious accessibility violations
+[8/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /resources.html has no automatically detectable critical or serious accessibility violations
+[9/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-in.html has no automatically detectable critical or serious accessibility violations
+[10/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-up.html has no automatically detectable critical or serious accessibility violations
+[11/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /forgot-password.html has no automatically detectable critical or serious accessibility violations
+[12/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /reset-password.html has no automatically detectable critical or serious accessibility violations
+[13/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /sign-out.html has no automatically detectable critical or serious accessibility violations
+[14/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo&view=map has no automatically detectable critical or serious accessibility violations
+[15/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /properties.html?preview=demo has no automatically detectable critical or serious accessibility violations
+[16/72] [desktop] › e2e\accessibility.spec.ts:24:3 › /compare.html?preview=demo&properties=demo-kabulonga-family-house,demo-foxdale-apartment has no automatically detectable critical or serious accessibility violations
+[17/72] [desktop] › e2e\authentication-navigation.spec.ts:14:3 › Public authentication navigation › desktop and mobile show only one customer sign-in control
+[18/72] [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /
+[19/72] [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /properties.html
+[20/72] [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /about.html
+[21/72] [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /contact.html
+[22/72] [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /sell.html
+[23/72] [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /resources.html
+[24/72] [desktop] › e2e\authentication-navigation.spec.ts:27:5 › Public authentication navigation › provides account entry on /compare.html
+[25/72] [desktop] › e2e\authentication-navigation.spec.ts:39:3 › Public authentication navigation › direct reset access does not unlock password update
+[26/72] [desktop] › e2e\authentication-navigation.spec.ts:45:3 › Public authentication navigation › authentication navigation is meaningful without JavaScript
+[27/72] [desktop] › e2e\authentication-navigation.spec.ts:57:3 › Public authentication navigation › desktop authentication pages load the official logo and slideshow
+[28/72] [desktop] › e2e\authentication-navigation.spec.ts:67:3 › Public authentication navigation › mobile authentication pages hide the slideshow and load no slideshow image
+[29/72] [desktop] › e2e\catalogue-chat-polish.spec.ts:3:1 › catalogue photograph and chat launcher remain usable
+[30/72] [desktop] › e2e\hero-slideshow.spec.ts:70:3 › Homepage hero slideshow › rotates automatically without animated effects in reduced motion, with footer pause
+[31/72] [desktop] › e2e\hero-slideshow.spec.ts:98:3 › Homepage hero slideshow › advances rendered images every 15 seconds and wraps to the opening image
+[32/72] [desktop] › e2e\hero-slideshow.spec.ts:141:3 › Homepage hero slideshow › pause and resume are external and resume starts a fresh 15 second interval
+[33/72] [desktop] › e2e\hero-slideshow.spec.ts:161:3 › Homepage hero slideshow › visibility changes stop rotation and resume with a fresh interval
+[34/72] [desktop] › e2e\hero-slideshow.spec.ts:186:3 › Homepage hero slideshow › preserves the opening image and hides the external setting when added images fail
+[WebServer] 12:25:59 am [vite] (client) [console.warn] Hero photograph unavailable: apartments
+
+[WebServer] 12:25:59 am [vite] (client) [console.warn] Hero photograph unavailable: family-home
+[WebServer] 12:25:59 am [vite] (client) [console.warn] Hero photograph unavailable: country-estate
+[WebServer] 12:25:59 am [vite] (client) [console.warn] Hero photograph unavailable: victoria-falls
+
+[35/72] [desktop] › e2e\public-site.spec.ts:4:1 › dedicated public journeys load and expose working forms
+[36/72] [desktop] › e2e\public-site.spec.ts:22:1 › homepage category cards and hero preserve responsive layout
+[37/72] [desktop] › e2e\public-site.spec.ts:64:1 › capture final correction screenshots
+[38/72] [desktop] › e2e\public-site.spec.ts:87:1 › about and comparison journeys provide clear recovery paths
+[39/72] [desktop] › e2e\public-site.spec.ts:97:1 › major public pages have no horizontal overflow or broken internal destinations
+[40/72] [desktop] › e2e\public-site.spec.ts:113:1 › customer and staff portals fail safely without deployment credentials
+[41/72] [desktop] › e2e\public-site.spec.ts:123:1 › public site remains usable without deployment credentials
+[42/72] [desktop] › e2e\public-site.spec.ts:133:1 › dedicated authentication pages fail safely without credentials
+[43/72] [desktop] › e2e\public-site.spec.ts:141:1 › public support widgets are accessible and configuration-aware
+[44/72] [desktop] › e2e\public-site.spec.ts:153:1 › mobile navigation is keyboard and touch operable
+[45/72] [desktop] › e2e\public-site.spec.ts:163:1 › calculator produces a repayment estimate
+[46/72] [desktop] › e2e\public-site.spec.ts:170:1 › financial tools use distinct inputs and calculations
+[47/72] [desktop] › e2e\public-site.spec.ts:181:1 › calculator rejects a deposit greater than the property price
+[48/72] [desktop] › e2e\public-site.spec.ts:190:1 › property alerts only report success after persistence
+[49/72] [desktop] › e2e\public-site.spec.ts:204:1 › advanced search state is shareable and restored by browser navigation
+[50/72] [desktop] › e2e\public-site.spec.ts:232:1 › friendly property URLs load the dedicated property page
+[51/72] [desktop] › e2e\public-site.spec.ts:241:1 › development property preview provides an accessible gallery and conversion actions
+[52/72] [desktop] › e2e\public-site.spec.ts:262:1 › development catalogue supports populated filtering and comparison without claiming persistence
+[53/72] [desktop] › e2e\public-site.spec.ts:284:1 › comparison page fails safely without deployment credentials
+[54/72] [desktop] › e2e\reconstruction.spec.ts:3:1 › homepage is honest and search is discoverable in the first mobile viewport
+[55/72] [desktop] › e2e\reconstruction.spec.ts:20:1 › skip link is hidden until focused and moves keyboard users to main content
+[56/72] [desktop] › e2e\reconstruction.spec.ts:31:1 › featured carousel adapts at required viewport widths and avoids narrow orphan rows
+[57/72] [desktop] › e2e\reconstruction.spec.ts:91:1 › desktop header has one Sign in and a safe management action
+[58/72] [desktop] › e2e\reconstruction.spec.ts:100:1 › all property category photographs stay inside their media containers
+[59/72] [desktop] › e2e\reconstruction.spec.ts:125:1 › password recovery pages use the official logo and 480px card
+[60/72] [desktop] › e2e\reconstruction.spec.ts:139:1 › catalogue starts as vertical cards without automatically opening a map
+[61/72] [desktop] › e2e\reconstruction.spec.ts:153:1 › mobile catalogue filters are a keyboard dismissible dialog and restore focus
+[62/72] [desktop] › e2e\reconstruction.spec.ts:173:1 › comparison retains two readable properties in a narrow viewport
+[63/72] [desktop] › e2e\reconstruction.spec.ts:181:1 › preview enquiries and viewings fail honestly without uncaught errors or false delivery
+[64/72] [desktop] › e2e\reconstruction.spec.ts:197:1 › request-price action pre-fills the listing reference in the property enquiry
+[65/72] [desktop] › e2e\reconstruction.spec.ts:211:1 › map mode is explicit, shareable and returns to list
+[66/72] [desktop] › e2e\reconstruction.spec.ts:223:1 › catalogue listing tabs support arrow keys and reflect the selected listing
+[67/72] [desktop] › e2e\reconstruction.spec.ts:232:1 › gallery recovers when a photograph cannot be retrieved
+[68/72] [desktop] › e2e\reconstruction.spec.ts:244:1 › desktop homepage search controls align and lookup feedback stays outside the primary row
+[69/72] [desktop] › e2e\reconstruction.spec.ts:262:1 › rent search shows local rent ranges and explains the advertised payment period
+[70/72] [desktop] › e2e\reconstruction.spec.ts:271:1 › land filtering removes inapplicable residential criteria
+[71/72] [desktop] › e2e\reconstruction.spec.ts:286:1 › property gallery reserves its space before the primary photograph loads
+[72/72] [desktop] › e2e\reconstruction.spec.ts:311:1 › mobile support and contextual viewing actions do not intersect
+  1 skipped
+  71 passed (2.7m)

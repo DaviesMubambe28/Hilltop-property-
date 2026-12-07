@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hilltop Properties — baseline Lighthouse medians</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#082c43}
+    h1,h2{font-family:Georgia,serif}table{border-collapse:collapse;width:100%;margin:1rem 0 2rem}
+    th,td{border:1px solid #ccd5da;padding:.55rem;text-align:left}th{background:#f3f5f5}
+    code{white-space:nowrap}a{color:#075b86}
+  </style>
+</head>
+<body>
+  <h1>Baseline Lighthouse medians</h1>
+  <p>Captured 5 December 2026 with Lighthouse 13.7.0. Mobile used simulated Slow 4G and 4× CPU; desktop used the desktop preset. Each local page/mode has three runs.</p>
+  <table>
+    <thead><tr><th>Page</th><th>Mode</th><th>P/A/BP/SEO</th><th>LCP</th><th>CLS</th><th>TBT</th><th>Transfer</th></tr></thead>
+    <tbody>
+      <tr><td>Home</td><td>Mobile</td><td>84/100/100/100</td><td>3.11s</td><td>0.000</td><td>385ms</td><td>2.32MB</td></tr>
+      <tr><td>Properties</td><td>Mobile</td><td>99/100/100/100</td><td>1.98s</td><td>0.009</td><td>72ms</td><td>0.98MB</td></tr>
+      <tr><td>Detail unavailable state*</td><td>Mobile</td><td>90/100/100/66</td><td>2.89s</td><td>0.009</td><td>247ms</td><td>0.30MB</td></tr>
+      <tr><td>Home</td><td>Desktop</td><td>98/100/100/100</td><td>1.05s</td><td>0.000</td><td>51ms</td><td>4.63MB</td></tr>
+      <tr><td>Properties</td><td>Desktop</td><td>100/100/100/100</td><td>0.59s</td><td>0.022</td><td>0ms</td><td>1.03MB</td></tr>
+      <tr><td>Detail unavailable state*</td><td>Desktop</td><td>97/100/100/66</td><td>0.59s</td><td>0.113</td><td>0ms</td><td>0.30MB</td></tr>
+    </tbody>
+  </table>
+  <p>* No owner-approved real property was available; this is the honest unavailable-property state. It is not a real listing benchmark.</p>
+  <h2>Largest measured mobile gaps</h2>
+  <ul>
+    <li>Home: performance 84, LCP 3.11s, TBT 385ms and 2.32MB transfer miss the requested 90/2.5s/200ms/2MB thresholds.</li>
+    <li>Detail unavailable state: SEO 66, LCP 2.89s and TBT 247ms miss target thresholds.</li>
+    <li>Current mobile Lighthouse opportunities include unused JS/CSS: home estimates 44KiB/13KiB; detail estimates 45KiB/24KiB. Full per-run evidence is in <a href="./lighthouse/">the JSON and HTML reports</a>.</li>
+  </ul>
+</body>
+</html>

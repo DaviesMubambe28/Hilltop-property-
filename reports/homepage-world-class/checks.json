@@ -1,0 +1,58 @@
+[
+  {
+    "width": 1440,
+    "documentHeight": 5504,
+    "horizontalOverflow": false,
+    "brokenImages": [],
+    "discoveryCards": 3,
+    "activeDiscoveryTab": "Featured",
+    "visibleLegacyInventory": false
+  },
+  {
+    "tab": "For sale",
+    "selected": "true",
+    "cards": 3,
+    "titles": [
+      "[DEMO] Kabulonga family house",
+      "[DEMO] Foxdale apartment",
+      "[DEMO] Chongwe residential plot"
+    ]
+  },
+  {
+    "tab": "To rent",
+    "selected": "true",
+    "cards": 2,
+    "titles": [
+      "[DEMO] Ibex Hill rental home",
+      "[DEMO] Makeni commercial office"
+    ]
+  },
+  {
+    "tab": "Land & farms",
+    "selected": "true",
+    "cards": 3,
+    "titles": [
+      "[DEMO] Chongwe residential plot",
+      "[DEMO] Chongwe agricultural holding",
+      "[DEMO] Livingstone private estate"
+    ]
+  },
+  {
+    "width": 768,
+    "documentHeight": 5625,
+    "horizontalOverflow": false,
+    "brokenImages": [],
+    "discoveryCards": 3,
+    "activeDiscoveryTab": "Featured",
+    "visibleLegacyInventory": false
+  },
+  {
+    "width": 390,
+    "documentHeight": 6375,
+    "horizontalOverflow": false,
+    "brokenImages": [],
+    "discoveryCards": 3,
+    "activeDiscoveryTab": "Featured",
+    "visibleLegacyInventory": false
+  }
+]

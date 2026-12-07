@@ -12,344 +12,277 @@
     <link rel="canonical" href="https://www.hilltopproperties.co.zm/" />
     <title>Hilltop Properties Zambia</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23062e4b%22/><path d=%22M10 44 28 20l10 15 7-8 10 17Z%22 fill=%22%23f7c928%22/></svg>" />
-    <link rel="preload" as="font" href="/assets/fonts/source-serif-4-regular.woff2" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/hilltop-premium.css" />
-    <link rel="stylesheet" href="/hilltop-reference.css" />
-    <link rel="preload" as="image" href="/assets/hero/investor-30781823-mobile.jpg" media="(max-width:720px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/hero/investor-30781823.jpg" media="(min-width:721px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/hero/family-home.webp" media="(min-width:721px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/hero/family-home-mobile.webp" media="(max-width:720px)" fetchpriority="high" />
     <script type="module" src="script.js"></script>
-    <script type="module" src="/hero-slideshow.js"></script>
     <script type="module" src="/src/app.ts"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Hilltop Properties Zambia","url":"https://www.hilltopproperties.co.zm/","areaServed":"Zambia","address":{"@type":"PostalAddress","addressCountry":"ZM"}}</script>
   <script type="module" src="/src/site-navigation.ts"></script><meta property="og:url" content="https://www.hilltopproperties.co.zm/" />
 <!-- hilltop-responsive-hero-v1 -->
-<link rel="stylesheet" href="/hilltop-ux-refinement.css"/>
+<link rel="stylesheet" href="/homepage-redesign.css"/>
+<link rel="stylesheet" href="/homepage-brand.css"/>
 </head>
-  <body class="homepage public-site" data-ui="competitive">
+  <body class="homepage public-site" data-ui="home-redesign">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- HILLTOP_SHARED_HEADER -->
 
     <main id="main">
-      <!-- =================================================
-           HILLTOP CINEMATIC HERO SLIDESHOW
-           ================================================= -->
-      <section class="hero" id="homepage-hero" aria-labelledby="hero-title">
-        <div class="hero-slides" id="hero-slides" data-hero-slideshow aria-hidden="true">
-          <picture class="hero-media hero-slide is-active" data-hero-slide="villa">
-            <source media="(max-width:720px)" srcset="/assets/hero/investor-30781823-mobile.jpg" />
-            <img src="/assets/hero/investor-30781823.jpg" alt="" loading="eager" fetchpriority="high" width="1920" height="1280" />
-          </picture>
-          <picture class="hero-media hero-slide" data-hero-slide="family-home">
-            <source media="(max-width:720px)" data-hero-srcset="/assets/hero/investor-20548098-mobile.jpg" />
-            <img data-hero-src="/assets/hero/investor-20548098.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" width="1920" height="1440" />
-          </picture>
-          <picture class="hero-media hero-slide" data-hero-slide="apartments">
-            <source media="(max-width:720px)" data-hero-srcset="/assets/hero/investor-34450820-mobile.jpg" />
-            <img data-hero-src="/assets/hero/investor-34450820.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" width="1920" height="1440" />
-          </picture>
-          <picture class="hero-media hero-slide" data-hero-slide="victoria-falls">
-            <source media="(max-width:720px)" data-hero-srcset="/assets/hero/victoria-falls-mobile.webp" />
-            <img data-hero-src="/assets/hero/victoria-falls.webp" alt="" loading="eager" fetchpriority="low" decoding="async" width="1800" height="900" />
-          </picture>
-          <picture class="hero-media hero-slide" data-hero-slide="country-estate">
-            <source media="(max-width:720px)" data-hero-srcset="/assets/hero/investor-15444872-mobile.jpg" />
-            <img data-hero-src="/assets/hero/investor-15444872.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" width="1920" height="1440" />
-          </picture>
-        </div>
-        <div class="container hero-content">
-          <p class="eyebrow">Real estate in Zambia</p>
-          <h1 id="hero-title"><span>Find your place</span> <em>in Zambia.</em></h1>
-          <p class="hero-copy">Homes, land and investments. Local guidance for your next move.</p>
-          <div class="hero-actions">
-            <a class="button button-yellow" href="/properties.html">Explore properties →</a>
-            <a class="button button-outline" href="/contact.html">Contact our team →</a>
+      <section class="ht-hero" aria-labelledby="hero-title">
+        <div class="container ht-hero-layout">
+          <div class="ht-hero-copy">
+            <p class="ht-kicker"><span aria-hidden="true"></span> HILLTOP PROPERTIES ZAMBIA</p>
+            <h1 id="hero-title">Find your place<br> <em>in Zambia.</em></h1>
+            <p>Homes, land and local guidance for your next move.</p>
           </div>
+          <figure class="ht-hero-photo">
+            <picture><source media="(max-width:720px)" srcset="/assets/hero/family-home-mobile.webp"><img src="/assets/hero/family-home.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+            <figcaption>Editorial property photograph · Not a current listing</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="search-shell" aria-label="Property search" id="property-search-section">
-        <div class="search-card container">
+      <section class="search-shell" id="property-search-section" aria-label="Find a property">
+        <div class="container search-card">
           <div class="search-tabs">
-            <div role="tablist" aria-label="Listing type"><button class="active" role="tab" aria-selected="true" data-listing="sale">Buy</button><button role="tab" aria-selected="false" data-listing="rent">Rent</button><button role="tab" aria-selected="false" data-listing="investment">Invest</button></div>
-            <button class="advanced" type="button" aria-expanded="false" aria-controls="advanced-search" aria-label="More filters — Advanced search">
-              <span aria-hidden="true">＋</span>
-              More filters
-            </button>
+            <div role="tablist" aria-label="Buy or rent"><button type="button" class="active" role="tab" aria-selected="true" data-listing="sale">Buy</button><button type="button" role="tab" aria-selected="false" data-listing="rent">Rent</button></div>
+            <span class="ht-search-hint">A place to live. Space to grow.</span>
+            <button class="advanced" type="button" aria-expanded="false" aria-controls="advanced-search"><span aria-hidden="true">☷</span> More filters</button>
           </div>
-          <form class="search-form" id="property-search">
+          <form id="property-search" class="search-form" action="/properties.html" method="get">
+            <input type="hidden" name="listing" value="sale" id="ht-listing-value">
             <div class="hp-search-primary">
-              <label class="hp-search-location">Location<select id="search-city" name="city"><option value="">All cities</option></select></label>
-              <label class="hp-search-type">Property type<select id="search-type" name="propertyType"><option value="">Any type</option></select></label>
-              <label class="hp-search-price"><span id="search-budget-label">Budget (ZMW)</span><select id="search-price" name="price"><option value="">Any price</option><option value="0-1000000">Under K1,000,000</option><option value="1000000-5000000">K1m – K5m</option><option value="5000000-">K5m+</option></select></label>
-              <button class="button button-yellow search-button" type="submit">Find properties</button>
+              <input type="hidden" name="currency" value="ZMW">
+              <label class="ht-location">City or neighbourhood<input id="search-query" name="q" type="search" maxlength="120" placeholder="e.g. Lusaka" autocomplete="off" list="supported-locations"><datalist id="supported-locations"></datalist></label>
+              <label class="ht-type">Property type<select id="search-type" name="propertyType"><option value="">Any type</option></select></label>
+              <label class="ht-budget"><span id="homepage-budget-label">Maximum budget (ZMW)</span><input id="search-max-price" name="maxPrice" type="number" min="0" max="1000000000000" step="1" inputmode="numeric" placeholder="Any budget"></label>
+              <button class="button button-yellow search-button" type="submit">Find properties <span aria-hidden="true">↗</span></button>
             </div>
-            <p class="hp-budget-note" id="search-budget-note" hidden>Rental budgets match the advertised amount. Check whether each listing is per week or per month.</p>
-            <div id="homepage-search-lookup-feedback" class="hp-search-feedback"></div>
-            <div class="advanced-search" id="advanced-search" hidden>
-              <label>Keywords<input id="search-query" name="q" type="search" maxlength="120" placeholder="Reference or description" /></label>
+            <p id="search-budget-note" class="ht-budget-note" hidden>Rental budgets filter the advertised amount. Some payment periods are unconfirmed; check the listing before comparing rentals.</p>
+            <div id="homepage-search-lookup-feedback"></div>
+            <div id="advanced-search" class="advanced-search" hidden>
               <label>Province<select id="search-province" name="province"><option value="">All provinces</option></select></label>
+              <label>City<select id="search-city" name="city"><option value="">All cities</option></select></label>
               <label>Neighbourhood<select id="search-neighbourhood" name="neighbourhood"><option value="">All neighbourhoods</option></select></label>
-              <label>Minimum price (ZMW)<input id="search-min-price" name="minPrice" type="number" min="0" step="1" /></label>
-              <label>Maximum price (ZMW)<input id="search-max-price" name="maxPrice" type="number" min="0" step="1" /></label>
-              <label>Minimum bedrooms<input id="search-bedrooms" name="bedrooms" type="number" min="0" max="20" step="1" /></label>
-              <label>Minimum bathrooms<input id="search-bathrooms" name="bathrooms" type="number" min="0" max="20" step="1" /></label>
-              <label>Minimum land size (m²)<input id="search-land-size" name="minLandSize" type="number" min="0" /></label>
-              <label>Minimum property size (m²)<input id="search-floor-size" name="minFloorSize" type="number" min="0" /></label>
-              <label>Furnishing<select id="search-furnished" name="furnished"><option value="">Any</option><option value="furnished">Furnished</option><option value="part-furnished">Part-furnished</option><option value="unfurnished">Unfurnished</option></select></label>
-              <label>Condition<select id="search-condition" name="condition"><option value="">Any</option><option value="new">New</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="renovation">Needs renovation</option></select></label>
-              <label>Verification<select id="search-verification" name="verification"><option value="">Any</option><option value="verified">Verified</option><option value="pending">Pending review</option><option value="unverified">Unverified</option></select></label>
-              <label>Sort results<select id="search-sort" name="sort"><option value="newest">Newest</option><option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="sizeDesc">Largest first</option></select></label>
-              <fieldset class="amenity-filters"><legend>Property features</legend><label><input type="checkbox" name="amenity" value="borehole" /> Borehole</label><label><input type="checkbox" name="amenity" value="solar" /> Solar</label><label><input type="checkbox" name="amenity" value="water-tank" /> Water tank</label><label><input type="checkbox" name="amenity" value="gated-community" /> Gated community</label><label><input type="checkbox" name="amenity" value="road-frontage" /> Road frontage</label><label><input type="checkbox" name="amenity" value="electricity" /> Electricity</label><label><input type="checkbox" name="amenity" value="title-deeds" /> Title deeds</label><label><input type="checkbox" name="amenity" value="serviced-plot" /> Serviced plot</label></fieldset>
-              <button class="link-button clear-search" type="button">Clear filters</button>
+              <label>Bedrooms (minimum)<input id="search-bedrooms" name="bedrooms" type="number" min="0" max="20" placeholder="Any"></label>
+              <label>Bathrooms (minimum)<input name="bathrooms" type="number" min="0" max="20" placeholder="Any"></label>
+              <label>Minimum budget (ZMW)<input name="minPrice" type="number" min="0" max="1000000000000" step="1" inputmode="numeric" placeholder="No minimum"></label>
+              <label>Minimum land size (m²)<input name="minLandSize" type="number" min="0" placeholder="Any"></label>
+              <fieldset class="amenity-filters"><legend>Property features</legend><label><input type="checkbox" name="amenity" value="borehole"> Borehole</label><label><input type="checkbox" name="amenity" value="solar"> Solar</label><label><input type="checkbox" name="amenity" value="gated-community"> Gated community</label></fieldset>
+              <button type="button" class="link-button clear-search">Clear filters</button>
             </div>
           </form>
+          <noscript><p>Search works with keywords and budget. Enable JavaScript for property types and additional filters.</p></noscript>
         </div>
       </section>
-      <div class="container hp-hero-utility"><a href="/properties.html" class="text-link">All properties →</a></div>
 
-
-      <section class="section homepage-featured-gallery" id="featured-properties" aria-labelledby="featured-gallery-title">
+      <section class="ht-section ht-featured-properties ht-signature-discovery" id="featured-properties" aria-labelledby="featured-properties-title" hidden>
         <div class="container">
-          <header class="featured-gallery-heading">
-            <p class="hp-section-index">01 / Selected listings</p><h2 id="featured-gallery-title">Featured properties.</h2>
-            <p>Explore properties selected by Hilltop.</p>
-          </header>
-          <div id="homepage-featured-grid" class="featured-photo-grid property-grid" aria-live="polite">
-            <p class="featured-gallery-state">Loading featured properties…</p>
-          </div>
-          <div class="hp-featured-footer"><a class="button button-yellow hp-featured-browse" href="/properties.html" hidden>View all properties →</a></div>
-          <details class="featured-search-assistance hp-natural-search"><summary>Describe the property you are looking for</summary>
-            <div class="featured-search-copy">
-              <h3>Looking for something specific?</h3>
-              <p>Describe your ideal property and search using your own words.</p>
+          <header class="ht-section-heading featured-gallery-heading">
+            <div>
+              <p class="ht-kicker">DISCOVER YOUR NEXT CHAPTER</p>
+              <h2 id="featured-properties-title">Discover properties worth coming home to.</h2>
+              <p>Move between homes, rentals, land and farms without losing the thread of your search.</p>
             </div>
-            <form id="ai-property-search" class="inline-form">
-              <label>
-                Describe the property you need
-                <input name="prompt" required minlength="5" maxlength="500" placeholder="For example: a 3-bedroom home in Lusaka under K3 million" />
-              </label>
-              <button class="button button-dark" type="submit">Search naturally</button>
-              <span role="status"></span>
-            </form>
-          </details>
+            <a class="ht-inline-link hp-featured-browse" href="/properties.html" hidden>Explore all properties</a>
+          </header>
+          <div class="ht-discovery-tabs" role="tablist" aria-label="Browse homepage properties">
+            <button type="button" role="tab" aria-selected="true" data-home-discovery-tab="featured">Featured</button>
+            <button type="button" role="tab" aria-selected="false" data-home-discovery-tab="sale">For sale</button>
+            <button type="button" role="tab" aria-selected="false" data-home-discovery-tab="rent">To rent</button>
+            <button type="button" role="tab" aria-selected="false" data-home-discovery-tab="land">Land &amp; farms</button>
+          </div>
+          <div id="homepage-featured-grid" class="featured-photo-grid" aria-live="polite"></div>
+          <div id="homepage-featured-carousel-controls" class="hp-featured-carousel-controls" aria-label="Featured property navigation" hidden></div>
+          <p class="ht-discovery-note">Availability, prices and property details come from the published catalogue. Preview listings remain clearly identified.</p>
         </div>
       </section>
 
-      <section
-        class="section featured-collection"
-        id="properties"
-        aria-labelledby="featured-properties-title"
-      >
-        <div class="container featured-collection-inner">
-          <div class="section-heading featured-heading">
-            <div class="featured-heading-copy">
-              <p class="hp-section-index">02 / Property collection</p><h2 id="featured-properties-title">Find a property that feels right.</h2>
-              <p class="featured-intro">Explore available homes, land and commercial property.</p>
+      <section class="ht-section ht-listings" id="properties" aria-labelledby="properties-title" hidden>
+        <div class="container">
+          <header class="ht-section-heading homepage-inventory-heading">
+            <div><p class="ht-kicker">CURRENTLY AVAILABLE</p><h2 id="properties-title">Find a place that fits.</h2><p>Browse current homes, land and rentals from Hilltop Properties Zambia.</p><p id="catalogue-summary" class="catalogue-summary">Checking available properties…</p></div>
+            <nav class="homepage-section-jumps" aria-label="Jump to property section"><a href="#properties-for-sale">For sale <span data-section-count="sale" aria-label="sale listings"></span></a><a href="#properties-to-rent">To rent <span data-section-count="rent" aria-label="rental listings"></span></a></nav>
+          </header>
+
+          <section class="homepage-property-section homepage-property-section-sale" id="properties-for-sale" aria-labelledby="properties-for-sale-title">
+            <header class="ht-section-heading homepage-subsection-heading"><div><p class="ht-kicker">01 / BUY IN ZAMBIA</p><h2 id="properties-for-sale-title">Properties for sale.</h2><p>Explore homes, land and property for your next purchase.</p></div><a class="ht-inline-link featured-view-all" data-section-browse="sale" href="/properties.html?listing=sale">View all properties for sale <span aria-hidden="true">↗</span></a></header>
+            <div class="catalogue-layout"><div id="homepage-collection-grid" class="property-grid homepage-property-grid" data-homepage-section="sale" aria-live="polite"><p class="catalogue-state">Checking available properties…</p></div></div>
+          </section>
+
+          <section class="homepage-property-section homepage-property-section-rent" id="properties-to-rent" aria-labelledby="properties-to-rent-title">
+            <header class="ht-section-heading homepage-subsection-heading"><div><p class="ht-kicker">02 / RENT WITH CONFIDENCE</p><h2 id="properties-to-rent-title">Properties to rent.</h2><p>Find a place that suits your next move.</p></div><a class="ht-inline-link homepage-rent-view-all" data-section-browse="rent" href="/properties.html?listing=rent">View all rentals <span aria-hidden="true">↗</span></a></header>
+            <div class="catalogue-layout homepage-rental-layout"><div id="homepage-rental-grid" class="property-grid homepage-property-grid" data-homepage-section="rent" aria-live="polite"><p class="catalogue-state">Checking available rentals…</p></div></div>
+          </section>
+
+          <section class="homepage-category-discovery" id="land-farms" aria-labelledby="land-farms-title">
+            <div class="homepage-category-heading">
+              <div><p class="ht-kicker">LAND, PLOTS &amp; FARMS</p><h2 id="land-farms-title">Space for what comes next.</h2><p>Explore land-led opportunities when the right brief matters as much as the listing.</p></div>
+              <a class="ht-inline-link" href="/contact.html">Tell Hilltop what you need <span aria-hidden="true">â†—</span></a>
             </div>
-          </div>
-          <div class="catalogue-layout">
-            <div class="property-grid" aria-live="polite">
-              <p class="catalogue-state">Loading available properties…</p>
+            <div class="homepage-category-grid">
+              <a class="homepage-category-tile" data-category-card="plot" href="/properties.html?category=plot&amp;listing=all#properties">
+                <img src="/assets/categories/land-720w.jpg" alt="Open land with a rural access road" width="720" height="480" loading="lazy" decoding="async">
+                <span class="homepage-category-tile-copy"><span class="ht-kicker">LAND &amp; PLOTS</span><strong>Find the right ground.</strong><span class="homepage-category-status" data-category-status="plot">Browse land &amp; plots</span></span>
+              </a>
+              <a class="homepage-category-tile" data-category-card="farm" href="/properties.html?category=farm&amp;listing=all#properties">
+                <img src="/assets/categories/farms-720w.jpg" alt="Agricultural fields viewed from above" width="720" height="480" loading="lazy" decoding="async">
+                <span class="homepage-category-tile-copy"><span class="ht-kicker">FARMS</span><strong>Room to grow.</strong><span class="homepage-category-status" data-category-status="farm">Enquire about farms</span></span>
+              </a>
             </div>
-          </div>
+            <p class="homepage-category-note">Category imagery is editorial and does not depict a current listing. Availability and recorded details are confirmed on each result.</p>
+          </section>
+
           <nav class="catalogue-pagination" aria-label="Property result pages"></nav>
-          <div class="featured-browse-actions">
-            <nav class="collection-links featured-categories" aria-label="Browse by listing type">
-              <a href="/properties.html?listing=sale">For sale</a>
-              <a href="/properties.html?listing=rent">To rent</a>
-              <a href="/properties.html?listing=investment">Investment</a>
-            </nav>
-            <a class="text-link featured-view-all" href="/properties.html">View all properties →</a>
-          </div>
-          <div class="catalogue-actions">
-            <button class="button button-yellow" type="button" data-save-search>Save search &amp; enable alerts</button>
-            <a class="button button-dark comparison-link" id="comparison-link" hidden>Compare selected properties</a>
-          </div>
+          <a class="comparison-link button button-dark" id="comparison-link" hidden>Compare selected properties</a>
+          <p class="ht-safety"><span aria-hidden="true">◇</span> Before you commit, check the property, ownership documents and payment arrangements. <a href="/how-to-buy-and-rent-safely.html">Read our property safety guide ↗</a></p>
         </div>
       </section>
 
+      <section class="ht-section ht-continue container" id="continue-search" aria-labelledby="continue-title" hidden>
+        <div><p class="ht-kicker">PICK UP WHERE YOU LEFT OFF</p><h2 id="continue-title">Continue your search.</h2><p>Recent activity saved on this device.</p></div>
+        <div id="continue-search-links"></div>
+        <button type="button" id="clear-search-history" class="link-button">Clear recent activity</button>
+      </section>
 
-
-
-
-      <!-- =================================================
-           EXPLORE BY PROPERTY TYPE
-           ================================================= -->
-
-
-      <section class="section property-type-section" id="property-types" aria-labelledby="property-types-title">
-        <div class="container property-type-container">
-          <header class="property-type-heading">
-            <h2 id="property-types-title">Explore by property type.</h2>
-            <span class="property-type-heading-rule" aria-hidden="true"></span>
+      <section class="ht-section ht-category-mosaic" id="property-types" aria-labelledby="category-mosaic-title">
+        <div class="container">
+          <header class="ht-section-heading">
+            <div><p class="ht-kicker">EXPLORE YOUR WAY</p><h2 id="category-mosaic-title">A property journey shaped around you.</h2><p>Start with the kind of place you need, then refine by location, budget and the details that matter.</p></div>
+            <a class="ht-inline-link" href="/properties.html">Browse the full catalogue</a>
           </header>
-          <div class="property-type-grid">
-            <a class="property-type-card" href="/properties.html#properties" data-type-slugs="house houses" data-type-listing="sale">
-              <div class="property-type-media" data-category-image="houses" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22 24 7 43 22"/><path d="M10 19v22h28V19"/><path d="M19 41V28h10v13"/></svg>
-                <img src="/assets/categories/houses.jpg" srcset="/assets/categories/houses-360w.jpg 360w, /assets/categories/houses-720w.jpg 720w" sizes="(max-width:1000px) 45vw, (max-width:1400px) 30vw, 420px" width="1000" height="750" alt="" loading="lazy" decoding="async" />
-              </div>
-              <div class="property-type-copy"><h3>Houses</h3><p>Find a family home or standalone residence to buy.</p><span class="property-type-action">Ask about listings <span aria-hidden="true">→</span></span></div>
-            </a>
-            <a class="property-type-card" href="/properties.html#properties" data-type-slugs="plot land vacant-land" data-type-listing="sale">
-              <div class="property-type-media" data-category-image="land" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 19-11 19 11-19 11Z"/><path d="m5 19 0 10 19 11 19-11V19"/><path d="M24 30v10"/></svg>
-                <img src="/assets/categories/land.jpg" srcset="/assets/categories/land-360w.jpg 360w, /assets/categories/land-720w.jpg 720w" sizes="(max-width:1000px) 45vw, (max-width:1400px) 30vw, 420px" width="1125" height="750" alt="" loading="lazy" decoding="async" />
-              </div>
-              <div class="property-type-copy"><h3>Vacant Land</h3><p>Discover plots to buy and build your vision.</p><span class="property-type-action">Ask about listings <span aria-hidden="true">→</span></span></div>
-            </a>
-            <a class="property-type-card" href="/properties.html#properties" data-type-slugs="apartment apartments" data-type-listing="sale">
-              <div class="property-type-media" data-category-image="apartments" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h24v36H12z"/><path d="M7 42h34"/><path d="M18 13h3m6 0h3"/><path d="M18 20h3m6 0h3"/><path d="M18 27h3m6 0h3"/><path d="M21 42V34h6v8"/></svg>
-                <img src="/assets/categories/apartments.jpg" srcset="/assets/categories/apartments-360w.jpg 360w, /assets/categories/apartments-500w.jpg 500w" sizes="(max-width:1000px) 45vw, (max-width:1400px) 30vw, 420px" width="500" height="750" alt="" loading="lazy" decoding="async" />
-              </div>
-              <div class="property-type-copy"><h3>Apartments</h3><p>Explore apartments for sale and contemporary urban living.</p><span class="property-type-action">Ask about listings <span aria-hidden="true">→</span></span></div>
-            </a>
-            <a class="property-type-card" href="/properties.html#properties" data-type-slugs="office commercial-office" data-type-listing="rent">
-              <div class="property-type-media" data-category-image="commercial" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h36v24H6z"/><path d="M16 18V7h16v11"/><path d="M12 25h6v6h-6z"/><path d="M30 25h6v6h-6z"/><path d="M21 42V30h6v12"/></svg>
-                <img src="/assets/categories/commercial.jpg" srcset="/assets/categories/commercial-360w.jpg 360w, /assets/categories/commercial-422w.jpg 422w" sizes="(max-width:1000px) 45vw, (max-width:1400px) 30vw, 420px" width="422" height="750" alt="" loading="lazy" decoding="async" />
-              </div>
-              <div class="property-type-copy"><h3>Commercial Offices</h3><p>Find office space to rent for your growing business.</p><span class="property-type-action">Ask about listings <span aria-hidden="true">→</span></span></div>
-            </a>
-            <a class="property-type-card" href="/properties.html#properties" data-type-slugs="farm farms" data-type-listing="all">
-              <div class="property-type-media" data-category-image="farms" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 40c10-16 28-16 38 0"/><path d="M12 40c7-10 17-10 24 0"/><path d="M24 25V8"/><path d="M24 18c-10 0-13-5-13-10 8 0 13 4 13 10"/><path d="M24 18c10 0 13-5 13-10-8 0-13 4-13 10"/></svg>
-                <img src="/assets/categories/farms.jpg" srcset="/assets/categories/farms-360w.jpg 360w, /assets/categories/farms-720w.jpg 720w" sizes="(max-width:1000px) 45vw, (max-width:1400px) 30vw, 420px" width="1260" height="709" alt="" loading="lazy" decoding="async" />
-              </div>
-              <div class="property-type-copy"><h3>Farms</h3><p>Explore agricultural land and farming investments.</p><span class="property-type-action">Ask about listings <span aria-hidden="true">→</span></span></div>
-            </a>
-            <a class="property-type-card" href="/properties.html#properties" data-type-slugs="estate private-estate" data-type-listing="all">
-              <div class="property-type-media" data-category-image="estates" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 42V23L24 10l16 13v19"/><path d="M4 42h40"/><path d="M20 42V28h8v14"/><path d="M6 10h7M9.5 6v8"/></svg>
-                <img src="/assets/categories/estates.jpg" srcset="/assets/categories/estates-360w.jpg 360w, /assets/categories/estates-500w.jpg 500w" sizes="(max-width:1000px) 45vw, (max-width:1400px) 30vw, 420px" width="500" height="750" alt="" loading="lazy" decoding="async" />
-              </div>
-              <div class="property-type-copy"><h3>Private Estates</h3><p>Discover investment estates with space, privacy and possibilities.</p><span class="property-type-action">Ask about listings <span aria-hidden="true">→</span></span></div>
-            </a>
+          <div class="ht-category-mosaic-grid">
+            <a class="ht-category-story ht-category-story-primary property-type-card" href="/properties.html?listing=sale&amp;q=house" data-type-slugs="house houses" data-type-listing="sale"><img src="/assets/categories/houses-720w.jpg" alt="Contemporary home with a swimming pool" width="720" height="480" loading="lazy" decoding="async"><span><small>HOMES</small><strong>Make yourself at home.</strong><em>Explore houses for sale</em></span></a>
+            <a class="ht-category-story property-type-card" href="/properties.html?listing=rent&amp;q=apartment" data-type-slugs="apartment apartments" data-type-listing="rent"><img src="/assets/categories/apartments-500w.jpg" alt="Contemporary apartment building" width="500" height="333" loading="lazy" decoding="async"><span><small>APARTMENTS</small><strong>Live closer to it all.</strong><em>Find apartments</em></span></a>
+            <a class="ht-category-story property-type-card" href="/properties.html?category=plot&amp;listing=all" data-type-slugs="plot land vacant-land" data-type-listing="all"><img src="/assets/categories/land-720w.jpg" alt="Open land with a rural access road" width="720" height="480" loading="lazy" decoding="async"><span><small>LAND &amp; PLOTS</small><strong>Build what comes next.</strong><em>Explore land</em></span></a>
+            <a class="ht-category-story property-type-card" href="/properties.html?category=farm&amp;listing=all" data-type-slugs="farm farms" data-type-listing="all"><img src="/assets/categories/farms-720w.jpg" alt="Agricultural fields viewed from above" width="720" height="480" loading="lazy" decoding="async"><span><small>FARMS</small><strong>Find room to grow.</strong><em>Explore farms</em></span></a>
+            <a class="ht-category-story property-type-card" href="/properties.html?listing=all&amp;q=commercial" data-type-slugs="office commercial-office retail warehouse" data-type-listing="all"><img src="/assets/categories/commercial-422w.jpg" alt="Modern commercial building" width="422" height="281" loading="lazy" decoding="async"><span><small>COMMERCIAL</small><strong>Move business forward.</strong><em>View commercial property</em></span></a>
           </div>
-          <p class="property-type-image-note">Category photographs are illustrative.</p>
+          <p class="ht-photo-note">Category photography is editorial and does not depict current listings.</p>
         </div>
       </section>
 
-      <section class="section container locations" id="locations" aria-labelledby="locations-title">
-        <div class="location-heading">
-          <h2 id="locations-title">Explore Zambia.</h2>
-          <span class="location-heading-rule" aria-hidden="true"></span>
-        </div>
-        <div class="location-grid">
-          <a class="location-card" href="/properties.html?q=Lusaka">
-            <div class="location-card-media">
-              <span class="location-media-fallback" aria-hidden="true">Lusaka</span>
-              <img src="/assets/locations/lusaka-aerial.jpg" alt="" width="1300" height="975" loading="lazy" decoding="async" />
-            </div>
-            <div class="location-card-copy">
-              <h3>Lusaka</h3>
-              <p>Explore homes, land and commercial property in Zambia’s capital.</p>
-              <span class="location-card-action">View listings <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <a class="location-card" href="/properties.html?q=Livingstone">
-            <div class="location-card-media">
-              <span class="location-media-fallback" aria-hidden="true">Livingstone</span>
-              <img src="/assets/hero/victoria-falls.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
-            </div>
-            <div class="location-card-copy">
-              <h3>Livingstone</h3>
-              <p>Discover homes, estates and investment opportunities near the Zambezi.</p>
-              <span class="location-card-action">View listings <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </div>
-
-      </section>
-
-      <!-- =================================================
-           ABOUT HILLTOP PROPERTIES ZAMBIA
-           ================================================= -->
-      <section class="section homepage-about" id="about-hilltop" aria-labelledby="homepage-about-title">
-        <div class="container homepage-about-layout">
-          <div class="homepage-about-copy">
-            <p class="eyebrow homepage-about-eyebrow">About us</p>
-            <h2 id="homepage-about-title">Hilltop Properties Zambia</h2>
-            <p class="homepage-about-description">At Hilltop Properties Zambia, we connect buyers, tenants, property owners and investors with property opportunities across Zambia.</p>
-            <p class="homepage-about-description">With teams in Lusaka and Livingstone, we combine local market knowledge, clear property information and personalised guidance to help you make confident property decisions.</p>
-            <p class="homepage-about-slogan">Your Comfort Is Our Priority.</p>
-            <a class="button button-yellow homepage-about-button" href="/about.html">About Hilltop <span aria-hidden="true">→</span></a>
-            <ul class="homepage-about-values" aria-label="Our approach">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Local expertise</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Clear information</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H4l2.5-3.5A8 8 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg><span>Personalised support</span></li>
-            </ul>
+      <section class="ht-section ht-explore ht-places" id="popular-places" aria-labelledby="ht-explore-title">
+        <div class="container">
+          <header class="ht-section-heading"><div><p class="ht-kicker">PLACES TO DISCOVER</p><h2 id="ht-explore-title">See where life could take you.</h2><p>Begin with Zambia's capital or explore the gateway to the Victoria Falls region.</p></div><a class="ht-inline-link" href="/neighbourhood-guides.html">Explore area guides</a></header>
+          <div class="ht-area-grid">
+            <a class="ht-area" href="/properties.html?q=Lusaka"><img src="/assets/locations/lusaka-aerial.jpg" alt="Aerial view of Lusaka" width="1300" height="975" loading="lazy" decoding="async"><div><small>THE CAPITAL &amp; SURROUNDS</small><h3>Lusaka <span aria-hidden="true">↗</span></h3><p>Browse properties in and around the city.</p></div></a>
+            <a class="ht-area" href="/properties.html?q=Livingstone"><img src="/assets/locations/livingstone.jpg" alt="Victoria Falls, near Livingstone" width="900" height="600" loading="lazy" decoding="async"><div><small>THE SOUTHERN PROVINCE</small><h3>Livingstone <span aria-hidden="true">↗</span></h3><p>Explore properties in the Livingstone area.</p></div></a>
           </div>
-          <aside class="hp-trust-guide" aria-labelledby="hp-trust-title">
-            <p class="hp-section-index">Buy and rent with confidence</p>
-            <h3 id="hp-trust-title">Know before you commit.</h3>
-            <p>Ask about ownership, title documents, utilities and viewing arrangements before making a payment.</p>
-            <a href="/resources.html#ownership">Property ownership guide <span aria-hidden="true">→</span></a>
-            <a href="/resources.html#renting">Renting in Zambia <span aria-hidden="true">→</span></a>
-            <a href="/about.html">Meet Hilltop <span aria-hidden="true">→</span></a>
-          </aside>
+          <div class="ht-type-shortcuts" aria-label="Explore property types" hidden><span>Or start with a property type</span>
+            <a class="property-type-card" href="/properties.html?listing=sale&amp;q=house" data-type-slugs="house houses" data-type-listing="sale">Houses <span aria-hidden="true">↗</span></a>
+            <a class="property-type-card" href="/properties.html?listing=rent&amp;q=apartment" data-type-slugs="apartment apartments" data-type-listing="rent">Apartments <span aria-hidden="true">↗</span></a>
+            <a class="property-type-card" href="/properties.html?listing=sale&amp;q=land" data-type-slugs="plot land vacant-land" data-type-listing="sale">Land &amp; plots <span aria-hidden="true">↗</span></a>
+            <a class="property-type-card" href="/properties.html?listing=rent&amp;q=office" data-type-slugs="office commercial-office" data-type-listing="rent">Commercial <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="ht-photo-note">Area photography shows Lusaka and Victoria Falls; it does not depict listed properties.</p>
         </div>
       </section>
 
-      <!-- =================================================
-           HOW CAN WE HELP YOU?
-           ================================================= -->
-      <section class="section homepage-services" id="our-services" aria-labelledby="homepage-services-title">
-        <div class="container homepage-services-layout">
-          <header class="homepage-services-intro">
-            <p class="eyebrow">Our property services</p>
-            <h2 id="homepage-services-title">Your property journey starts here.</h2>
-            <p class="homepage-services-description">Buying, renting, selling or investing? Speak to our team.</p>
-            <a class="button button-yellow homepage-services-contact" href="/contact.html">Speak to our team <span aria-hidden="true">→</span></a>
+      <section class="ht-section ht-utility-strip" aria-label="Useful property planning shortcuts">
+        <div class="container">
+          <div><span>PLAN</span><strong>Estimate a monthly repayment.</strong><button type="button" data-tool="mortgage">Open mortgage calculator</button></div>
+          <a href="/how-to-buy-and-rent-safely.html"><span>PREPARE</span><strong>Review the property safety checklist.</strong><em>Read the guide</em></a>
+          <a href="/resources.html"><span>UNDERSTAND</span><strong>Get clear answers before you decide.</strong><em>Explore resources</em></a>
+        </div>
+      </section>
+
+      <section class="ht-section ht-decision-tools" id="property-tools" aria-labelledby="property-tools-title" hidden>
+        <div class="container ht-decision-tools-layout">
+          <div class="ht-decision-tools-intro">
+            <p class="ht-kicker">PLAN WITH A CLEARER PICTURE</p>
+            <h2 id="property-tools-title">Run the numbers before you move.</h2>
+            <p>Use simple planning tools to explore a budget, repayment, rental return or buying costs. Results are illustrative and never replace advice from a lender, lawyer or tax professional.</p>
+            <a class="ht-inline-link" href="/resources.html">Read Hilltop's property guides</a>
+          </div>
+          <div class="ht-tool-grid" aria-label="Property planning calculators">
+            <article class="ht-tool-card ht-tool-card-featured">
+              <span class="ht-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9 20v-6h6v6"/></svg></span>
+              <div><p>Buying a home</p><h3>Mortgage estimate</h3><span>Explore an illustrative monthly repayment.</span></div>
+              <button type="button" data-tool="mortgage">Open calculator</button>
+            </article>
+            <article class="ht-tool-card">
+              <span class="ht-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span>
+              <div><p>Set your range</p><h3>Affordability</h3><span>Estimate a comfortable starting budget.</span></div>
+              <button type="button" data-tool="affordability">Open calculator</button>
+            </article>
+            <article class="ht-tool-card">
+              <span class="ht-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+              <div><p>Review a rental</p><h3>Rental yield</h3><span>Compare income with purchase and annual costs.</span></div>
+              <button type="button" data-tool="rental">Open calculator</button>
+            </article>
+            <article class="ht-tool-card">
+              <span class="ht-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18H6zM9 7h6M9 11h2m2 0h2m-6 4h2m2 0h2"/></svg></span>
+              <div><p>Prepare to purchase</p><h3>Buying costs</h3><span>Add quoted fees without assuming statutory rates.</span></div>
+              <button type="button" data-tool="cost">Open calculator</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ht-section ht-knowledge" aria-labelledby="knowledge-title" hidden>
+        <div class="container">
+          <header class="ht-section-heading ht-knowledge-heading">
+            <div><p class="ht-kicker">ZAMBIA PROPERTY KNOWLEDGE</p><h2 id="knowledge-title">Know more before you decide.</h2><p>Practical guidance for the questions that sit behind every property search.</p></div>
+            <a class="ht-inline-link" href="/resources.html">Explore all property resources</a>
           </header>
-          <div class="homepage-services-grid">
-            <a class="homepage-service-card" href="/properties.html?listing=sale">
-              <div class="homepage-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-8h6v8"/></svg></div>
-              <h3>Buy a Property</h3><p>Find homes, land and commercial properties that suit your needs and budget.</p><span class="homepage-service-action">Explore properties <span aria-hidden="true">→</span></span>
+          <div class="ht-knowledge-grid">
+            <a class="ht-knowledge-card ht-knowledge-card-large" href="/how-to-buy-and-rent-safely.html">
+              <img src="/assets/categories/houses-720w.jpg" alt="Residential architecture used as editorial property guidance imagery" width="720" height="480" loading="lazy" decoding="async">
+              <span><small>BUYING &amp; RENTING</small><strong>A clearer, safer property journey.</strong><span>Review documents, viewings and payment arrangements before committing.</span></span>
             </a>
-            <a class="homepage-service-card" href="/properties.html?listing=rent">
-              <div class="homepage-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m11.5 11.5 9 9"/><path d="m16 16 2-2M18 18l2-2"/></svg></div>
-              <h3>Rent a Property</h3><p>Discover your next rental home and arrange a viewing with Hilltop.</p><span class="homepage-service-action">Explore rentals <span aria-hidden="true">→</span></span>
+            <a class="ht-knowledge-card" href="/invest-from-abroad.html">
+              <img src="/assets/hero/victoria-falls.webp" alt="Victoria Falls in Zambia" width="1920" height="1080" loading="lazy" decoding="async">
+              <span><small>FROM ABROAD</small><strong>Plan a move from wherever you are.</strong><span>Understand the questions to ask when exploring property remotely.</span></span>
             </a>
-            <a class="homepage-service-card" href="/sell.html">
-              <div class="homepage-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 5h15"/><rect x="10" y="7" width="10" height="8" rx="1"/><path d="M13 11h4"/><path d="M3 21h6"/></svg></div>
-              <h3>Sell Your Property</h3><p>Connect with prospective buyers through professional property marketing.</p><span class="homepage-service-action">List your property <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="homepage-service-card" href="/properties.html?listing=investment">
-              <div class="homepage-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m6 15 5-5 4 4 6-7"/><path d="M16 7h5v5"/></svg></div>
-              <h3>Invest in Property</h3><p>Explore land, farms, estates and commercial investment opportunities.</p><span class="homepage-service-action">Explore investments <span aria-hidden="true">→</span></span>
+            <a class="ht-knowledge-card" href="/neighbourhood-guides.html">
+              <img src="/assets/locations/lusaka-aerial.jpg" alt="Aerial view of Lusaka" width="1300" height="975" loading="lazy" decoding="async">
+              <span><small>AREA GUIDES</small><strong>Start with the neighbourhood.</strong><span>Explore places first, then move into matching property results.</span></span>
             </a>
           </div>
+          <p class="ht-photo-note">Guidance imagery is editorial and does not depict a current listing.</p>
         </div>
-        <p class="container homepage-services-image-note">Illustrative property photography</p>
       </section>
 
+      <section class="ht-section ht-guidance" id="about-hilltop" aria-labelledby="ht-guidance-title">
+        <div class="container ht-guidance-layout">
+          <div><p class="ht-kicker">LOCAL KNOWLEDGE, CLEAR NEXT STEPS</p><h2 id="ht-guidance-title">A property partner who keeps things clear.</h2><p>Talk directly with Hilltop about availability, ownership documents, payment arrangements and the practical details behind a viewing.</p><a class="ht-inline-link" href="/about.html">Meet Hilltop Properties</a><a class="ht-team-contact" href="tel:+260979972019"><small>TALK TO THE HILLTOP TEAM</small><span>+260 979 972 019</span></a></div>
+          <div class="ht-trust-points" aria-label="How Hilltop supports your search">
+            <article><span>01</span><div><h3>Ask before you travel.</h3><p>Confirm availability and the recorded property details before arranging a viewing.</p></div></article>
+            <article><span>02</span><div><h3>Review before you commit.</h3><p>Check the property, ownership documents and payment arrangements independently.</p></div></article>
+            <article><span>03</span><div><h3>Choose how to connect.</h3><p>Call, WhatsApp or send an enquiry using the contact route that suits you.</p></div></article>
+          </div>
+          <div class="ht-journey" aria-label="Choose your property journey" hidden>
+            <p class="ht-journey-label">What would you like to do?</p>
+            <details name="property-journey" open><summary>Buy a property</summary><div><h3>Move from search to a confident shortlist.</h3><p>Explore by location, type and budget, save useful options, then ask Hilltop about the details that matter before a viewing.</p><a href="/properties.html?listing=sale">Browse properties for sale</a></div></details>
+            <details name="property-journey"><summary>Find a rental</summary><div><h3>Compare rentals on clear terms.</h3><p>Review the advertised price and payment basis, confirm availability and request a viewing when a property fits.</p><a href="/properties.html?listing=rent">Browse properties to rent</a></div></details>
+            <details name="property-journey"><summary>Explore land or farms</summary><div><h3>Start with purpose, size and location.</h3><p>Browse land-led opportunities, then confirm access, permitted use, services and ownership documents independently.</p><a href="/properties.html?category=plot&amp;listing=all">Explore land and plots</a></div></details>
+            <details name="property-journey"><summary>Sell or let a property</summary><div><h3>Tell Hilltop about your property.</h3><p>Share the essential details so the team can understand your requirements and explain the appropriate next step.</p><a href="/sell.html">Discuss your property</a></div></details>
+          </div>
+        </div>
+      </section>
 
+      <section class="ht-final-cta" aria-labelledby="final-cta-title">
+        <div class="container">
+          <div><p class="ht-kicker">YOUR NEXT CHAPTER</p><h2 id="final-cta-title">Found something promising?</h2><p>Ask Hilltop about the property, arrange a viewing request or tell the team what you are still looking for.</p></div>
+          <div><a class="button button-yellow" href="/contact.html">Talk to Hilltop</a><a class="button ht-button-quiet" href="/sell.html">List a property</a></div>
+        </div>
+      </section>
+
+      <section class="ht-section ht-services" id="our-services" aria-labelledby="ht-services-title" hidden>
+        <div class="container">
+          <header class="ht-section-heading"><div><p class="ht-kicker">BEYOND THE SEARCH</p><h2 id="ht-services-title">Property plans, made clearer.</h2></div></header>
+          <div class="ht-service-grid">
+            <a href="/sell.html"><span class="ht-service-number">01 / PROPERTY OWNERS</span><h3>Ready for your next move?</h3><p>Tell us about your property and discuss listing it with Hilltop.</p><span class="ht-inline-link">Sell your property ↗</span></a>
+            <a href="/invest-from-abroad.html"><span class="ht-service-number">02 / FROM ABROAD</span><h3>Far away. Still connected.</h3><p>Start a conversation about your property search in Zambia.</p><span class="ht-inline-link">Enquiring from abroad ↗</span></a>
+            <a href="/resources.html"><span class="ht-service-number">03 / USEFUL KNOWLEDGE</span><h3>Make an informed move.</h3><p>Find property guides, practical checklists and planning tools.</p><span class="ht-inline-link">Explore the guides ↗</span></a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- HILLTOP_SHARED_FOOTER -->
-
-
-
-    <div class="hp-photo-credits hp-slideshow-preferences" id="hero-motion-control" hidden><button id="hero-motion-toggle" type="button" aria-controls="homepage-hero" aria-label="Pause hero slideshow" title="Pause hero slideshow">Pause hero slideshow</button></div>
-    <details class="hp-photo-credits" id="photo-credits"><summary>Photography credits</summary>
-      <p>Hero architecture and service imagery are illustrative, not advertised listings.</p>
-      <p class="location-photo-credits">
-          Location photography (cropped for display):
-          <a href="https://commons.wikimedia.org/wiki/File:Lusaka,_capital_city_of_Zambia.jpg">“Lusaka, capital city of Zambia” by Alex Mukuka</a>,
-          licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-          ·
-          <a href="https://commons.wikimedia.org/wiki/File:Victoria_Falls_in_2024.jpg">“Victoria Falls in 2024” by Revention24</a>,
-          licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (resized and converted to WebP).
-        </p>
-      <p>Additional Lusaka photo: <a href="https://commons.wikimedia.org/wiki/File:Lusaka_Aero_View_01.png">Lusaka Aero View 01</a> by Icem4k, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (resized/cropped for display if used).</p>
-
-<!-- hilltop-investor-hero-credits -->
-<p>Additional illustrative hero photography (not Hilltop listings): <a href="https://www.pexels.com/photo/30781823/">aksinfo7 universe / Pexels</a> (Illustrative modern villa at twilight); <a href="https://www.pexels.com/photo/20548098/">Alexander F Ungerer / Pexels</a> (Family residence, Pretoria, South Africa); <a href="https://www.pexels.com/photo/34450820/">Mahmoud Zakariya / Pexels</a> (Illustrative apartment development); <a href="https://www.pexels.com/photo/15444872/">Charl Durand / Pexels</a> (Agricultural landscape, Eastern Cape, South Africa); <a href="https://www.pexels.com/license/">Pexels licence</a>.</p>
-</details>
-
+    <details class="hp-photo-credits container"><summary>Photography credits</summary><p>Hero: illustrative architecture by Alexander F Ungerer, <a href="https://www.pexels.com/photo/charming-art-deco-style-home-with-lush-garden-31391050/">Pexels</a>, under the <a href="https://www.pexels.com/license/">Pexels licence</a>. Lusaka: <a href="https://commons.wikimedia.org/wiki/File:Lusaka_Aero_View_01.png">Icem4k</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized and cropped. Victoria Falls: <a href="https://commons.wikimedia.org/wiki/File:Victoria_Falls,_Zambia_(14346574997).jpg">Ninara</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped. Location photographs are editorial.</p></details>
+    <dialog id="filter-dialog" aria-labelledby="ht-filter-title" class="ht-filter-dialog"><header><h2 id="ht-filter-title">Refine your search</h2><button type="button" data-close-filters aria-label="Close filters">×</button></header><div id="filter-dialog-fields"></div><footer><button class="button button-yellow" type="submit" form="property-search">Apply &amp; find properties ↗</button></footer></dialog>
     <dialog id="tool-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close calculator">×</button><p class="eyebrow">Property tools</p><h2 id="dialog-title">Mortgage calculator</h2><form id="calculator-form"><label>Property price (K)<input id="property-price" type="number" min="1" step="0.01" value="2500000" required /></label><label>Deposit (K)<input id="deposit" type="number" min="0" step="0.01" value="500000" required /></label><label>Annual interest rate (%)<input id="interest-rate" type="number" min="0" max="100" step="0.01" value="15" required /></label><label>Loan term (years)<input id="loan-term" type="number" min="1" max="40" step="1" value="20" required /></label><button class="button button-yellow" type="submit">Calculate estimate</button></form><output id="calculator-result">Enter your details for an estimate. Results are illustrative, not a lending offer.</output></dialog>
     <dialog aria-label="Property details" id="property-dialog" class="property-dialog"><button class="dialog-close" data-close="property" aria-label="Close property details">×</button><div id="property-detail"></div></dialog>
     <dialog id="auth-dialog" aria-labelledby="auth-title"><button class="dialog-close" data-close="auth" aria-label="Close account dialog">×</button><p class="eyebrow">Hilltop account</p><h2 id="auth-title">Sign in</h2><form id="auth-form"><label>Full name<input id="auth-name" autocomplete="name" /></label><label>Email<input id="auth-email" type="email" autocomplete="email" required /></label><label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required /></label><button class="button button-yellow" type="submit">Continue</button><button class="link-button" id="auth-mode" type="button">Create an account</button><button class="link-button" id="auth-reset" type="button">Reset password</button></form><p id="auth-feedback" role="status"></p></dialog>

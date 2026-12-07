@@ -21,4 +21,30 @@ describe('development catalogue', () => {
     expect(result.data[0].price ?? Infinity).toBeLessThanOrEqual(result.data[1].price ?? Infinity);
     expect(result.data.every((property) => property.is_available)).toBe(true);
   });
+
+  it('filters canonical square-metre land area across recorded units', () => {
+    const result = filterDemoProperties(demoProperties, {
+      propertyTypeSlug: 'farm', minLandSize: 100_000, page: 1, pageSize: 12,
+    });
+    expect(result.data.map((property) => property.reference)).toEqual(['DEMO-FARM-001']);
+  });
+
+  it('uses distinct, type-appropriate lead imagery for the core property categories', () => {
+    const expectedImages = new Map([
+      ['DEMO-RENT-001', '/assets/categories/houses-720w.jpg'],
+      ['DEMO-APT-001', '/assets/categories/apartments-500w.jpg'],
+      ['DEMO-PLOT-001', '/assets/categories/land-720w.jpg'],
+      ['DEMO-OFFICE-001', '/assets/categories/commercial-422w.jpg'],
+      ['DEMO-FARM-001', '/assets/categories/farms-720w.jpg'],
+      ['DEMO-ESTATE-001', '/assets/categories/estates-500w.jpg'],
+    ]);
+    const leadImages = [...expectedImages].map(([reference, expectedPath]) => {
+      const property = demoProperties.find((item) => item.reference === reference);
+      expect(property, `missing ${reference} fixture`).toBeDefined();
+      expect(property!.images[0]?.storage_path).toBe(expectedPath);
+      return property!.images[0]?.storage_path;
+    });
+
+    expect(new Set(leadImages).size).toBe(expectedImages.size);
+  });
 });

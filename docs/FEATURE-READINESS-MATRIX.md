@@ -38,3 +38,13 @@ Assessment date: 25 November 2026. “Verified” means evidence was produced in
 ## Readiness summary
 
 The frontend and database design are substantial and locally testable, but no authorised staging project or live inventory was available. Authentication, Storage, Edge Function delivery, notification delivery and cross-user privacy must therefore remain blocked rather than being inferred from fixtures or standalone PostgreSQL tests.
+
+## Master roadmap checkpoint — 27 November 2026
+
+- 184 unit tests passed across 32 files.
+- 111 public Playwright tests passed with one expected desktop skip.
+- 48 mocked integration tests passed.
+- Admin mutation outcomes, deterministic assistant parsing, land-unit normalization, stale pagination and private-media resolver source paths were strengthened.
+- Hosted migration, RLS, real Storage, Auth, Edge, email and live inventory evidence remains BLOCKED.
+- 27 November checkpoint also includes verified draft recovery helpers, resilient recently-viewed storage and persisted saved-property mutations.
+- 28 November checkpoint adds owner/verification Storage policies and versioned currency/land search migrations as prepared NOT APPLIED work.
